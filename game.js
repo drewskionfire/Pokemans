@@ -41,7 +41,8 @@
       name: 'Squirtle',
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
-      // Tough enough to take three plain hits from Charmander.
+      // Tough enough to take three plain hits from Charmander. ATK 24 gives
+      // +8 DMG. ATK 25 to 27 all give +9, and that made him the strongest.
       maxHp: 150,
       attack: 24,
       moves: [
@@ -81,13 +82,14 @@
       name: 'Mew',
       type: 'Psychic',
       portraitBg: 'linear-gradient(145deg, #fff0f6, #f4b6d0)',
-      // The only one who can hit Machop's weakness.
+      // The only one who can hit Machop's weakness. He had the lowest win
+      // rate, so Psychic is a little more accurate (88% -> 95%).
       maxHp: 145,
       attack: 30,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.88 },
+        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.95 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     }
