@@ -46,6 +46,8 @@
       // Thunderbolts (58 + 20 each) from killing him.
       // ATK 24 gives +8 DMG. ATK 26 was tried and gave +9, but it did not help
       // against Pikachu and it pushed the other four apart, so he went back.
+      // Aqua Tail is 45. At 64 it killed Pikachu in two, but it also killed
+      // Charmander in two, so it was put back. Try the special's bar instead.
       maxHp: 160,
       attack: 24,
       moves: [
