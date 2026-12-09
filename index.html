@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0c101b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fbbf24' stroke='%23b45309' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fef08a' stroke='%23b45309' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>1v1 Pocket Battle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+
+    <!-- ================= SELECTION ================= -->
+    <section id="select-screen" aria-labelledby="select-title">
+      <header class="select-header">
+        <h1 id="select-title" class="pixel-font">POCKET BATTLE</h1>
+        <p>Pick your starter. The coin decides who moves first. A weakness hit deals +20 DMG.</p>
+      </header>
+
+      <div id="pick-grid" class="pick-grid"></div>
+
+      <p class="select-footer-note">
+        Type chain: Grass &rarr; Fire &rarr; Water &rarr; Lightning &rarr; Fighting &rarr; Psychic &rarr; Darkness &rarr; Grass
+      </p>
+    </section>
+
+    <!-- ================= BATTLE ================= -->
+    <section id="battle-screen" class="hidden" aria-label="Battle arena">
+      <div id="arena">
+        <div class="hud hud-target">
+          <div class="hud-top">
+            <span id="target-name">—</span>
+            <span id="target-type" class="type-pill">—</span>
+          </div>
+          <div class="hud-sub">
+            <span id="target-weakness">Weak: —</span>
+            <span id="target-order" class="order-badge">—</span>
+          </div>
+          <div class="hp-track"><div id="target-hp-fill" class="hp-fill"></div></div>
+          <div id="target-hp-text" class="hp-text">0 / 0</div>
+        </div>
+
+        <div id="platform-target" class="platform"></div>
+
+        <div id="target-sprite" class="fighter-sprite">
+          <div id="target-art"></div>
+          <span class="view-pill">FRONT</span>
+        </div>
+
+        <div id="platform-player" class="platform"></div>
+
+        <div id="player-sprite" class="fighter-sprite">
+          <div id="player-art"></div>
+          <span class="view-pill">BACK</span>
+        </div>
+
+        <div class="hud hud-player">
+          <div class="hud-top">
+            <span id="player-name">—</span>
+            <span id="player-type" class="type-pill">—</span>
+          </div>
+          <div class="hud-sub">
+            <span id="player-weakness">Weak: —</span>
+            <span id="player-order" class="order-badge">—</span>
+          </div>
+          <div class="hp-track"><div id="player-hp-fill" class="hp-fill"></div></div>
+          <div id="player-hp-text" class="hp-text">0 / 0</div>
+        </div>
+      </div>
+
+      <section class="log-wrap" aria-label="Battle log">
+        <div class="turn-strip">
+          <span id="turn-label">Turn 1</span>
+          <span id="order-note">—</span>
+        </div>
+        <div id="battle-log" class="battle-log" role="log" aria-live="polite"></div>
+      </section>
+
+      <div id="command-panel" class="command-panel" aria-label="Battle commands"></div>
+    </section>
+
+    <!-- ================= COIN FLIP ================= -->
+    <div id="coin-modal-backdrop" class="hidden" role="dialog" aria-modal="true" aria-labelledby="coin-heading">
+      <div id="coin-modal">
+        <h2 id="coin-heading" class="modal-title pixel-font">COIN FLIP</h2>
+
+        <div class="coin-stage">
+          <div id="coin-toss-wrap" class="coin-toss-wrap landed-heads">
+            <div class="coin-face coin-heads">
+              <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#78350f" stroke-width="2.5" />
+                <line x1="4" y1="18" x2="32" y2="18" stroke="#78350f" stroke-width="2.5" />
+                <circle cx="18" cy="18" r="5" fill="#fef08a" stroke="#78350f" stroke-width="2.5" />
+              </svg>
+              <span class="coin-label">HEADS</span>
+              <span class="coin-shine"></span>
+            </div>
+            <div class="coin-face coin-tails">
+              <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+                <polygon points="18,4 29,9 27,22 18,32 9,22 7,9" fill="none" stroke="#1e293b" stroke-width="2.4" />
+                <polyline points="20,10 14,19 19,19 16,27" fill="none" stroke="#1e293b" stroke-width="2.2" />
+              </svg>
+              <span class="coin-label">TAILS</span>
+              <span class="coin-shine"></span>
+            </div>
+          </div>
+          <div class="coin-shadow"></div>
+        </div>
+
+        <p id="coin-result-text">Flipping coin…</p>
+        <p id="coin-sub-text">Heads = you move 1st · Tails = opponent moves 1st</p>
+
+        <div class="modal-footer">
+          <button id="coin-ok-btn" type="button" disabled>OK</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

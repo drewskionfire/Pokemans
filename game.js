@@ -1,0 +1,518 @@
+'use strict';
+
+(function () {
+  /* =========================================================
+     RULES DATA
+     ========================================================= */
+  const WEAKNESS_BONUS = 20;
+
+  // Each type is weak to the next one in the Pocket type chain.
+  const WEAKNESS_TO = {
+    Grass: 'Fire',
+    Fire: 'Water',
+    Water: 'Lightning',
+    Lightning: 'Fighting',
+    Fighting: 'Psychic',
+    Psychic: 'Darkness',
+    Darkness: 'Grass',
+    Metal: 'Fire',
+    Dragon: 'Colorless'
+  };
+
+  const ROSTER = {
+    charmander: {
+      id: 'charmander',
+      name: 'Charmander',
+      type: 'Fire',
+      portraitBg: 'linear-gradient(145deg, #fff4e6, #ffd3a1)',
+      // Extra HP balances Squirtle's Water weakness hit (+20 on every move).
+      maxHp: 150,
+      attack: 26,
+      moves: [
+        { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
+        { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Flame Burst', type: 'Fire', power: 45, accuracy: 0.92 },
+        { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
+      ]
+    },
+    squirtle: {
+      id: 'squirtle',
+      name: 'Squirtle',
+      type: 'Water',
+      portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
+      maxHp: 120,
+      attack: 24,
+      moves: [
+        { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
+        { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Aqua Tail', type: 'Water', power: 45, accuracy: 0.92 },
+        { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
+      ]
+    }
+  };
+
+  /* =========================================================
+     SPRITE ART (inline SVG, back view for you, front for the foe)
+     ========================================================= */
+  const ART = window.POCKET_ART;
+
+  function spriteSvg(id, perspective) {
+    const art = ART[id + (perspective === 'back' ? 'Back' : 'Front')];
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + art + '</svg>';
+  }
+
+  /* =========================================================
+     DOM AND STATE
+     ========================================================= */
+  const $ = function (id) { return document.getElementById(id); };
+
+  const dom = {
+    select: $('select-screen'),
+    battle: $('battle-screen'),
+    grid: $('pick-grid'),
+    panel: $('command-panel'),
+    log: $('battle-log'),
+    turnLabel: $('turn-label'),
+    orderNote: $('order-note'),
+    modal: $('coin-modal-backdrop'),
+    coin: $('coin-toss-wrap'),
+    coinResult: $('coin-result-text'),
+    coinSub: $('coin-sub-text'),
+    okBtn: $('coin-ok-btn')
+  };
+
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = function (ms) {
+    return new Promise(function (r) { setTimeout(r, REDUCED ? Math.min(ms, 110) : ms); });
+  };
+
+  const state = {
+    phase: 'select',      // select | coin | battling | over
+    turn: 1,
+    playerGoesFirst: true,
+    player: null,
+    target: null,
+    busy: false
+  };
+
+  let coinTimer = null;
+
+  /* =========================================================
+     SMALL HELPERS
+     ========================================================= */
+  function weaknessOf(type) {
+    return WEAKNESS_TO[type] || null;
+  }
+
+  function pickFrom(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function otherRole(role) {
+    return role === 'player' ? 'target' : 'player';
+  }
+
+  function makeFighter(base, role) {
+    return Object.assign({}, base, { currentHp: base.maxHp, role: role });
+  }
+
+  function firstMover() {
+    return state.playerGoesFirst ? state.player : state.target;
+  }
+
+  /* =========================================================
+     DAMAGE MATH
+     ========================================================= */
+  function weaknessBonus(defender, move) {
+    return weaknessOf(defender.type) === move.type ? WEAKNESS_BONUS : 0;
+  }
+
+  function resolveDamage(attacker, defender, move) {
+    const bonus = weaknessBonus(defender, move);
+    const base = move.power + Math.round(attacker.attack * 0.35);
+    const scaled = Math.round(base * (0.92 + Math.random() * 0.16));
+    return { total: scaled + bonus, scaled: scaled, weaknessHit: bonus > 0 };
+  }
+
+  // Average damage, used by the AI to spot a knockout.
+  function estimateDamage(attacker, defender, move) {
+    return Math.round(move.power + attacker.attack * 0.35 + weaknessBonus(defender, move));
+  }
+
+  /* =========================================================
+     SCREENS
+     ========================================================= */
+  function openSelection() {
+    if (coinTimer) { clearTimeout(coinTimer); coinTimer = null; }
+    dom.modal.classList.add('hidden');
+    dom.battle.classList.add('hidden');
+    dom.select.classList.remove('hidden');
+    state.phase = 'select';
+    state.busy = false;
+    renderPicker();
+  }
+
+  function showBattle() {
+    dom.select.classList.add('hidden');
+    dom.battle.classList.remove('hidden');
+  }
+
+  function renderPicker() {
+    dom.grid.innerHTML = '';
+    Object.values(ROSTER).forEach(function (mon) {
+      const weak = weaknessOf(mon.type) || '—';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pick-card';
+      btn.innerHTML =
+        '<span class="pick-portrait" style="background:' + mon.portraitBg + '">' + spriteSvg(mon.id, 'front') + '</span>' +
+        '<span class="pick-name">' + mon.name + '</span>' +
+        '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>' +
+        '<span class="weak-tag">Weak to ' + weak + '</span>' +
+        '<span class="pick-stats">HP ' + mon.maxHp + ' · ATK ' + mon.attack + '</span>' +
+        '<span class="pick-moves">' + mon.moves.map(function (m) { return m.name; }).join(' · ') + '</span>';
+      btn.setAttribute('aria-label', 'Choose ' + mon.name + ', ' + mon.type + ' type, ' + mon.maxHp + ' HP, weak to ' + weak);
+      btn.addEventListener('click', function () { startBattle(mon.id); });
+      dom.grid.appendChild(btn);
+    });
+  }
+
+  /* =========================================================
+     BATTLE SETUP + COIN FLIP
+     ========================================================= */
+  function startBattle(chosenId) {
+    const foeId = chosenId === 'charmander' ? 'squirtle' : 'charmander';
+
+    state.turn = 1;
+    state.phase = 'coin';
+    state.busy = true;
+    state.player = makeFighter(ROSTER[chosenId], 'player');
+    state.target = makeFighter(ROSTER[foeId], 'target');
+
+    showBattle();
+    clearLog();
+    renderHUD();
+    updateTurnStrip();
+    renderMoves();
+    setMovesDisabled(true);
+    addLog([{ text: state.player.name + ' faces ' + state.target.name + '.', kind: 'hit' }]);
+
+    openCoinFlip();
+  }
+
+  function openCoinFlip() {
+    if (coinTimer) { clearTimeout(coinTimer); coinTimer = null; }
+
+    const isHeads = Math.random() < 0.5;
+    state.playerGoesFirst = isHeads;
+
+    dom.modal.classList.remove('hidden');
+    dom.okBtn.disabled = true;
+    dom.coinResult.textContent = 'Flipping coin…';
+    dom.coinSub.textContent = 'Heads = you move 1st · Tails = opponent moves 1st';
+
+    dom.coin.className = 'coin-toss-wrap';
+    void dom.coin.offsetWidth;
+    dom.coin.classList.add(isHeads ? 'flipping-heads' : 'flipping-tails');
+
+    coinTimer = setTimeout(function () {
+      dom.coin.className = 'coin-toss-wrap ' + (isHeads ? 'landed-heads' : 'landed-tails');
+
+      if (isHeads) {
+        dom.coinResult.textContent = 'HEADS — you move 1st!';
+        dom.coinSub.textContent = state.player.name + ' moves first on every turn.';
+      } else {
+        dom.coinResult.textContent = 'TAILS — opponent moves 1st!';
+        dom.coinSub.textContent = state.target.name + ' moves first on every turn.';
+      }
+
+      renderHUD();
+      updateTurnStrip();
+      dom.okBtn.disabled = false;
+      dom.okBtn.focus();
+      coinTimer = null;
+    }, 1150);
+  }
+
+  function confirmCoinFlip() {
+    if (dom.okBtn.disabled || state.phase !== 'coin') return;
+
+    dom.modal.classList.add('hidden');
+    state.phase = 'battling';
+    state.busy = false;
+
+    addLog([
+      { text: 'Coin: ' + (state.playerGoesFirst ? 'HEADS' : 'TAILS') + '. ' + firstMover().name + ' moves first.', kind: 'hit' },
+      { text: '— Turn 1 —', kind: 'turn' }
+    ]);
+
+    setMovesDisabled(false);
+    dom.panel.querySelector('.move-btn').focus();
+  }
+
+  /* =========================================================
+     TURN LOOP
+     ========================================================= */
+  function orderMoves(playerMove, targetMove) {
+    const pPrio = playerMove.priority || 0;
+    const tPrio = targetMove.priority || 0;
+    const playerFirst = pPrio === tPrio ? state.playerGoesFirst : pPrio > tPrio;
+
+    const playerStep = { role: 'player', move: playerMove };
+    const targetStep = { role: 'target', move: targetMove };
+    return playerFirst ? [playerStep, targetStep] : [targetStep, playerStep];
+  }
+
+  function pickTargetMove() {
+    const foe = state.target;
+    const me = state.player;
+    const strongType = weaknessOf(me.type);
+    const moves = foe.moves;
+
+    // 1. Take a knockout when one is available.
+    const finishers = moves.filter(function (m) {
+      return estimateDamage(foe, me, m) >= me.currentHp;
+    });
+    if (finishers.length > 0 && Math.random() < 0.9) return pickFrom(finishers);
+
+    // 2. Prefer a weakness hit most of the time.
+    const strong = moves.filter(function (m) { return strongType && m.type === strongType; });
+    if (strong.length > 0 && Math.random() < 0.7) return pickFrom(strong);
+
+    // 3. Otherwise keep the damage up, but do not always use the strongest move.
+    return pickFrom(moves);
+  }
+
+  async function chooseMove(index) {
+    if (state.phase !== 'battling' || state.busy) return;
+    if (!state.player.moves[index]) return;
+
+    state.busy = true;
+    setMovesDisabled(true);
+
+    const playerMove = state.player.moves[index];
+    const targetMove = pickTargetMove();
+    const sequence = orderMoves(playerMove, targetMove);
+
+    for (const step of sequence) {
+      const attacker = state[step.role];
+      const defender = state[otherRole(step.role)];
+
+      await performAttack(attacker, defender, step.move);
+
+      if (defender.currentHp <= 0) {
+        endBattle(attacker, defender);
+        return;
+      }
+    }
+
+    state.turn += 1;
+    state.busy = false;
+    setMovesDisabled(false);
+    updateTurnStrip();
+    addLog([{ text: '— Turn ' + state.turn + ' —', kind: 'turn' }]);
+  }
+
+  async function performAttack(attacker, defender, move) {
+    const atkEl = $(attacker.role + '-sprite');
+    const defEl = $(defender.role + '-sprite');
+    const lunge = attacker.role === 'player' ? 'lunge-player' : 'lunge-target';
+
+    atkEl.classList.add(lunge);
+    await sleep(170);
+    atkEl.classList.remove('lunge-player', 'lunge-target');
+    await sleep(40);
+
+    const hit = Math.random() <= move.accuracy;
+    if (!hit) {
+      addLog([{ text: attacker.name + ' used ' + move.name + ' — it missed!', kind: 'miss' }]);
+      await sleep(650);
+      return;
+    }
+
+    const dmg = resolveDamage(attacker, defender, move);
+    defender.currentHp = Math.max(0, defender.currentHp - dmg.total);
+
+    renderHP(defender.role);
+    defEl.classList.add('hit-flash');
+
+    const lines = [{ text: attacker.name + ' used ' + move.name + ' — ' + dmg.total + ' DMG', kind: 'hit' }];
+    if (dmg.weaknessHit) {
+      lines.push({ text: 'Weakness hit! +' + WEAKNESS_BONUS + ' (' + dmg.scaled + ' → ' + dmg.total + ')', kind: 'weak' });
+    }
+    addLog(lines);
+
+    await sleep(380);
+    defEl.classList.remove('hit-flash');
+    await sleep(560);
+  }
+
+  function endBattle(winner, loser) {
+    state.phase = 'over';
+
+    $(loser.role + '-sprite').classList.add('fainted');
+    renderHP(loser.role);
+
+    const youWin = winner.role === 'player';
+    addLog([
+      { text: loser.name + ' fainted!', kind: 'faint' },
+      { text: youWin ? 'You win the battle!' : winner.name + ' wins the battle.', kind: 'result' }
+    ]);
+
+    updateTurnStrip();
+    renderEndOptions();
+  }
+
+  /* =========================================================
+     RENDERING
+     ========================================================= */
+  function renderHUD() {
+    ['target', 'player'].forEach(function (role) {
+      const mon = state[role];
+      if (!mon) return;
+
+      const isPlayer = role === 'player';
+      const goesFirst = isPlayer ? state.playerGoesFirst : !state.playerGoesFirst;
+      const weak = weaknessOf(mon.type) || 'None';
+
+      const typeEl = $(role + '-type');
+      const orderEl = $(role + '-order');
+
+      $(role + '-name').textContent = mon.name;
+      typeEl.textContent = mon.type;
+      typeEl.className = 'type-pill type-' + mon.type.toLowerCase();
+      $(role + '-weakness').textContent = 'Weak: ' + weak;
+      orderEl.textContent = goesFirst ? '1ST' : '2ND';
+      orderEl.className = goesFirst ? 'order-badge first-badge' : 'order-badge';
+
+      $(role + '-art').innerHTML = spriteSvg(mon.id, isPlayer ? 'back' : 'front');
+      $(role + '-sprite').classList.remove('fainted');
+
+      renderHP(role);
+    });
+  }
+
+  function renderHP(role) {
+    const mon = state[role];
+    if (!mon) return;
+
+    const pct = Math.max(0, Math.min(100, (mon.currentHp / mon.maxHp) * 100));
+    const fill = $(role + '-hp-fill');
+
+    fill.style.width = pct + '%';
+    fill.style.backgroundColor = pct > 50 ? 'var(--hp-high)' : pct > 20 ? 'var(--hp-mid)' : 'var(--hp-low)';
+    $(role + '-hp-text').textContent = mon.currentHp + ' / ' + mon.maxHp;
+  }
+
+  function renderMoves() {
+    dom.panel.classList.remove('over');
+    dom.panel.innerHTML = '';
+
+    const strongType = weaknessOf(state.target.type);
+
+    state.player.moves.forEach(function (move, index) {
+      const isStrong = Boolean(strongType && move.type === strongType);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'move-btn';
+      btn.innerHTML =
+        '<span class="move-top-row">' +
+          '<span class="move-title">' + move.name + '</span>' +
+          '<span class="move-type-tag type-' + move.type.toLowerCase() + '">' + move.type + '</span>' +
+        '</span>' +
+        '<span class="move-sub">PWR ' + move.power +
+          (move.accuracy < 1 ? ' · ' + Math.round(move.accuracy * 100) + '% ACC' : '') +
+          (move.priority ? ' · FIRST' : '') +
+          (isStrong ? ' <span class="move-weak-hint">+20</span>' : '') +
+        '</span>';
+      btn.setAttribute(
+        'aria-label',
+        'Use ' + move.name + ', ' + move.type + ' type, ' + move.power + ' power' +
+          (move.accuracy < 1 ? ', ' + Math.round(move.accuracy * 100) + ' percent accuracy' : '') +
+          (move.priority ? ', always strikes first' : '') +
+          (isStrong ? ', hits the weakness for 20 extra damage' : '')
+      );
+      btn.addEventListener('click', function () { chooseMove(index); });
+      dom.panel.appendChild(btn);
+    });
+  }
+
+  function renderEndOptions() {
+    dom.panel.classList.add('over');
+    dom.panel.innerHTML = '';
+
+    const rematch = document.createElement('button');
+    rematch.type = 'button';
+    rematch.className = 'end-btn';
+    rematch.textContent = 'REMATCH';
+    rematch.addEventListener('click', function () { startBattle(state.player.id); });
+
+    const switchBtn = document.createElement('button');
+    switchBtn.type = 'button';
+    switchBtn.className = 'end-btn secondary';
+    switchBtn.textContent = 'SWITCH POKÉMON';
+    switchBtn.addEventListener('click', openSelection);
+
+    dom.panel.appendChild(rematch);
+    dom.panel.appendChild(switchBtn);
+    rematch.focus();
+  }
+
+  function setMovesDisabled(disabled) {
+    Array.prototype.forEach.call(dom.panel.querySelectorAll('.move-btn'), function (btn) {
+      btn.disabled = disabled;
+    });
+  }
+
+  function updateTurnStrip() {
+    dom.turnLabel.textContent = state.phase === 'over' ? 'Battle over' : 'Turn ' + state.turn;
+    dom.orderNote.textContent = !state.player
+      ? '—'
+      : (state.playerGoesFirst ? state.player.name : state.target.name) + ' moves 1st';
+  }
+
+  /* =========================================================
+     LOG
+     ========================================================= */
+  function clearLog() {
+    dom.log.innerHTML = '';
+  }
+
+  function addLog(entries) {
+    entries.forEach(function (entry) {
+      const line = document.createElement('div');
+      line.className = 'log-line log-' + (entry.kind || 'hit');
+      line.textContent = entry.text;
+      dom.log.appendChild(line);
+    });
+
+    while (dom.log.children.length > 60) {
+      dom.log.removeChild(dom.log.firstChild);
+    }
+
+    dom.log.scrollTop = dom.log.scrollHeight;
+  }
+
+  /* =========================================================
+     INPUT WIRING
+     ========================================================= */
+  dom.okBtn.addEventListener('click', confirmCoinFlip);
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' && state.phase === 'coin' && !dom.okBtn.disabled) {
+      event.preventDefault();
+      confirmCoinFlip();
+      return;
+    }
+
+    if (state.phase !== 'battling' || state.busy) return;
+
+    const n = parseInt(event.key, 10);
+    if (n >= 1 && n <= state.player.moves.length) {
+      event.preventDefault();
+      chooseMove(n - 1);
+    }
+  });
+
+  openSelection();
+})();
