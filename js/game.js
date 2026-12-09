@@ -58,6 +58,7 @@
       ],
       // Special: unlocks when the foe drops below 40% of its HP.
       // Deals 2.5x the damage of Squirtle's strongest move.
+      // 55% was tried and gave the same results, so the bar is back at 40%.
       special: {
         name: 'Watermageddon',
         type: 'Water',

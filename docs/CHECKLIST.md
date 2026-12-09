@@ -44,9 +44,10 @@ screenshots/        check images, not part of the game, ignored by git
 - [x] Aqua Tail is back at 45. The +20 weakness hit is what decides Pikachu against
       Squirtle, and it pays only one way, so Aqua Tail cannot settle that fight without also
       giving Squirtle a two-hit kill on Charmander.
-- [ ] The lever that is left is the special. It unlocks below 40% of the foe's HP. At 55%
-      or 60% Squirtle could answer Pikachu earlier, and the move only touches Squirtle. Try
-      the special's bar next, with Aqua Tail back at 45.
+- [x] The special's bar was tried at 55% of the foe's HP, then put back to 40%. Pikachu's
+      rate against Squirtle went 65.1% → 62.0%, which is no change. Two Aqua Tails leave
+      Pikachu under 40% and under 55% on the same turn, so the bar cannot bring the special
+      earlier.
 - [ ] Machop is the strongest now at 57.8%, mostly because he beats Pikachu 86.1%.
       Decide if he needs a small cut, such as HP 168 → 162.
 - [x] Machop was still the lowest at 45.0%. He is the strongest now at 57.8%, so he no
@@ -61,10 +62,46 @@ screenshots/        check images, not part of the game, ignored by git
       use no weakness hit, so 2 or 3 points of HP or move power can decide the fight.
 - [ ] Decide if the HP boost stays: Charmander 170 HP, ATK 30; Squirtle 160 HP, ATK 24;
       Machop 168 HP, ATK 28; Pikachu 145 HP, ATK 28.
-- [ ] Decide the special's bar. It now unlocks at 40% of the foe's HP. 25% would make
-      it land later and less often, 55% or 60% earlier and more often.
+- [ ] Decide the special's bar. It unlocks at 40% of the foe's HP. 25% would make it land
+      later and less often. At 55% it changed nothing, so the bar is not the way to fix
+      Pikachu against Squirtle.
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
+
+### Test run: special unlocks below 55% of the foe's HP, December 2026
+
+This was a test. Squirtle's special bar went from 40% to 55% of the foe's HP.
+Aqua Tail is back at 45, Squirtle is 160/24, and the other four were unchanged.
+The test did not answer Pikachu. The bar went back to 40%, and the game was committed in
+that state. Keep these numbers for the record.
+
+| You pick | Win rate |
+|---|---|
+| Mew | 50.8% (203/400) |
+| Squirtle | 49.8% (199/400) |
+| Machop | 49.8% (199/400) |
+| Charmander | 45.3% (181/400) |
+| Pikachu | 40.8% (163/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu |
+|---|---|---|---|---|---|
+| Charmander | — | 31.8% (27/85) | 57.0% (57/100) | 44.0% (48/109) | 46.2% (49/106) |
+| Squirtle | 55.9% (57/102) | — | 61.5% (59/96) | 41.3% (43/104) | 40.8% (40/98) |
+| Machop | 23.5% (23/98) | 73.5% (72/98) | — | 22.7% (25/110) | 84.0% (79/94) |
+| Mew | 58.6% (68/116) | 54.3% (50/92) | 51.8% (43/83) | — | 38.5% (42/109) |
+| Pikachu | 39.2% (40/102) | 62.0% (57/92) | 21.1% (20/95) | 41.4% (46/111) | — |
+
+- Pikachu against Squirtle: 65.1% → 62.0%. That is inside the margin, so the bar does
+  not answer Pikachu either.
+- Why: an Aqua Tail takes 106 HP off a 145 HP Pikachu in two hits. That leaves him at
+  39 HP, which is under 40% and under 55% on the same turn. The bar moves, but the
+  special arrives at the same moment.
+- The special appeared in 340 of 400 games (85%), about the same as before.
+- Pikachu 39.8% → 40.8%, still the lowest. The other four are within 6 points of each
+  other. Run-to-run noise is about ±5 points per rate, so treat these four as level.
+- The 95% margin is about ±5 points per win rate and ±8.5 points per matchup.
 
 ### Test run: Aqua Tail at 64 PWR, December 2026
 
