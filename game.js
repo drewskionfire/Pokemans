@@ -25,9 +25,10 @@
       name: 'Charmander',
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff4e6, #ffd3a1)',
-      // Extra HP balances Squirtle's Water weakness hit (+20 on every move).
-      maxHp: 150,
-      attack: 26,
+      // High HP and a small attack bump keep the +20 weakness hit from
+      // deciding the fight. Squirtle cannot win in two hits.
+      maxHp: 170,
+      attack: 28,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
@@ -40,7 +41,8 @@
       name: 'Squirtle',
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
-      maxHp: 120,
+      // Tough enough to take three plain hits from Charmander.
+      maxHp: 150,
       attack: 24,
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
@@ -325,8 +327,8 @@
     const strong = moves.filter(function (m) { return strongType && m.type === strongType; });
     if (strong.length > 0 && Math.random() < 0.7) return pickFrom(strong);
 
-    // 3. Otherwise keep the damage up, but do not always use the strongest move.
-    return pickFrom(moves);
+    // 3. With no weakness hit to offer, hit as hard as possible.
+    return strongestMove(foe);
   }
 
   function chooseMove(index) {
