@@ -68,11 +68,53 @@ screenshots/        check images, not part of the game, ignored by git
 - [ ] All five are now within 7 points, so the roster is even enough to add a sixth
       Pokémon. Charmander is the lowest at 45.3% and Mew the highest at 52.5%. Decide if
       Charmander gets a small boost, or if the next Pokémon comes first.
-- [ ] Pikachu against Squirtle is 70.0%, his best matchup by 20 points. The 156 HP did not
-      cause it, but it is the last lopsided pair. Squirtle HP 160 → 170 would not change the
-      three-hit count; Squirtle ATK 24 → 26 gives 54 a hit, and that was tried already.
+- [x] Cut Thunderbolt to 85% accuracy to ease the pair. It went to about 60%, but Pikachu
+      fell to 36.0% overall, so the change is not kept. Back to 95%.
+- [ ] Pikachu against Squirtle is still the last lopsided pair, about 70%. Every lever tried
+      so far moves that pair and Pikachu's overall rate together, so pick between a smaller
+      aim cut (Thunderbolt 95% → 90%) and leaving the pair as it is for now.
+- [ ] The real cause of the pair: Squirtle needs three Aqua Tails for 159 against 156 HP,
+      which needs above-average rolls, and Pikachu needs three Thunderbolts for 234 against
+      160 HP, which is sure. Squirtle's three-hit is the shaky one.
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
+
+### Test run: Thunderbolt aims at 85%, December 2026
+
+This was a test. Pikachu's Thunderbolt went from 95% to 85% accuracy. Everything else is
+as committed: Pikachu 156/28, Squirtle 160/24, Charmander 170/30, Machop 168/28, Mew
+145/30.
+The test eased the Squirtle pair but cost Pikachu every other matchup. Not kept.
+
+| You pick | Win rate |
+|---|---|
+| Charmander | 55.0% (220/400) |
+| Mew | 53.0% (212/400) |
+| Squirtle | 49.8% (199/400) |
+| Machop | 46.0% (184/400) |
+| Pikachu | 36.0% (144/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu |
+|---|---|---|---|---|---|
+| Charmander | — | 36.5% (38/104) | 67.0% (61/91) | 51.4% (57/111) | 68.1% (64/94) |
+| Squirtle | 56.7% (59/104) | — | 64.4% (65/101) | 43.1% (47/109) | 32.6% (28/86) |
+| Machop | 30.9% (29/94) | 75.5% (74/98) | — | 23.1% (25/108) | 56.0% (56/100) |
+| Mew | 43.7% (45/103) | 54.8% (63/115) | 61.5% (59/96) | — | 52.3% (45/86) |
+| Pikachu | 33.0% (31/94) | 55.7% (59/106) | 27.5% (28/102) | 26.5% (26/98) | — |
+
+- Pikachu against Squirtle: 70.0% → 55.7% from Pikachu's games, and 67.4% from
+  Squirtle's games. The two samples are 12 points apart, so call it about 60%.
+- Pikachu 50.0% → 36.0%. The 85% aim cost him everywhere: Mew 39.4% → 26.5%, Machop
+  51.2% → 27.5%, Charmander 49.4% → 33.0%.
+- The other four rose: Charmander 45.3% → 55.0%, Mew 52.5% → 53.0%, Squirtle 48.5% →
+  49.8%, Machop 47.5% → 46.0%.
+- So the trade is poor. It eases the pair, but it leaves Pikachu the weak one at 36.0%
+  and Charmander the strong one at 55.0%.
+- The special appeared in 339 of 400 Squirtle games (84.8%). All 199 Squirtle wins came
+  from it. In the 61 games without it, Squirtle won none.
+- The 95% margin is about ±5 points per win rate and ±8.5 points per matchup.
 
 ### Numbers: five Pokémon, Pikachu at 156 HP, December 2026
 
@@ -400,6 +442,8 @@ Damage, AI choice and turn order are the real code.
 - [x] Machop given a small boost: ATK 27 → 28. Win rate 40.3% → 45.0%.
 - [x] Squirtle HP 150 → 160, so two Thunderbolts no longer kill him. Win rate 43.3% →
       49.8%. Pikachu's rate against him 94.0% → 65.7%.
+- [x] Thunderbolt accuracy 95% → 85% tried. Pikachu against Squirtle 70.0% → about 60%,
+      but Pikachu 50.0% → 36.0% overall, so it went back to 95%.
 - [x] Pikachu HP 145 → 156. Machop's Cross Chop takes three hits, not two, so Pikachu's
       rate against Machop went 21.1% → 43.0% and his own rate 40.8% → 50.0%.
 - [x] Aqua Tail 45 → 64 PWR tried, then not kept. Pikachu's rate against Squirtle went
