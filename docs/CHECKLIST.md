@@ -2,6 +2,17 @@
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land.
 
+## Files
+
+```
+index.html          the page and its three screens
+css/styles.css      all styles
+js/sprites.js       the SVG art of the eight sprites
+js/game.js          the game logic and the stats of each Pokémon
+docs/CHECKLIST.md   this file
+screenshots/        check images, not part of the game, ignored by git
+```
+
 ## Balance
 
 - [x] Add more Pokémon so not every fight has a weakness hit. Done: Machop (Fighting)
@@ -103,7 +114,8 @@ Damage, AI choice and turn order are the real code.
 ## Other
 
 - [ ] Real phone check. Only desktop sizes and a 360×640 viewport have been tested.
-- [ ] Screenshot files are ignored by `.gitignore` (`rev-*.png`, `shot-*.png`).
+- [x] Keep the root folder clean. The files now sit in `css/`, `js/`, `docs/` and
+      `screenshots/`. Only `index.html` is left in the root.
 
 ## Done
 
