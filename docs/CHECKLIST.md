@@ -70,14 +70,55 @@ screenshots/        check images, not part of the game, ignored by git
       Charmander gets a small boost, or if the next Pokémon comes first.
 - [x] Cut Thunderbolt to 85% accuracy to ease the pair. It went to about 60%, but Pikachu
       fell to 36.0% overall, so the change is not kept. Back to 95%.
-- [ ] Pikachu against Squirtle is still the last lopsided pair, about 70%. Every lever tried
-      so far moves that pair and Pikachu's overall rate together, so pick between a smaller
-      aim cut (Thunderbolt 95% → 90%) and leaving the pair as it is for now.
+- [x] Thunderbolt 95% → 90% tried. The pair went 70% → about 64%, Pikachu 50.0% → 46.0%,
+      and the spread fell from 7.2 to 3.5 points, so this is the best setting found.
+- [ ] Decide if Thunderbolt stays at 90% (recommended, and it is committed) or goes back
+      to 95%. At 95% the pair sits at 70%.
+- [ ] Pikachu against Squirtle is still about 64%, the last pair over the ±8.5 margin.
+      Every lever tried moves that pair and Pikachu's overall rate together, so it may be
+      the one pair to leave as it is.
 - [ ] The real cause of the pair: Squirtle needs three Aqua Tails for 159 against 156 HP,
       which needs above-average rolls, and Pikachu needs three Thunderbolts for 234 against
       160 HP, which is sure. Squirtle's three-hit is the shaky one.
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
+
+### Numbers: five Pokémon, Thunderbolt at 90%, December 2026
+
+Pikachu's Thunderbolt went from 95% to 90% accuracy. That is one step down from 95% and
+one step up from the 85% test.
+Charmander 170/30, Squirtle 160/24, Machop 168/28, Mew 145/30, Pikachu 156/28.
+400 full battles per Pokémon, the foe picked at random from the other four.
+The player clicks the special when it is ready, else the move with the most power.
+
+| You pick | Win rate |
+|---|---|
+| Squirtle | 49.5% (198/400) |
+| Mew | 49.3% (197/400) |
+| Machop | 49.0% (196/400) |
+| Charmander | 47.3% (189/400) |
+| Pikachu | 46.0% (184/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu |
+|---|---|---|---|---|---|
+| Charmander | — | 31.0% (35/113) | 65.3% (64/98) | 41.3% (38/92) | 53.6% (52/97) |
+| Squirtle | 55.0% (55/100) | — | 64.4% (65/101) | 47.5% (48/101) | 30.6% (30/98) |
+| Machop | 40.6% (43/106) | 79.4% (81/102) | — | 26.1% (29/111) | 53.1% (43/81) |
+| Mew | 49.5% (54/109) | 42.6% (46/108) | 63.5% (54/85) | — | 43.9% (43/98) |
+| Pikachu | 55.2% (53/96) | 59.3% (54/91) | 34.2% (38/111) | 38.2% (39/102) | — |
+
+- Pikachu against Squirtle: 70.0% → 59.3% from Pikachu's games, and 69.4% from
+  Squirtle's games. The two samples disagree, so call it about 64%.
+- Pikachu 50.0% → 46.0%. He stays in the pack, 4 points under the top.
+- The five now sit between 46.0% and 49.5%, a spread of 3.5 points. That is the tightest
+  the roster has been, and it is inside the ±5 margin once.
+- The other four moved less than the margin: Squirtle 48.5% → 49.5%, Machop 47.5% →
+  49.0%, Mew 52.5% → 49.3%, Charmander 45.3% → 47.3%.
+- The special appeared in 342 of 400 Squirtle games (85.5%). All 198 Squirtle wins came
+  from it. In the 58 games without it, Squirtle won none.
+- The 95% margin is about ±5 points per win rate and ±8.5 points per matchup.
 
 ### Test run: Thunderbolt aims at 85%, December 2026
 
@@ -444,6 +485,8 @@ Damage, AI choice and turn order are the real code.
       49.8%. Pikachu's rate against him 94.0% → 65.7%.
 - [x] Thunderbolt accuracy 95% → 85% tried. Pikachu against Squirtle 70.0% → about 60%,
       but Pikachu 50.0% → 36.0% overall, so it went back to 95%.
+- [x] Thunderbolt 95% → 90%. Pair 70% → about 64%, Pikachu 50.0% → 46.0%, spread 3.5
+      points, the tightest so far.
 - [x] Pikachu HP 145 → 156. Machop's Cross Chop takes three hits, not two, so Pikachu's
       rate against Machop went 21.1% → 43.0% and his own rate 40.8% → 50.0%.
 - [x] Aqua Tail 45 → 64 PWR tried, then not kept. Pikachu's rate against Squirtle went

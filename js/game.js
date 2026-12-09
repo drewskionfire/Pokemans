@@ -115,9 +115,9 @@
       moves: [
         { name: 'Thunder Shock', type: 'Lightning', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        // Aims at 95%. 85% was tried to ease the Squirtle pair. It worked, but
-        // Pikachu fell to 36% overall, so the aim went back.
-        { name: 'Thunderbolt', type: 'Lightning', power: 48, accuracy: 0.95 },
+        // Aims at 90%. 85% was tried to ease the Squirtle pair. It worked, but
+        // Pikachu fell to 36% overall, so the aim goes up one step.
+        { name: 'Thunderbolt', type: 'Lightning', power: 48, accuracy: 0.9 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     }
