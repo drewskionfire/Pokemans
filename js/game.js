@@ -26,9 +26,10 @@
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff4e6, #ffd3a1)',
       // High HP and a small attack bump keep the +20 weakness hit from
-      // deciding the fight. Squirtle cannot win in two hits.
+      // deciding the fight. Squirtle cannot win in two hits. ATK 30 is worth
+      // +1 DMG a hit over ATK 28, his only small step up.
       maxHp: 170,
-      attack: 28,
+      attack: 30,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
