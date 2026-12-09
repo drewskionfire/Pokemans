@@ -107,7 +107,10 @@
       portraitBg: 'linear-gradient(145deg, #fffbe6, #ffe083)',
       // The first Lightning Pokémon. He gets the +20 hit on Water, so Squirtle
       // takes a weakness hit at last. Machop gets the +20 hit on him.
-      maxHp: 145,
+      // HP 156: Machop's Cross Chop hits for 76 with the weakness, so two of them
+      // used to kill a 145 HP Pikachu. At 156 they take three. Three Aqua Tails
+      // (53 each) still kill him, so the Squirtle fight does not change.
+      maxHp: 156,
       attack: 28,
       moves: [
         { name: 'Thunder Shock', type: 'Lightning', power: 35, accuracy: 1 },
