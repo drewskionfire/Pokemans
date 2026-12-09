@@ -33,9 +33,15 @@ screenshots/        check images, not part of the game, ignored by git
 - [x] Pikachu was lopsided: 94.0% against Squirtle, 19.8% against Machop. Squirtle went
       from 150 to 160 HP, so two Thunderbolts no longer kill him. Pikachu's rate against
       Squirtle fell to 65.7%.
-- [ ] Pikachu still wins 65.7% against Squirtle. HP 160 was not the whole answer. The
-      next steps to try: Squirtle HP 160 → 170, or Squirtle ATK 24 → 26, which lifts his
-      Water hits from 53 to 55.
+- [x] Tried Squirtle ATK 24 → 26. Pikachu's rate against him went 65.7% → 65.1%, which is
+      no change. Squirtle's own rate went 49.8% → 53.5%.
+- [x] ATK 26 stays or goes: it goes. Squirtle is back at ATK 24. The test did not help
+      against Pikachu, and it opened the spread from 11 to 14 points, because Squirtle rose
+      to 53.5% and Pikachu fell to 39.8%.
+- [ ] Pikachu still wins about 65% against Squirtle, and both sides need three hits. A
+      bigger Squirtle HP does not help: HP 170 still takes three Thunderbolts. To move the
+      matchup, Squirtle must kill Pikachu in two hits, which needs Aqua Tail at about 64
+      PWR (it is 53), or Pikachu's Thunderbolt must come down. Decide which one to try.
 - [ ] Machop is the strongest now at 57.8%, mostly because he beats Pikachu 86.1%.
       Decide if he needs a small cut, such as HP 168 → 162.
 - [x] Machop was still the lowest at 45.0%. He is the strongest now at 57.8%, so he no
@@ -55,7 +61,47 @@ screenshots/        check images, not part of the game, ignored by git
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
 
-### Numbers: five Pokémon, Squirtle at 160 HP, December 2026
+### Test run: five Pokémon, Squirtle at 160 HP and ATK 26, December 2026
+
+This was a test. Squirtle's ATK went from 24 to 26, so every hit does +9 DMG instead
+of +8. Aqua Tail was 54, not 53, and the special 135, not 133.
+The test failed: it did not help against Pikachu and it pushed the other four apart.
+Squirtle went back to ATK 24 after this run. Keep these numbers for the record.
+Charmander 170/30, Squirtle 160/26, Machop 168/28, Mew 145/30, Pikachu 145/28.
+400 full battles per Pokémon, the foe picked at random from the other four.
+The player clicks the special when it is ready, else the move with the most power.
+
+| You pick | Win rate |
+|---|---|
+| Machop | 54.0% (216/400) |
+| Squirtle | 53.5% (214/400) |
+| Mew | 51.0% (204/400) |
+| Charmander | 47.0% (188/400) |
+| Pikachu | 39.8% (159/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu |
+|---|---|---|---|---|---|
+| Charmander | — | 31.3% (31/99) | 60.2% (53/88) | 44.1% (45/102) | 53.2% (59/111) |
+| Squirtle | 56.4% (57/101) | — | 70.9% (56/79) | 52.2% (59/113) | 39.3% (42/107) |
+| Machop | 37.5% (36/96) | 75.7% (84/111) | — | 19.0% (19/100) | 82.8% (77/93) |
+| Mew | 39.6% (38/96) | 61.5% (59/96) | 62.6% (72/115) | — | 37.6% (35/93) |
+| Pikachu | 34.4% (32/93) | 65.1% (69/106) | 26.8% (30/112) | 31.5% (28/89) | — |
+
+- Pikachu against Squirtle: 65.7% → 65.1%. That is inside the margin, so ATK 26 does
+  not change the matchup.
+- Why: both sides now need three hits. Pikachu's three hits make 234 DMG against 160 HP.
+  Squirtle's three make 162 against 145 HP, a tighter fit, and Thunderbolt aims at 95%.
+- Squirtle 49.8% → 53.5%, his best rate so far. The extra damage helps him against
+  Charmander, Machop and Mew.
+- Pikachu 43.5% → 39.8%, now the lowest. Charmander 48.0% → 47.0%, Mew 46.8% → 51.0%,
+  Machop 54.5% → 54.0%. Pikachu is the only one more than 5 points from the middle.
+- The special appeared in 346 of 400 Squirtle games (86.5%). All 214 Squirtle wins came
+  from it. In the 54 games without it, Squirtle won none.
+- The 95% margin is about ±5 points per win rate and ±8.5 points per matchup.
+
+### Older run: five Pokémon, Squirtle at 160 HP, December 2026
 
 Squirtle's HP went from 150 to 160, so two Thunderbolts (78 each) no longer kill him.
 Charmander 170/30, Squirtle 160/24, Machop 168/28, Mew 145/30, Pikachu 145/28.
@@ -229,6 +275,9 @@ Damage, AI choice and turn order are the real code.
 - [x] Machop given a small boost: ATK 27 → 28. Win rate 40.3% → 45.0%.
 - [x] Squirtle HP 150 → 160, so two Thunderbolts no longer kill him. Win rate 43.3% →
       49.8%. Pikachu's rate against him 94.0% → 65.7%.
+- [x] Squirtle ATK 24 → 26 (+9 DMG a hit), then back to 24. Squirtle went 49.8% →
+      53.5% and Pikachu 43.5% → 39.8%, but the Pikachu matchup stayed at about 65%, so the
+      step did not pay for itself.
 - [x] Pikachu added as the first Lightning Pokémon: 145 HP, ATK 28 (+10), Thunder Shock,
       Quick Attack, Thunderbolt and Volt Tackle. Win rate 43.3%. He is the first Pokémon
       who can land a weakness hit on Squirtle.

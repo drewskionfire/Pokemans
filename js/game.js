@@ -42,9 +42,10 @@
       name: 'Squirtle',
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
-      // Tough enough to take three plain hits from Charmander. ATK 24 gives
-      // +8 DMG. ATK 25 to 27 all give +9, and that made him the strongest.
-      // HP 160 stops two Thunderbolts (58 + 20 each) from killing him.
+      // Tough enough to take three plain hits from Charmander. HP 160 stops two
+      // Thunderbolts (58 + 20 each) from killing him.
+      // ATK 24 gives +8 DMG. ATK 26 was tried and gave +9, but it did not help
+      // against Pikachu and it pushed the other four apart, so he went back.
       maxHp: 160,
       attack: 24,
       moves: [
