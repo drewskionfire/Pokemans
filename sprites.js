@@ -96,5 +96,66 @@ window.POCKET_ART = {
         <rect x="-5" y="-4" width="10" height="18" rx="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
         <path d="M -5 -4 L 0 -14 L 5 -4 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
         <path d="M -5 9 l -5 5 h 5 Z M 5 9 l 5 5 h -5 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
-      </g>`
+      </g>`,
+
+  // Machop, front view: three head ridges, wide chest, big fists.
+  machopFront: `
+      <circle cx="22" cy="66" r="8.5" fill="#aab6ca" stroke="#555f76" stroke-width="3"/>
+      <circle cx="78" cy="66" r="8.5" fill="#aab6ca" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="24" cy="56" rx="8.5" ry="10" fill="#9aa7bd" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="76" cy="56" rx="8.5" ry="10" fill="#9aa7bd" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="40" cy="84" rx="10" ry="5.5" fill="#9aa7bd" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="60" cy="84" rx="10" ry="5.5" fill="#9aa7bd" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="50" cy="64" rx="21" ry="19" fill="#aab6ca" stroke="#555f76" stroke-width="3"/>
+      <path d="M 40 62 Q 50 56 60 62 M 40 71 Q 50 77 60 71" fill="none" stroke="#7d8aa3" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="50" cy="32" r="20" fill="#aab6ca" stroke="#555f76" stroke-width="3"/>
+      <path d="M 38 15 L 44 23 M 50 11 L 50 21 M 62 15 L 56 23" fill="none" stroke="#555f76" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="43" cy="33" rx="3.4" ry="4.6" fill="#20202a"/>
+      <circle cx="41.9" cy="31.2" r="1.4" fill="#ffffff"/>
+      <ellipse cx="57" cy="33" rx="3.4" ry="4.6" fill="#20202a"/>
+      <circle cx="55.9" cy="31.2" r="1.4" fill="#ffffff"/>
+      <path d="M 45 42 Q 50 46 55 42" fill="none" stroke="#555f76" stroke-width="2.6" stroke-linecap="round"/>`,
+
+  machopBack: `
+      <circle cx="22" cy="66" r="8.5" fill="#aab6ca" stroke="#555f76" stroke-width="3"/>
+      <circle cx="78" cy="66" r="8.5" fill="#aab6ca" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="24" cy="56" rx="8.5" ry="10" fill="#9aa7bd" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="76" cy="56" rx="8.5" ry="10" fill="#9aa7bd" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="40" cy="84" rx="10" ry="5.5" fill="#9aa7bd" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="60" cy="84" rx="10" ry="5.5" fill="#9aa7bd" stroke="#555f76" stroke-width="3"/>
+      <ellipse cx="50" cy="64" rx="21" ry="19" fill="#aab6ca" stroke="#555f76" stroke-width="3"/>
+      <path d="M 42 56 Q 50 68 58 56" fill="none" stroke="#7d8aa3" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="50" cy="32" r="20" fill="#aab6ca" stroke="#555f76" stroke-width="3"/>
+      <path d="M 38 15 L 44 23 M 50 11 L 50 21 M 62 15 L 56 23" fill="none" stroke="#555f76" stroke-width="3" stroke-linecap="round"/>`,
+
+  // Mew, front view: small pink body, long curled tail, big blue eyes.
+  mewFront: `
+      <path d="M 50 74 C 66 86 86 84 88 68 C 89 56 78 54 74 63" fill="none" stroke="#b0607f" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 50 74 C 66 86 86 84 88 68 C 89 56 78 54 74 63" fill="none" stroke="#f6bcd6" stroke-width="3.6" stroke-linecap="round"/>
+      <ellipse cx="40" cy="85" rx="10" ry="6" fill="#f6bcd6" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="60" cy="85" rx="10" ry="6" fill="#f6bcd6" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="50" cy="66" rx="17" ry="16" fill="#f9cfe2" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="50" cy="68" rx="10" ry="10" fill="#fbe3ee" stroke="#d79ab4" stroke-width="2"/>
+      <ellipse cx="25" cy="62" rx="6.5" ry="8" fill="#f6bcd6" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="75" cy="62" rx="6.5" ry="8" fill="#f6bcd6" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="33" cy="17" rx="7" ry="12" fill="#f6bcd6" stroke="#b0607f" stroke-width="3" transform="rotate(-18 33 17)"/>
+      <ellipse cx="67" cy="17" rx="7" ry="12" fill="#f6bcd6" stroke="#b0607f" stroke-width="3" transform="rotate(18 67 17)"/>
+      <circle cx="50" cy="34" r="22" fill="#f9cfe2" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="41" cy="35" rx="5.5" ry="7.5" fill="#2f7fb8"/>
+      <circle cx="39.4" cy="32" r="2.2" fill="#ffffff"/>
+      <ellipse cx="59" cy="35" rx="5.5" ry="7.5" fill="#2f7fb8"/>
+      <circle cx="57.4" cy="32" r="2.2" fill="#ffffff"/>
+      <path d="M 45 44 Q 50 48 55 44" fill="none" stroke="#b0607f" stroke-width="2.4" stroke-linecap="round"/>`,
+
+  mewBack: `
+      <path d="M 50 74 C 34 86 14 84 12 68 C 11 56 22 54 26 63" fill="none" stroke="#b0607f" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 50 74 C 34 86 14 84 12 68 C 11 56 22 54 26 63" fill="none" stroke="#f6bcd6" stroke-width="3.6" stroke-linecap="round"/>
+      <ellipse cx="40" cy="85" rx="10" ry="6" fill="#f6bcd6" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="60" cy="85" rx="10" ry="6" fill="#f6bcd6" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="50" cy="66" rx="17" ry="16" fill="#f9cfe2" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="25" cy="62" rx="6.5" ry="8" fill="#f6bcd6" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="75" cy="62" rx="6.5" ry="8" fill="#f6bcd6" stroke="#b0607f" stroke-width="3"/>
+      <ellipse cx="33" cy="17" rx="7" ry="12" fill="#f6bcd6" stroke="#b0607f" stroke-width="3" transform="rotate(-18 33 17)"/>
+      <ellipse cx="67" cy="17" rx="7" ry="12" fill="#f6bcd6" stroke="#b0607f" stroke-width="3" transform="rotate(18 67 17)"/>
+      <circle cx="50" cy="34" r="22" fill="#f9cfe2" stroke="#b0607f" stroke-width="3"/>`
 };

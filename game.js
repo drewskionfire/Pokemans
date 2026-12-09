@@ -59,6 +59,37 @@
         multiplier: 2.5,
         unlockBelow: 0.4
       }
+    },
+    machop: {
+      id: 'machop',
+      name: 'Machop',
+      type: 'Fighting',
+      portraitBg: 'linear-gradient(145deg, #eef2f8, #b3bfd3)',
+      // Has no Psychic move, so he can never land a weakness hit. He has
+      // good bulk, but no more than the starters, or he wins by stats alone.
+      maxHp: 168,
+      attack: 27,
+      moves: [
+        { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
+        { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
+        { name: 'Cross Chop', type: 'Fighting', power: 46, accuracy: 0.85 },
+        { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
+      ]
+    },
+    mew: {
+      id: 'mew',
+      name: 'Mew',
+      type: 'Psychic',
+      portraitBg: 'linear-gradient(145deg, #fff0f6, #f4b6d0)',
+      // The only one who can hit Machop's weakness.
+      maxHp: 145,
+      attack: 30,
+      moves: [
+        { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
+        { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
+        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.88 },
+        { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
+      ]
     }
   };
 
@@ -228,14 +259,15 @@
   /* =========================================================
      BATTLE SETUP + COIN FLIP
      ========================================================= */
-  function startBattle(chosenId) {
-    const foeId = chosenId === 'charmander' ? 'squirtle' : 'charmander';
+  function startBattle(chosenId, foeId) {
+    const others = Object.keys(ROSTER).filter(function (key) { return key !== chosenId; });
+    const rivalId = foeId && foeId !== chosenId ? foeId : pickFrom(others);
 
     state.turn = 1;
     state.phase = 'coin';
     state.busy = true;
     state.player = makeFighter(ROSTER[chosenId], 'player');
-    state.target = makeFighter(ROSTER[foeId], 'target');
+    state.target = makeFighter(ROSTER[rivalId], 'target');
 
     showBattle();
     clearLog();
@@ -663,7 +695,7 @@
     rematch.type = 'button';
     rematch.className = 'end-btn';
     rematch.textContent = 'REMATCH';
-    rematch.addEventListener('click', function () { startBattle(state.player.id); });
+    rematch.addEventListener('click', function () { startBattle(state.player.id, state.target.id); });
 
     const switchBtn = document.createElement('button');
     switchBtn.type = 'button';
