@@ -10,6 +10,7 @@ css/styles.css      all styles
 js/sprites.js       the SVG art of the eight sprites
 js/game.js          the game logic and the stats of each Pokémon
 docs/CHECKLIST.md   this file
+docs/reference/     the real type chart and the notes on the big Pokédex table
 screenshots/        check images, not part of the game, ignored by git
 ```
 
@@ -18,71 +19,159 @@ screenshots/        check images, not part of the game, ignored by git
 - [x] Add more Pokémon so not every fight has a weakness hit. Done: Machop (Fighting)
       and Mew (Psychic) join the two starters.
 - [x] Machop was too strong. He won 59.5% and beat both starters about 3 times in 4.
-      Toned down: HP 175 → 168, ATK 30 → 27, Cross Chop 50 → 46. He won 40.3% in the
+      Toned down: HP 175 → 168, ATK 30 → 27, Cross Chop 50 → 46. He won 45.0% in the
       latest run.
 - [x] Squirtle was too weak against Machop, so his ATK went to 27. That made him the
-      strongest at 59.3%, so he is back at ATK 24 and wins 51.5%, near the middle.
+      strongest at 59.3%, so he is back at ATK 24 and wins 50.8%, near the middle.
 - [x] Mew was the lowest at 41.0%. Only his Psychic move changed: accuracy 88% → 95%.
       He now wins 51.8%. ATK 33 was tried as well and gave 55.3%, which was too much.
 - [x] Charmander was the lowest at 41.5%. His ATK went from 28 to 30, which is +1 DMG
-      a hit, and he now wins 52.5%. He still wins only 35.7% against Squirtle, because
+      a hit, and he now wins 54.3%. He still wins only 40.3% against Squirtle, because
       Squirtle gets the +20 Water hit on him and his Fire moves get no bonus back.
-- [ ] Machop is now the lowest at 40.3%. He beats a player Charmander only 27.1% of the
-      time and Mew only 25.0%. He has no Psychic move, so he never lands a weakness hit.
-      Decide if he needs a small boost.
+- [x] Machop was the lowest at 40.3%. His ATK went from 27 to 28, which is +1 DMG a
+      hit, and he now wins 45.0%.
+- [x] Pikachu was lopsided: 94.0% against Squirtle, 19.8% against Machop. Squirtle went
+      from 150 to 160 HP, so two Thunderbolts no longer kill him. Pikachu's rate against
+      Squirtle fell to 65.7%.
+- [ ] Pikachu still wins 65.7% against Squirtle. HP 160 was not the whole answer. The
+      next steps to try: Squirtle HP 160 → 170, or Squirtle ATK 24 → 26, which lifts his
+      Water hits from 53 to 55.
+- [ ] Machop is the strongest now at 57.8%, mostly because he beats Pikachu 86.1%.
+      Decide if he needs a small cut, such as HP 168 → 162.
+- [x] Machop was still the lowest at 45.0%. He is the strongest now at 57.8%, so he no
+      longer needs the HP 168 → 170 step.
 - [ ] Charmander has no smaller step. Flame Burst at 55 DMG wins 41.5% and at 56 DMG
       wins 52.5%, because three hits of 56 kill a 168 HP Machop and three of 55 do not.
 - [ ] Squirtle has no middle step. ATK 24 gives +8 DMG and he wins about 51%. ATK 25 to
       27 give +9 and he wins about 59%. A finer tune must change move power or HP.
-- [ ] The special still decides every Squirtle game: 0 wins in the 54 games where it
+- [ ] The special still decides every Squirtle game: 0 wins in the 45 games where it
       never showed. Decide if that is the intent.
 - [ ] The no-weakness matchups swing hard. Machop vs Charmander and Charmander vs Mew
       use no weakness hit, so 2 or 3 points of HP or move power can decide the fight.
-- [ ] Decide if the HP boost stays: Charmander 170 HP, ATK 30; Squirtle 150 HP, ATK 24.
+- [ ] Decide if the HP boost stays: Charmander 170 HP, ATK 30; Squirtle 160 HP, ATK 24;
+      Machop 168 HP, ATK 28; Pikachu 145 HP, ATK 28.
 - [ ] Decide the special's bar. It now unlocks at 40% of the foe's HP. 25% would make
       it land later and less often.
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
 
-### Numbers: four Pokémon after the Charmander boost, December 2026
+### Numbers: five Pokémon, Squirtle at 160 HP, December 2026
 
-Charmander is now 170 HP, ATK 30 (was ATK 28). Squirtle 150/24, Machop 168/27
-(Cross Chop 46) and Mew 145/30 (Psychic 95% accurate) are unchanged.
+Squirtle's HP went from 150 to 160, so two Thunderbolts (78 each) no longer kill him.
+Charmander 170/30, Squirtle 160/24, Machop 168/28, Mew 145/30, Pikachu 145/28.
+400 full battles per Pokémon, the foe picked at random from the other four.
+The player clicks the special when it is ready, else the move with the most power.
+
+| You pick | Win rate |
+|---|---|
+| Machop | 54.5% (218/400) |
+| Squirtle | 49.8% (199/400) |
+| Charmander | 48.0% (192/400) |
+| Mew | 46.8% (187/400) |
+| Pikachu | 43.5% (174/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu |
+|---|---|---|---|---|---|
+| Charmander | — | 29.0% (27/93) | 58.7% (64/109) | 48.4% (46/95) | 53.4% (55/103) |
+| Squirtle | 57.7% (60/104) | — | 59.5% (50/84) | 53.3% (56/105) | 30.8% (33/107) |
+| Machop | 36.5% (31/85) | 72.8% (67/92) | — | 26.7% (32/120) | 85.4% (88/103) |
+| Mew | 42.5% (45/106) | 52.5% (42/80) | 56.4% (53/94) | — | 39.2% (47/120) |
+| Pikachu | 45.5% (46/101) | 65.7% (69/105) | 28.4% (25/88) | 32.1% (34/106) | — |
+
+- Pikachu against Squirtle: 94.0% → 65.7%. Two Thunderbolts no longer kill, but
+  Thunderbolt still hits Water for 78, the biggest hit in the game, and three of them
+  kill 160 HP.
+- So HP alone is not all it takes. Squirtle now wins 57.7% against Charmander (was 50.0%)
+  and 53.3% against Mew (was 38.0%). The extra HP helps him more against the others.
+- Pikachu 43.3% → 43.5%. His worst foe is still Machop, at 28.4%.
+- Machop 57.8% → 54.5%, Charmander 49.5% → 48.0%, Mew 48.3% → 46.8%. Squirtle is the
+  only one who went up. All five now sit within 11 points.
+- The special appeared in 347 of 400 Squirtle games (86.8%). All 199 Squirtle wins came
+  from it. In the 53 games without it, Squirtle won none.
+- The 95% margin is about ±5 points per win rate and ±8.5 points per matchup.
+
+### Older run: five Pokémon with Squirtle at 150 HP, December 2026
+
+Pikachu is new: Lightning type, 145 HP, ATK 28 (+10). Charmander 170/30, Squirtle
+150/24, Machop 168/28 and Mew 145/30 are unchanged.
+400 full battles per Pokémon, the foe picked at random from the other four.
+The player clicks the special when it is ready, else the move with the most power.
+
+| You pick | Win rate |
+|---|---|
+| Machop | 57.8% (231/400) |
+| Charmander | 49.5% (198/400) |
+| Mew | 48.3% (193/400) |
+| Squirtle | 43.3% (173/400) |
+| Pikachu | 43.3% (173/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu |
+|---|---|---|---|---|---|
+| Charmander | — | 38.4% (38/99) | 62.1% (59/95) | 50.9% (56/110) | 46.9% (45/96) |
+| Squirtle | 50.0% (50/100) | — | 61.5% (64/104) | 38.0% (35/92) | 23.1% (24/104) |
+| Machop | 37.9% (36/95) | 73.2% (71/97) | — | 31.0% (31/100) | 86.1% (93/108) |
+| Mew | 42.9% (48/112) | 50.5% (54/107) | 57.0% (53/93) | — | 43.2% (38/88) |
+| Pikachu | 37.3% (38/102) | 94.0% (79/84) | 19.8% (22/111) | 33.0% (34/103) | — |
+
+- Pikachu wins 94.0% against Squirtle. Thunderbolt hits for 58, the +20 on Water makes
+  it 78, and two hits kill a 150 HP Squirtle. Squirtle's Water moves get no bonus back
+  on Lightning.
+- Pikachu wins only 19.8% against Machop. Fighting is strong against Lightning, so
+  Karate Chop hits for 70 and three hits kill him. Pikachu needs three Thunderbolts.
+- Machop is now the strongest at 57.8%, up from 45.0%. The new foe he beats most often
+  (86.1%) lifts his rate.
+- Squirtle fell from 50.8% to 43.3%, mostly because Pikachu beats him 94.0% of the time.
+- The special appeared in 303 of 400 Squirtle games (75.8%), fewer than before, because
+  battles end sooner. All 173 Squirtle wins still came from it. In the 97 games without
+  it, Squirtle won none.
+- Charmander 54.3% → 49.5% and Mew 48.8% → 48.3%. A fifth foe moves every number.
+- The 95% margin is about ±5 points per win rate and ±8.5 points per matchup.
+
+### Older run: four Pokémon after the Machop boost, December 2026
+
+Machop is now 168 HP, ATK 28 (was ATK 27). Charmander 170/30, Squirtle 150/24 and
+Mew 145/30 (Psychic 95% accurate) are unchanged.
 400 full battles per Pokémon, the foe picked at random from the other three.
 The player clicks the special when it is ready, else the move with the most power.
 
 | You pick | Win rate |
 |---|---|
-| Charmander | 52.5% (210/400) |
-| Mew | 52.0% (208/400) |
-| Squirtle | 51.5% (206/400) |
-| Machop | 40.3% (161/400) |
+| Charmander | 54.3% (217/400) |
+| Squirtle | 50.8% (203/400) |
+| Mew | 48.8% (195/400) |
+| Machop | 45.0% (180/400) |
 
 Win rate by foe:
 
 | You pick | vs Charmander | vs Squirtle | vs Machop | vs Mew |
 |---|---|---|---|---|
-| Charmander | — | 35.7% (46/129) | 69.0% (100/145) | 50.8% (64/126) |
-| Squirtle | 55.3% (73/132) | — | 56.8% (71/125) | 43.4% (62/143) |
-| Machop | 27.1% (38/140) | 71.8% (89/124) | — | 25.0% (34/136) |
-| Mew | 46.0% (63/137) | 49.7% (71/143) | 61.7% (74/120) | — |
+| Charmander | — | 40.3% (48/119) | 69.3% (95/137) | 51.4% (74/144) |
+| Squirtle | 54.3% (75/138) | — | 53.6% (74/138) | 43.5% (54/124) |
+| Machop | 37.0% (51/138) | 79.0% (98/124) | — | 22.5% (31/138) |
+| Mew | 43.5% (60/138) | 51.4% (71/138) | 51.6% (64/124) | — |
 
-- Charmander went up from 41.5% to 52.5%. He beats Machop 69.0% of the time now (was
-  49.3%). ATK 30 makes Flame Burst 56 DMG instead of 55, and three hits of 56 kill a
-  168 HP Machop. At 55 DMG he needed four hits.
-- Charmander still wins only 35.7% against Squirtle. Squirtle's Water moves take the
-  +20 weakness hit on Fire, and Charmander's Fire moves get nothing back from Water.
-- Machop is now the lowest at 40.3%, down from 48.0%. A stronger Charmander beats him
-  69.0% of the time, and Mew beats him 61.7%.
-- Squirtle 51.0% → 51.5% and Mew 51.8% → 52.0%. Those two moves are chance.
-- The special appeared in 346 of 400 Squirtle games (86.5%). All 206 Squirtle wins came
-  from it. In the 54 games without it, Squirtle won none.
-- A player Squirtle wins more often than a foe Squirtle, because only the player has the
-  special. That is why a player Squirtle beats Machop 56.8% while a foe Squirtle loses
-  to a player Machop 71.8%.
+- Machop went up from 40.3% to 45.0%. ATK 28 gives +10 DMG instead of +9. His win
+  rate against Charmander went from 27.1% to 37.0%.
+- Charmander 52.5% → 54.3%, Squirtle 51.5% → 50.8%, Mew 52.0% → 48.8%. A stronger
+  Machop is a harder foe for them, and the rest is chance. All four now sit within
+  9 points of each other.
+- Charmander wins 69.3% against Machop. He kills a 168 HP Machop with three hits of
+  56 DMG.
+- Machop wins only 22.5% against Mew, because Mew's Psychic moves take the +20 hit on
+  Fighting. He wins 79.0% against a foe Squirtle.
+- The special appeared in 355 of 400 Squirtle games (88.8%). All 203 Squirtle wins came
+  from it. In the 45 games without it, Squirtle won none.
+- A player Squirtle wins 53.6% against Machop, but a foe Squirtle loses 79.0% to a
+  player Machop, because only the player has the special.
 - The 95% margin is about ±5 points per win rate and ±8.5 points per matchup.
-- Older run, after the Squirtle and Mew tune (Charmander ATK 28):
-  Mew 51.8%, Squirtle 51.0%, Machop 48.0%, Charmander 41.5%.
+- Older run, after the Charmander boost (Machop ATK 27): Charmander 52.5%, Mew 52.0%,
+  Squirtle 51.5%, Machop 40.3%.
+- Older run, after the Squirtle and Mew tune (Charmander ATK 28): Mew 51.8%,
+  Squirtle 51.0%, Machop 48.0%, Charmander 41.5%.
 - Older run, after the Squirtle attack boost (ATK 27):
   Squirtle 59.3%, Charmander 51.5%, Machop 48.0%, Mew 41.0%.
 - Also measured: Mew at ATK 33 with 95% Psychic won 55.3%. That was too much help, so
@@ -105,7 +194,8 @@ Damage, AI choice and turn order are the real code.
 ## Move wheel
 
 - [ ] Water is weak to Lightning, but no Pokémon has a Lightning move. Squirtle can never
-      take a weakness hit. Add an Electric Pokémon to close the wheel.
+      take a weakness hit. Add an Electric Pokémon to close the wheel. This is next, and
+      the type work is saved in `docs/reference/type-chart.md`.
 - [ ] Psychic is weak to Darkness and Fighting is weak to Psychic. Only Mew has Psychic
       moves, so Machop is the only one who takes that hit. No one has Darkness moves.
 
@@ -131,8 +221,16 @@ Damage, AI choice and turn order are the real code.
 - [x] Machop and Mew added as playable Pokémon, art included. The foe is now picked at
       random from the other three. REMATCH keeps the same foe.
 - [x] Machop toned down: HP 175 → 168, ATK 30 → 27, Cross Chop 50 → 46. Win rate
-      59.5% → 40.3%.
+      59.5% → 40.3%. He is now ATK 28 and wins 45.0%.
 - [x] Squirtle attack raised: ATK 24 → 27, then back to 24 after he became the
-      strongest. He now wins 51.5%, near the middle.
+      strongest. He now wins 50.8%, near the middle.
 - [x] Mew given a little help: Psychic accuracy 88% → 95%. Win rate 41.0% → 51.8%.
-- [x] Charmander given a small boost: ATK 28 → 30. Win rate 41.5% → 52.5%.
+- [x] Charmander given a small boost: ATK 28 → 30. Win rate 41.5% → 54.3%.
+- [x] Machop given a small boost: ATK 27 → 28. Win rate 40.3% → 45.0%.
+- [x] Squirtle HP 150 → 160, so two Thunderbolts no longer kill him. Win rate 43.3% →
+      49.8%. Pikachu's rate against him 94.0% → 65.7%.
+- [x] Pikachu added as the first Lightning Pokémon: 145 HP, ATK 28 (+10), Thunder Shock,
+      Quick Attack, Thunderbolt and Volt Tackle. Win rate 43.3%. He is the first Pokémon
+      who can land a weakness hit on Squirtle.
+- [x] Picker made to take five cards: three in the first row, two in the middle of the
+      second row.

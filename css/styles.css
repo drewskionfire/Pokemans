@@ -105,6 +105,54 @@ button {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   align-content: center;
+  justify-content: center;
+}
+
+/* Five Pokémon fit better in rows of three, with the last two in the middle.
+   game.js adds this class when the roster has five Pokémon. */
+.pick-grid-five {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.pick-grid-five .pick-card {
+  grid-column: span 2;
+  padding: 10px 6px;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.pick-grid-five .pick-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.pick-grid-five .pick-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.pick-grid-five .pick-portrait {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+}
+
+.pick-grid-five .pick-name {
+  font-size: 0.88rem;
+}
+
+.pick-grid-five .type-pill,
+.pick-grid-five .weak-tag {
+  font-size: 0.6rem;
+  padding: 2px 5px;
+  white-space: normal;
+}
+
+.pick-grid-five .pick-stats {
+  font-size: 0.66rem;
+}
+
+.pick-grid-five .pick-moves {
+  font-size: 0.58rem;
 }
 
 .pick-card {
@@ -183,6 +231,12 @@ button {
   background: rgba(59, 130, 246, 0.24);
   color: #93c5fd;
   border-color: rgba(96, 165, 250, 0.45);
+}
+
+.type-lightning {
+  background: rgba(250, 204, 21, 0.26);
+  color: #fde68a;
+  border-color: rgba(253, 224, 71, 0.5);
 }
 
 .type-fighting {

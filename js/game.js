@@ -44,7 +44,8 @@
       portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
       // Tough enough to take three plain hits from Charmander. ATK 24 gives
       // +8 DMG. ATK 25 to 27 all give +9, and that made him the strongest.
-      maxHp: 150,
+      // HP 160 stops two Thunderbolts (58 + 20 each) from killing him.
+      maxHp: 160,
       attack: 24,
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
@@ -69,8 +70,9 @@
       portraitBg: 'linear-gradient(145deg, #eef2f8, #b3bfd3)',
       // Has no Psychic move, so he can never land a weakness hit. He has
       // good bulk, but no more than the starters, or he wins by stats alone.
+      // ATK 28 is +10 DMG, the one small step up from ATK 27's +9.
       maxHp: 168,
-      attack: 27,
+      attack: 28,
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
@@ -92,6 +94,22 @@
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.95 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
+      ]
+    },
+    pikachu: {
+      id: 'pikachu',
+      name: 'Pikachu',
+      type: 'Lightning',
+      portraitBg: 'linear-gradient(145deg, #fffbe6, #ffe083)',
+      // The first Lightning Pokémon. He gets the +20 hit on Water, so Squirtle
+      // takes a weakness hit at last. Machop gets the +20 hit on him.
+      maxHp: 145,
+      attack: 28,
+      moves: [
+        { name: 'Thunder Shock', type: 'Lightning', power: 35, accuracy: 1 },
+        { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 48, accuracy: 0.95 },
+        { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     }
   };
@@ -241,7 +259,11 @@
 
   function renderPicker() {
     dom.grid.innerHTML = '';
-    Object.values(ROSTER).forEach(function (mon) {
+    const list = Object.values(ROSTER);
+    // Five cards use a wider grid: three in the first row, two in the middle
+    // of the second row.
+    dom.grid.classList.toggle('pick-grid-five', list.length === 5);
+    list.forEach(function (mon) {
       const weak = weaknessOf(mon.type) || '—';
       const btn = document.createElement('button');
       btn.type = 'button';

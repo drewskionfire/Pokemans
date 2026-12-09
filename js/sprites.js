@@ -157,5 +157,57 @@ window.POCKET_ART = {
       <ellipse cx="75" cy="62" rx="6.5" ry="8" fill="#f6bcd6" stroke="#b0607f" stroke-width="3"/>
       <ellipse cx="33" cy="17" rx="7" ry="12" fill="#f6bcd6" stroke="#b0607f" stroke-width="3" transform="rotate(-18 33 17)"/>
       <ellipse cx="67" cy="17" rx="7" ry="12" fill="#f6bcd6" stroke="#b0607f" stroke-width="3" transform="rotate(18 67 17)"/>
-      <circle cx="50" cy="34" r="22" fill="#f9cfe2" stroke="#b0607f" stroke-width="3"/>`
+      <circle cx="50" cy="34" r="22" fill="#f9cfe2" stroke="#b0607f" stroke-width="3"/>`,
+
+  // Pikachu, front view: long black-tipped ears, red cheeks, bolt tail.
+  pikachuFront: `
+      <path d="M 65 72 L 80 62 L 74 52 L 90 40" fill="none" stroke="#b4801b" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 65 72 L 80 62 L 74 52 L 90 40" fill="none" stroke="#ffd84d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 65 72 L 70 68" fill="none" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 87 42 L 93 34" fill="none" stroke="#b4801b" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 87 42 L 93 34" fill="none" stroke="#ffd84d" stroke-width="7" stroke-linecap="round"/>
+      <line x1="41" y1="21" x2="24" y2="2" stroke="#b4801b" stroke-width="14" stroke-linecap="round"/>
+      <line x1="41" y1="21" x2="24" y2="2" stroke="#ffd84d" stroke-width="9" stroke-linecap="round"/>
+      <line x1="30" y1="8" x2="24" y2="2" stroke="#b4801b" stroke-width="12" stroke-linecap="round"/>
+      <line x1="30" y1="8" x2="24" y2="2" stroke="#2e2a24" stroke-width="9" stroke-linecap="round"/>
+      <line x1="59" y1="21" x2="76" y2="2" stroke="#b4801b" stroke-width="14" stroke-linecap="round"/>
+      <line x1="59" y1="21" x2="76" y2="2" stroke="#ffd84d" stroke-width="9" stroke-linecap="round"/>
+      <line x1="70" y1="8" x2="76" y2="2" stroke="#b4801b" stroke-width="12" stroke-linecap="round"/>
+      <line x1="70" y1="8" x2="76" y2="2" stroke="#2e2a24" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="40" cy="84" rx="9" ry="5.5" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <ellipse cx="60" cy="84" rx="9" ry="5.5" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <ellipse cx="50" cy="66" rx="16" ry="16" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <circle cx="27" cy="58" r="7" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <circle cx="73" cy="58" r="7" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <circle cx="50" cy="32" r="21" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <circle cx="33" cy="41" r="5.5" fill="#e8503a"/>
+      <circle cx="67" cy="41" r="5.5" fill="#e8503a"/>
+      <ellipse cx="43" cy="30" rx="3.6" ry="5" fill="#20202a"/>
+      <circle cx="41.8" cy="28" r="1.5" fill="#ffffff"/>
+      <ellipse cx="57" cy="30" rx="3.6" ry="5" fill="#20202a"/>
+      <circle cx="55.8" cy="28" r="1.5" fill="#ffffff"/>
+      <ellipse cx="50" cy="38" rx="1.6" ry="1.2" fill="#20202a"/>
+      <path d="M 45 42 Q 47.5 45 50 42 Q 52.5 45 55 42" fill="none" stroke="#b4801b" stroke-width="2.4" stroke-linecap="round"/>`,
+
+  pikachuBack: `
+      <path d="M 35 72 L 20 62 L 26 52 L 10 40" fill="none" stroke="#b4801b" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 35 72 L 20 62 L 26 52 L 10 40" fill="none" stroke="#ffd84d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 35 72 L 30 68" fill="none" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 13 42 L 7 34" fill="none" stroke="#b4801b" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 13 42 L 7 34" fill="none" stroke="#ffd84d" stroke-width="7" stroke-linecap="round"/>
+      <line x1="41" y1="21" x2="24" y2="2" stroke="#b4801b" stroke-width="14" stroke-linecap="round"/>
+      <line x1="41" y1="21" x2="24" y2="2" stroke="#ffd84d" stroke-width="9" stroke-linecap="round"/>
+      <line x1="30" y1="8" x2="24" y2="2" stroke="#b4801b" stroke-width="12" stroke-linecap="round"/>
+      <line x1="30" y1="8" x2="24" y2="2" stroke="#2e2a24" stroke-width="9" stroke-linecap="round"/>
+      <line x1="59" y1="21" x2="76" y2="2" stroke="#b4801b" stroke-width="14" stroke-linecap="round"/>
+      <line x1="59" y1="21" x2="76" y2="2" stroke="#ffd84d" stroke-width="9" stroke-linecap="round"/>
+      <line x1="70" y1="8" x2="76" y2="2" stroke="#b4801b" stroke-width="12" stroke-linecap="round"/>
+      <line x1="70" y1="8" x2="76" y2="2" stroke="#2e2a24" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="40" cy="84" rx="9" ry="5.5" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <ellipse cx="60" cy="84" rx="9" ry="5.5" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <ellipse cx="50" cy="66" rx="16" ry="16" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <circle cx="27" cy="58" r="7" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <circle cx="73" cy="58" r="7" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
+      <path d="M 44 56 Q 50 66 56 56" fill="none" stroke="#e8b93a" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="50" cy="32" r="21" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>`
 };
