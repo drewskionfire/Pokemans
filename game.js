@@ -47,7 +47,16 @@
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
         { name: 'Aqua Tail', type: 'Water', power: 45, accuracy: 0.92 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
-      ]
+      ],
+      // Special: unlocks when the foe drops below 40% of its HP.
+      // Deals 2.5x the damage of Squirtle's strongest move.
+      special: {
+        name: 'Watermageddon',
+        type: 'Water',
+        megaName: 'Mega Blastoise',
+        multiplier: 2.5,
+        unlockBelow: 0.4
+      }
     }
   };
 
@@ -137,6 +146,37 @@
   // Average damage, used by the AI to spot a knockout.
   function estimateDamage(attacker, defender, move) {
     return Math.round(move.power + attacker.attack * 0.35 + weaknessBonus(defender, move));
+  }
+
+  function applyDamage(defender, total) {
+    defender.currentHp = Math.max(0, defender.currentHp - total);
+    renderHP(defender.role);
+  }
+
+  /* =========================================================
+     SQUIRTLE SPECIAL: MEGA BLASTOISE + WATERMAGEDDON
+     ========================================================= */
+  function strongestMove(fighter) {
+    return fighter.moves.reduce(function (best, move) {
+      return move.power > best.power ? move : best;
+    });
+  }
+
+  function specialReady() {
+    const me = state.player;
+    const foe = state.target;
+    if (state.phase !== 'battling' || !me || !me.special || me.mega || !foe) return false;
+    return foe.currentHp > 0 && foe.currentHp <= foe.maxHp * me.special.unlockBelow;
+  }
+
+  // 2.5x the damage of his strongest move, with the weakness bonus on top.
+  function specialDamage(attacker, defender) {
+    const sp = attacker.special;
+    const best = strongestMove(attacker);
+    const base = best.power + Math.round(attacker.attack * 0.35);
+    const boosted = Math.round(base * sp.multiplier);
+    const bonus = weaknessBonus(defender, sp);
+    return { moveName: best.name, base: base, boosted: boosted, bonus: bonus, total: boosted + bonus };
   }
 
   /* =========================================================
@@ -283,22 +323,30 @@
     return pickFrom(moves);
   }
 
-  async function chooseMove(index) {
+  function chooseMove(index) {
     if (state.phase !== 'battling' || state.busy) return;
     if (!state.player.moves[index]) return;
+    runTurn(state.player.moves[index]);
+  }
 
+  function chooseSpecial() {
+    if (state.busy || !specialReady()) return;
+    const sp = state.player.special;
+    runTurn({ name: sp.name, type: sp.type, special: true });
+  }
+
+  async function runTurn(playerMove) {
     state.busy = true;
     setMovesDisabled(true);
 
-    const playerMove = state.player.moves[index];
-    const targetMove = pickTargetMove();
-    const sequence = orderMoves(playerMove, targetMove);
+    const sequence = orderMoves(playerMove, pickTargetMove());
 
     for (const step of sequence) {
       const attacker = state[step.role];
       const defender = state[otherRole(step.role)];
 
-      await performAttack(attacker, defender, step.move);
+      if (step.move.special) await performSpecial(attacker, defender);
+      else await performAttack(attacker, defender, step.move);
 
       if (defender.currentHp <= 0) {
         endBattle(attacker, defender);
@@ -308,6 +356,7 @@
 
     state.turn += 1;
     state.busy = false;
+    updateSpecial();
     setMovesDisabled(false);
     updateTurnStrip();
     addLog([{ text: '— Turn ' + state.turn + ' —', kind: 'turn' }]);
@@ -331,9 +380,7 @@
     }
 
     const dmg = resolveDamage(attacker, defender, move);
-    defender.currentHp = Math.max(0, defender.currentHp - dmg.total);
-
-    renderHP(defender.role);
+    applyDamage(defender, dmg.total);
     defEl.classList.add('hit-flash');
 
     const lines = [{ text: attacker.name + ' used ' + move.name + ' — ' + dmg.total + ' DMG', kind: 'hit' }];
@@ -345,6 +392,121 @@
     await sleep(380);
     defEl.classList.remove('hit-flash');
     await sleep(560);
+  }
+
+  // Squirtle evolves, then the cannons and four rockets hit the foe.
+  async function performSpecial(attacker, defender) {
+    const sp = attacker.special;
+    const atkEl = $(attacker.role + '-sprite');
+    const defEl = $(defender.role + '-sprite');
+
+    addLog([{ text: attacker.name + ' is wrapped in a blinding light…', kind: 'special' }]);
+    atkEl.classList.add('evolving');
+    await sleep(640);
+    atkEl.classList.remove('evolving');
+
+    attacker.mega = true;
+    attacker.name = sp.megaName;
+    renderHUD();
+    atkEl.classList.add('mega', 'mega-pop');
+    await sleep(480);
+    atkEl.classList.remove('mega-pop');
+
+    addLog([{ text: attacker.name + ' aims its cannons! ' + sp.name + '!', kind: 'special' }]);
+    await sleep(220);
+    await fireVolley(atkEl, defEl);
+
+    const dmg = specialDamage(attacker, defender);
+    applyDamage(defender, dmg.total);
+
+    addLog([
+      { text: attacker.name + ' used ' + sp.name + ' — ' + dmg.total + ' DMG', kind: 'hit' },
+      {
+        text: 'Critical hit! ' + sp.multiplier + '× ' + dmg.moveName +
+          ' (' + dmg.base + ' → ' + dmg.boosted + ')' +
+          (dmg.bonus ? ' + ' + dmg.bonus + ' weakness' : ''),
+        kind: 'special'
+      }
+    ]);
+  }
+
+  function centerOf(el) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  function spawnImpact(arena, arenaBox, target, kind, index) {
+    const puff = document.createElement('div');
+    puff.className = 'impact ' + kind;
+    puff.style.left = (target.x - arenaBox.left + (index % 2 ? 11 : -11)) + 'px';
+    puff.style.top = (target.y - arenaBox.top + (index - 1.5) * 10) + 'px';
+    arena.appendChild(puff);
+    setTimeout(function () { puff.remove(); }, 560);
+  }
+
+  async function fireVolley(atkEl, defEl) {
+    const arena = $('arena');
+    const arenaBox = arena.getBoundingClientRect();
+    const from = centerOf(atkEl);
+    const to = centerOf(defEl);
+
+    if (REDUCED) {
+      defEl.classList.add('hit-flash');
+      await sleep(420);
+      defEl.classList.remove('hit-flash');
+      return;
+    }
+
+    const shots = [];
+    for (let i = 0; i < 4; i += 1) {
+      shots.push({ kind: 'blast', ox: -16 + i * 11, oy: -26, delay: i * 120 });
+      shots.push({ kind: 'rocket', ox: -12 + i * 9, oy: -6, delay: 60 + i * 120 });
+    }
+
+    let flashed = false;
+
+    const runs = shots.map(function (shot, index) {
+      const proj = document.createElement('div');
+      proj.className = 'projectile ' + shot.kind;
+      proj.style.left = (from.x + shot.ox - arenaBox.left) + 'px';
+      proj.style.top = (from.y + shot.oy - arenaBox.top) + 'px';
+      arena.appendChild(proj);
+
+      const dx = to.x - (from.x + shot.ox);
+      const dy = to.y - (from.y + shot.oy);
+      const end = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1)';
+      const frames = [
+        { transform: 'translate(-50%, -50%) scale(0.35)', opacity: 0 },
+        { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0.14 }
+      ];
+
+      if (shot.kind === 'rocket') {
+        frames.push({
+          transform: 'translate(calc(-50% + ' + (dx * 0.55) + 'px), calc(-50% + ' + (dy * 0.55 - 46) + 'px)) scale(1)',
+          opacity: 1,
+          offset: 0.62
+        });
+      }
+      frames.push({ transform: end, opacity: 1 });
+
+      return proj.animate(frames, {
+        duration: shot.kind === 'rocket' ? 520 : 430,
+        delay: shot.delay,
+        easing: 'ease-in',
+        fill: 'both'
+      }).finished.then(function () {
+        proj.remove();
+        spawnImpact(arena, arenaBox, to, shot.kind, index);
+        if (!flashed) {
+          flashed = true;
+          defEl.classList.add('hit-flash');
+          setTimeout(function () { defEl.classList.remove('hit-flash'); }, 420);
+        }
+      }).catch(function () { proj.remove(); });
+    });
+
+    await Promise.all(runs);
+    await sleep(320);
   }
 
   function endBattle(winner, loser) {
@@ -385,8 +547,10 @@
       orderEl.textContent = goesFirst ? '1ST' : '2ND';
       orderEl.className = goesFirst ? 'order-badge first-badge' : 'order-badge';
 
-      $(role + '-art').innerHTML = spriteSvg(mon.id, isPlayer ? 'back' : 'front');
-      $(role + '-sprite').classList.remove('fainted');
+      $(role + '-art').innerHTML = spriteSvg(mon.mega ? 'megaBlastoise' : mon.id, isPlayer ? 'back' : 'front');
+      const spriteEl = $(role + '-sprite');
+      spriteEl.classList.remove('fainted');
+      spriteEl.classList.toggle('mega', Boolean(mon.mega));
 
       renderHP(role);
     });
@@ -405,7 +569,7 @@
   }
 
   function renderMoves() {
-    dom.panel.classList.remove('over');
+    dom.panel.classList.remove('over', 'has-special');
     dom.panel.innerHTML = '';
 
     const strongType = weaknessOf(state.target.type);
@@ -437,7 +601,39 @@
     });
   }
 
+  // The special button appears only while the foe is under 40% of its total HP.
+  function updateSpecial() {
+    const ready = specialReady();
+    const existing = dom.panel.querySelector('.special-btn');
+
+    if (!ready) {
+      if (existing) {
+        existing.remove();
+        dom.panel.classList.remove('has-special');
+      }
+      return;
+    }
+    if (existing) return;
+
+    const sp = state.player.special;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'move-btn special-btn';
+    btn.innerHTML =
+      '<span class="move-top-row">' +
+        '<span class="move-title">' + sp.name + '</span>' +
+        '<span class="move-type-tag type-water">' + sp.multiplier + '×</span>' +
+      '</span>' +
+      '<span class="move-sub">Foe under ' + Math.round(sp.unlockBelow * 100) + '% HP · evolve and fire</span>';
+    btn.setAttribute('aria-label', 'Use special move ' + sp.name + ', ' + sp.multiplier + ' times the damage of ' + strongestMove(state.player).name);
+    btn.addEventListener('click', chooseSpecial);
+    dom.panel.appendChild(btn);
+    dom.panel.classList.add('has-special');
+    addLog([{ text: 'Mega stone charged! ' + sp.name + ' is ready.', kind: 'special' }]);
+  }
+
   function renderEndOptions() {
+    dom.panel.classList.remove('has-special');
     dom.panel.classList.add('over');
     dom.panel.innerHTML = '';
 
@@ -511,6 +707,12 @@
     if (n >= 1 && n <= state.player.moves.length) {
       event.preventDefault();
       chooseMove(n - 1);
+      return;
+    }
+
+    if (n === 5 && specialReady()) {
+      event.preventDefault();
+      chooseSpecial();
     }
   });
 

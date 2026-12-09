@@ -52,5 +52,49 @@ window.POCKET_ART = {
       <ellipse cx="60" cy="84" rx="9" ry="5.5" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>
       <ellipse cx="50" cy="66" rx="16.5" ry="15.5" fill="#9a5f2a" stroke="#5a3416" stroke-width="3"/>
       <ellipse cx="50" cy="66" rx="9.5" ry="9" fill="#fbe7a6" stroke="#5a3416" stroke-width="2"/>
-      <circle cx="50" cy="32" r="21" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>`
+      <circle cx="50" cy="32" r="21" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>`,
+
+  // Mega Blastoise, back view: huge shell, four rockets, two shoulder cannons.
+  megaBlastoiseBack: `
+      <line x1="31" y1="52" x2="22" y2="15" stroke="#5a3416" stroke-width="15" stroke-linecap="round"/>
+      <line x1="31" y1="52" x2="22" y2="15" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="21" cy="14" rx="8" ry="4.5" fill="#475569" stroke="#15618f" stroke-width="2.5"/>
+      <ellipse cx="21" cy="14" rx="3.4" ry="2" fill="#0f172a"/>
+      <line x1="69" y1="52" x2="78" y2="15" stroke="#5a3416" stroke-width="15" stroke-linecap="round"/>
+      <line x1="69" y1="52" x2="78" y2="15" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="79" cy="14" rx="8" ry="4.5" fill="#475569" stroke="#15618f" stroke-width="2.5"/>
+      <ellipse cx="79" cy="14" rx="3.4" ry="2" fill="#0f172a"/>
+      <path d="M 50 76 C 64 88 80 84 84 72 C 76 68 66 72 64 80" fill="none" stroke="#15618f" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 50 76 C 64 88 80 84 84 72 C 76 68 66 72 64 80" fill="none" stroke="#4ec3f0" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="28" cy="91" rx="14" ry="8" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>
+      <ellipse cx="72" cy="91" rx="14" ry="8" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>
+      <ellipse cx="50" cy="64" rx="33" ry="30" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>
+      <circle cx="12" cy="68" r="11" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>
+      <circle cx="88" cy="68" r="11" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>
+      <path d="M 7 59 l -3 -6 l 7 2 Z M 93 59 l 3 -6 l -7 2 Z" fill="#cbd5e1" stroke="#15618f" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="50" cy="24" r="16" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>
+      <path d="M 39 16 Q 50 9 61 16" fill="none" stroke="#15618f" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="50" cy="64" rx="25" ry="22" fill="#9a5f2a" stroke="#5a3416" stroke-width="3"/>
+      <ellipse cx="50" cy="64" rx="18" ry="15.5" fill="#b5763a" stroke="#5a3416" stroke-width="2"/>
+      <path d="M 42 58 q 8 -6 16 0 M 36 70 q 14 8 28 0" fill="none" stroke="#5a3416" stroke-width="1.8" opacity="0.6"/>
+      <g transform="translate(35 52) rotate(-30)">
+        <rect x="-5" y="-4" width="10" height="18" rx="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <path d="M -5 -4 L 0 -14 L 5 -4 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M -5 9 l -5 5 h 5 Z M 5 9 l 5 5 h -5 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+      </g>
+      <g transform="translate(65 52) rotate(30)">
+        <rect x="-5" y="-4" width="10" height="18" rx="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <path d="M -5 -4 L 0 -14 L 5 -4 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M -5 9 l -5 5 h 5 Z M 5 9 l 5 5 h -5 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+      </g>
+      <g transform="translate(36 75) rotate(-12)">
+        <rect x="-5" y="-4" width="10" height="18" rx="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <path d="M -5 -4 L 0 -14 L 5 -4 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M -5 9 l -5 5 h 5 Z M 5 9 l 5 5 h -5 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+      </g>
+      <g transform="translate(64 75) rotate(12)">
+        <rect x="-5" y="-4" width="10" height="18" rx="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <path d="M -5 -4 L 0 -14 L 5 -4 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M -5 9 l -5 5 h 5 Z M 5 9 l 5 5 h -5 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+      </g>`
 };

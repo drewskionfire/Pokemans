@@ -788,6 +788,129 @@ button {
 }
 
 /* =========================================================
+   SQUIRTLE SPECIAL — MEGA BLASTOISE
+   ========================================================= */
+.command-panel.has-special {
+  grid-template-rows: 1fr 1fr auto;
+}
+
+.special-btn {
+  grid-column: 1 / -1;
+  padding: 6px 12px;
+  background: linear-gradient(180deg, #0f3f57 0%, #08202f 100%);
+  border-color: #4ec3f0;
+  animation: specialPulse 1.7s ease-in-out infinite;
+}
+
+.special-btn .move-title {
+  color: #a5f3fc;
+  letter-spacing: 0.4px;
+}
+
+.special-btn .move-type-tag {
+  background: rgba(78, 195, 240, 0.25);
+  color: #a5f3fc;
+  border: 1px solid rgba(165, 243, 252, 0.55);
+}
+
+.special-btn .move-sub {
+  color: #7dd3fc;
+}
+
+.log-special {
+  color: #7dd3fc;
+  font-weight: 800;
+}
+
+@keyframes specialPulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(78, 195, 240, 0.4), 0 0 10px rgba(78, 195, 240, 0.3); }
+  50% { box-shadow: 0 0 0 2px rgba(78, 195, 240, 0.75), 0 0 22px rgba(78, 195, 240, 0.6); }
+}
+
+#player-sprite.mega {
+  transform: scale(1.2);
+}
+
+.fighter-sprite.evolving {
+  animation: evolveGlow 0.64s ease-in-out;
+}
+
+.mega-pop {
+  animation: megaPop 0.48s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes evolveGlow {
+  0% { filter: brightness(1) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); }
+  20%, 80% { filter: brightness(5) saturate(0.15) drop-shadow(0 0 18px rgba(255, 255, 255, 0.95)); }
+  30%, 70% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  100% { filter: brightness(1) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); transform: none; }
+}
+
+@keyframes megaPop {
+  0% { transform: scale(0.72); }
+  65% { transform: scale(1.32); }
+  100% { transform: scale(1.2); }
+}
+
+.projectile {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.projectile.blast {
+  width: 30px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 40%, #eafaff 0%, #7fd8fb 40%, #2b9ed0 75%, #15618f 100%);
+  box-shadow: 0 0 12px rgba(78, 195, 240, 0.85);
+}
+
+.projectile.rocket {
+  width: 14px;
+  height: 24px;
+  border-radius: 7px 7px 4px 4px;
+  background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 45%, #64748b 100%);
+  border: 1px solid #334155;
+  box-shadow: 0 0 10px rgba(251, 146, 60, 0.7);
+}
+
+.projectile.rocket::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  width: 8px;
+  height: 14px;
+  margin-left: -4px;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(180deg, #fde047 0%, #f97316 60%, rgba(249, 115, 22, 0) 100%);
+}
+
+.impact {
+  position: absolute;
+  z-index: 6;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(165, 243, 252, 0.85) 35%, rgba(78, 195, 240, 0.45) 60%, rgba(78, 195, 240, 0) 74%);
+  animation: impactPop 0.5s ease-out forwards;
+}
+
+.impact.rocket {
+  background: radial-gradient(circle, #fff7ed 0%, rgba(251, 146, 60, 0.9) 40%, rgba(239, 68, 68, 0.5) 65%, rgba(239, 68, 68, 0) 74%);
+}
+
+@keyframes impactPop {
+  0% { transform: scale(0.25); opacity: 1; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* =========================================================
    SHORT SCREENS + MOTION PREFERENCES
    ========================================================= */
 @media (max-height: 640px) {
