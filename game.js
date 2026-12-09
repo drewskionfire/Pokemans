@@ -91,8 +91,14 @@
   };
 
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const wait = function (ms) {
+    return new Promise(function (r) { setTimeout(r, ms); });
+  };
+
+  // Delays stay short when the user asks for less motion.
   const sleep = function (ms) {
-    return new Promise(function (r) { setTimeout(r, REDUCED ? Math.min(ms, 110) : ms); });
+    return wait(REDUCED ? Math.min(ms, 110) : ms);
   };
 
   const state = {
@@ -414,7 +420,7 @@
 
     addLog([{ text: attacker.name + ' aims its cannons! ' + sp.name + '!', kind: 'special' }]);
     await sleep(220);
-    await fireVolley(atkEl, defEl);
+    const mark = await fireVolley(atkEl, defEl);
 
     const dmg = specialDamage(attacker, defender);
     applyDamage(defender, dmg.total);
@@ -428,12 +434,20 @@
         kind: 'special'
       }
     ]);
+
+    if (mark) mark.remove();
   }
 
   function centerOf(el) {
     const r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
+
+  const HIT_MARK =
+    '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">' +
+      '<path d="M20 1 L24.5 14 L37 9 L28 20 L37 31 L24.5 26 L20 39 L15.5 26 L3 31 L12 20 L3 9 L15.5 14 Z" ' +
+        'fill="#fde047" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '</svg>';
 
   function spawnImpact(arena, arenaBox, target, kind, index) {
     const puff = document.createElement('div');
@@ -450,11 +464,17 @@
     const from = centerOf(atkEl);
     const to = centerOf(defEl);
 
+    // Reduced motion: no flying shots, just one static mark on the target.
+    // The caller clears it, so it stays up while the damage lands.
     if (REDUCED) {
-      defEl.classList.add('hit-flash');
-      await sleep(420);
-      defEl.classList.remove('hit-flash');
-      return;
+      const mark = document.createElement('div');
+      mark.className = 'hit-mark';
+      mark.innerHTML = HIT_MARK;
+      mark.style.left = (to.x - arenaBox.left) + 'px';
+      mark.style.top = (to.y - arenaBox.top) + 'px';
+      arena.appendChild(mark);
+      await wait(600);
+      return mark;
     }
 
     const shots = [];
