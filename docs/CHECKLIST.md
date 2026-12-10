@@ -83,6 +83,88 @@ screenshots/        check images, not part of the game, ignored by git
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
 
+### Numbers: seven Pokémon, Aqua Tail at 50 PWR, December 2026
+
+Squirtle's Aqua Tail went from 45 to 50 PWR, so it hits for 58. Three of them make 174,
+which reaches Pikachu's 168 HP and Mew's 160.
+Charmander 170/30, Squirtle 160/24, Machop 176/28, Mew 160/30, Pikachu 168/28,
+Bulbasaur 158/28, Tyranitar 158/30, Thunderbolt 90%.
+400 full battles per Pokémon, the foe picked at random from the other six.
+
+| You pick | Win rate | Run before |
+|---|---|---|
+| Mew | 54.0% (216/400) | 56.3% |
+| Squirtle | 51.8% (207/400) | 49.5% |
+| Pikachu | 49.5% (198/400) | 51.3% |
+| Machop | 48.8% (195/400) | 54.8% |
+| Tyranitar | 48.3% (193/400) | 47.0% |
+| Charmander | 46.0% (184/400) | 47.8% |
+| Bulbasaur | 45.5% (182/400) | 48.8% |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 33.3% (23/69) | 38.6% (27/70) | 40.8% (29/71) | 45.2% (28/62) | 59.4% (38/64) | 60.9% (39/64) |
+| Squirtle | 56.5% (39/69) | — | 56.7% (38/67) | 54.4% (37/68) | 31.4% (22/70) | 47.8% (32/67) | 66.1% (39/59) |
+| Machop | 38.5% (30/78) | 63.2% (36/57) | — | 30.0% (21/70) | 59.7% (46/77) | 60.3% (38/63) | 43.6% (24/55) |
+| Mew | 38.0% (27/71) | 64.4% (47/73) | 77.2% (44/57) | — | 57.4% (35/61) | 58.2% (39/67) | 33.8% (24/71) |
+| Pikachu | 60.7% (37/61) | 73.6% (53/72) | 27.1% (19/70) | 35.6% (21/59) | — | 47.2% (34/72) | 51.5% (34/66) |
+| Bulbasaur | 23.0% (14/61) | 41.8% (28/67) | 44.3% (27/61) | 43.8% (32/73) | 52.9% (37/70) | — | 64.7% (44/68) |
+| Tyranitar | 53.2% (33/62) | 60.3% (44/73) | 44.3% (27/61) | 56.3% (40/71) | 50.7% (34/67) | 22.7% (15/66) | — |
+
+- Pikachu against Squirtle: 95.0% → 73.6% from Pikachu's games, and 68.6% from Squirtle's
+  games. Call it about 71%. Much better, but it is still the worst pair.
+- Why it is not level: the damage roll runs from 92% to 108% of 58, so three hits can make
+  as little as 159, which leaves Pikachu alive. Squirtle's three-hit kill lands about half
+  the time, while Pikachu's three Thunderbolts (234) always kill.
+- The spread is still tight: 45.5% to 54.0% is 8.5 points, a little narrower than the 9.3
+  of the run before.
+- Squirtle gained on Mew (54.4%) because three Aqua Tails now reach 160.
+- The special appeared in 348 of 400 Squirtle games (87.0%). All 207 Squirtle wins came
+  from it. In the 52 games without it, Squirtle won none.
+
+### Numbers: seven Pokémon, Pikachu at 168 HP, December 2026
+
+Pikachu's HP went from 156 to 168. Machop's Cross Chop (76 with the weakness) still takes
+three hits, but Squirtle's three Aqua Tails (159) now fall short, so Squirtle needs four.
+Charmander 170/30, Squirtle 160/24, Machop 176/28, Mew 160/30, Bulbasaur 158/28,
+Tyranitar 158/30, Thunderbolt 90%.
+400 full battles per Pokémon, the foe picked at random from the other six.
+
+| You pick | Win rate | Run before |
+|---|---|---|
+| Mew | 56.3% (225/400) | 55.8% |
+| Machop | 54.8% (219/400) | 59.8% |
+| Pikachu | 51.3% (205/400) | 45.8% |
+| Squirtle | 49.5% (198/400) | 53.0% |
+| Bulbasaur | 48.8% (195/400) | 47.0% |
+| Charmander | 47.8% (191/400) | 51.8% |
+| Tyranitar | 47.0% (188/400) | 49.8% |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 43.4% (23/53) | 42.6% (26/61) | 50.6% (41/81) | 35.8% (29/81) | 60.9% (42/69) | 54.5% (30/55) |
+| Squirtle | 52.1% (37/71) | — | 48.7% (37/76) | 52.8% (28/53) | 35.2% (25/71) | 56.9% (37/65) | 53.1% (34/64) |
+| Machop | 47.0% (31/66) | 73.9% (51/69) | — | 28.6% (18/63) | 65.3% (47/72) | 60.0% (42/70) | 50.0% (30/60) |
+| Mew | 63.9% (39/61) | 69.0% (40/58) | 61.3% (49/80) | — | 55.6% (35/63) | 53.6% (37/69) | 36.2% (25/69) |
+| Pikachu | 52.2% (36/69) | 95.0% (57/60) | 20.0% (14/70) | 52.8% (38/72) | — | 50.7% (37/73) | 41.1% (23/56) |
+| Bulbasaur | 28.6% (20/70) | 66.7% (46/69) | 36.8% (21/57) | 45.3% (29/64) | 51.3% (39/76) | — | 62.5% (40/64) |
+| Tyranitar | 36.9% (24/65) | 60.0% (39/65) | 41.0% (25/61) | 61.2% (41/67) | 54.3% (38/70) | 29.2% (21/72) | — |
+
+- Pikachu went from 45.8% to 51.3%, so the HP helps him overall.
+- Pikachu against Machop did not move: 21.0% → 20.0%. At 168 HP he still needs three hits
+  from Cross Chop, so the pair is unchanged and still his worst.
+- Pikachu against Squirtle went from 72.1% to 95.0%, because three Aqua Tails (159) no
+  longer kill him. That is now the worst pair in the game.
+- The seven sit between 47.0% and 56.3%, a spread of 9.3 points, the tightest the roster has
+  been, but two pairs are still lopsided: Pikachu over Squirtle (95%) and Machop over
+  Pikachu (80%).
+- The special appeared in 326 of 400 Squirtle games (81.5%). All 198 Squirtle wins came
+  from it. In the 74 games without it, Squirtle won none.
+
 ### Numbers: repeat run, seven Pokémon, Machop at 176 HP, December 2026
 
 This is a second run of the same code, to check the numbers from the run before. Nothing
@@ -763,10 +845,14 @@ Damage, AI choice and turn order are the real code.
 - [x] Pikachu's 17.3% against Machop was checked with a repeat run: 21.0% this time and
       16.7% from Machop's side. It is real, not a bad sample. Machop's hits never miss
       where Pikachu's aim at 90%.
-- [ ] The picture after two runs: Machop about 58%, Mew about 59%, then Squirtle 52.5%,
-      Charmander 50.8%, Tyranitar 48.4%, Bulbasaur 47.3%, Pikachu 45.8%. Mew and Machop
-      lead by about 10 points. The next step is to lift Pikachu, who is lowest in both
-      runs, for example Pikachu HP 156 → 168.
+- [x] Pikachu HP 156 → 168. He went 45.8% → 51.3%, but Pikachu against Machop did not
+      move (20.0%).
+- [x] Aqua Tail 45 → 50 PWR. Pikachu against Squirtle went 95.0% → about 71%, and the
+      spread stayed tight at 8.5 points.
+- [ ] Pikachu against Squirtle is still the worst pair at about 71%. Three hits at 58 can
+      roll as low as 159, which Pikachu's 168 HP survives. To make the three-hit sure, Aqua
+      Tail needs 56 PWR (64 a hit, 59 at the lowest roll). That also gives Squirtle's special
+      160, which would kill a full Mew outright, so try it only with a smaller multiplier.
 - [x] The picker fits seven cards on one screen without scrolling: four in the first row,
       three centered in the second. Cards are 72 wide and 183 to 195 tall, and the screen
       reads 669 px of content in a 669 px box.

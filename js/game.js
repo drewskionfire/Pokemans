@@ -46,14 +46,15 @@
       // Thunderbolts (58 + 20 each) from killing him.
       // ATK 24 gives +8 DMG. ATK 26 was tried and gave +9, but it did not help
       // against Pikachu and it pushed the other four apart, so he went back.
-      // Aqua Tail is 45. At 64 it killed Pikachu in two, but it also killed
-      // Charmander in two, so it was put back. Try the special's bar instead.
+      // Aqua Tail is 50, so it hits for 58. Three of them make 174, which reaches
+      // Pikachu's 168 HP and Mew's 160. At 64 it killed Pikachu and Charmander in
+      // two, so it stays below that.
       maxHp: 160,
       attack: 24,
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 45, accuracy: 0.92 },
+        { name: 'Aqua Tail', type: 'Water', power: 50, accuracy: 0.92 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 40% of its HP.
@@ -111,10 +112,10 @@
       portraitBg: 'linear-gradient(145deg, #fffbe6, #ffe083)',
       // The first Lightning Pokémon. He gets the +20 hit on Water, so Squirtle
       // takes a weakness hit at last. Machop gets the +20 hit on him.
-      // HP 156: Machop's Cross Chop hits for 76 with the weakness, so two of them
-      // used to kill a 145 HP Pikachu. At 156 they take three. Three Aqua Tails
-      // (53 each) still kill him, so the Squirtle fight does not change.
-      maxHp: 156,
+      // HP 168: Machop's Cross Chop hits for 76 with the weakness, so two of them
+      // used to kill a 145 HP Pikachu. Three Aqua Tails (53 each) still kill him,
+      // and three Thunderbolts still kill a 160 HP Mew.
+      maxHp: 168,
       attack: 28,
       moves: [
         { name: 'Thunder Shock', type: 'Lightning', power: 35, accuracy: 1 },
