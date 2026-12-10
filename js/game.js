@@ -44,9 +44,11 @@
       name: 'Squirtle',
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
-      // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
-      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
-      maxHp: 290,
+      // HP 242, not the 290 of the other six. The special always strikes first, so it
+      // always wins the turn that decides a five-hit race: at 290 HP he won 75.3% of his
+      // games, at 245 HP 59.5%, at 240 HP 46.0%. 242 is the midpoint. HP is a steep lever
+      // for him because four foe hits are worth about 240. His best move makes 60 DMG.
+      maxHp: 242,
       attack: 24,
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },

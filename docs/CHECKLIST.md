@@ -87,10 +87,14 @@ screenshots/        check images, not part of the game, ignored by git
       Squirtle on the turn the special is ready, and Pikachu's Volt Tackle (FIRST) always
       moved first. The special now has priority 2 and always strikes first. The cost is
       large: Squirtle went from 54.8% to 75.3%. See the run below.
-- [ ] Squirtle is now far ahead at 75.3%, and the spread is 32 points. He needs a step
+- [x] Squirtle is now far ahead at 75.3%, and the spread is 32 points. He needs a step
       back. The special is the cause: he wins 299 of the 299 games where it appears and
       2 of the 101 games where it does not. The levers are the 25% bar and the 1.9x
       multiplier, or a lower Aqua Tail. Decide which one to try.
+      Done: the multiplier and the bar cannot change the kill, so Squirtle's HP is 242. He
+      now wins 52.8% and the spread is 10.7 points.
+- [ ] Mew (58.5%) and Tyranitar (54.8%) sit above the middle of a 10.7-point spread. Decide
+      if Mew needs a small cut.
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
 - [ ] The new baseline is 290 HP for all seven, 60 damage on every strongest move and a +10
@@ -141,6 +145,59 @@ Win rate against each foe:
   bar almost every time.
 - Decision taken: keep a cushion and retune the damage numbers and the weakness bonus to
   match it. The new run is below.
+
+### Tune Squirtle's HP for the always-first special, December 2026
+
+The always-first special made Squirtle win 75.3%. A probe of 120 games showed the cause:
+the special wins the turn that decides the five-hit race (97 of 97 games where it appeared),
+and he only lost when a miss kept the foe above the 25% bar. The special is 114 DMG against
+a 72 HP bar, so no damage or multiplier change can stop it from being the finisher. HP is the
+only smooth lever, so Squirtle now has 242 HP and the other six stay at 290.
+
+Squirtle's HP, 400 battles each, foe random from the other six:
+
+| HP | Win rate |
+|---|---|
+| 290 | 75.3% (301/400) |
+| 245 | 59.5% (238/400) |
+| 240 | 46.0% (184/400) |
+| 242 | 52.8% (211/400) |
+
+The lever is steep because four foe hits are worth about 240 DMG. Five HP on this one stat is
+worth about 13 points of win rate.
+
+Seven Pokémon at 242 HP for Squirtle, 400 battles each, foe random from the other six:
+
+| You pick | Win rate | Run before |
+|---|---|---|
+| Mew | 58.5% (234/400) | 55.8% |
+| Tyranitar | 54.8% (219/400) | 50.5% |
+| Squirtle | 52.8% (211/400) | 75.3% |
+| Pikachu | 51.8% (207/400) | 45.8% |
+| Bulbasaur | 50.3% (201/400) | 43.3% |
+| Charmander | 49.0% (196/400) | 46.5% |
+| Machop | 47.8% (191/400) | 43.8% |
+
+Spread: 10.7 points, 47.8% to 58.5%. Mew and Tyranitar are the two above the middle.
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 56.3% (40/71) | 61.0% (36/59) | 33.8% (26/77) | 51.9% (28/54) | 47.1% (32/68) | 47.9% (34/71) |
+| Squirtle | 58.9% (43/73) | — | 48.4% (30/62) | 56.3% (40/71) | 40.7% (22/54) | 51.4% (36/70) | 57.1% (40/70) |
+| Machop | 55.7% (39/70) | 62.1% (41/66) | — | 29.3% (22/75) | 56.0% (42/75) | 43.9% (25/57) | 38.6% (22/57) |
+| Mew | 55.0% (44/80) | 71.0% (44/62) | 59.7% (40/67) | — | 57.7% (41/71) | 59.3% (35/59) | 49.2% (30/61) |
+| Pikachu | 54.2% (39/72) | 88.7% (47/53) | 40.5% (34/84) | 38.9% (21/54) | — | 34.3% (23/67) | 61.4% (43/70) |
+| Bulbasaur | 43.1% (25/58) | 61.2% (41/67) | 51.9% (41/79) | 43.1% (28/65) | 48.4% (30/62) | — | 52.2% (36/69) |
+| Tyranitar | 52.1% (37/71) | 67.1% (57/85) | 60.0% (30/50) | 50.9% (28/55) | 52.6% (40/76) | 42.9% (27/63) | — |
+
+- Every Squirtle win came in a game where the special appeared. All 216 games where it did
+  not appear were losses at 240 HP, and 162 of 162 at 245 HP.
+- Pikachu beats Squirtle 88.7% of the time. Squirtle's HP is low and Pikachu lands +10
+  weakness hits with Thunderbolt.
+- `index.html` now loads `js/game.js?v=4`. The preview host cached the old script, and a run
+  used 290 HP after the file had changed. Bump the number after each edit to `js/game.js`.
 
 ### Special always strikes first: seven Pokémon, December 2026
 
