@@ -1,5 +1,8 @@
 # Reference: Pokémon types
 
+For the full 18-type chart with the 2×, ½× and 0× numbers, see
+`docs/reference/pokemondb-types.md` (harvested from https://pokemondb.net/type).
+
 Saved from `pokemon_types.csv` and `pokemon_complete.csv`, December 2026.
 These are the real games' rules. Our game does not use them. Pikachu is now the
 first Lightning Pokémon, and this chart is the reference for the ones after him.
@@ -38,14 +41,20 @@ Our game uses one chain of 7 types and a flat +10 damage for a weakness hit:
 
     Fire -> Water -> Lightning -> Fighting -> Psychic -> Darkness -> Grass -> Fire
 
+Our game also has a Metal type for Steelix. Metal is weak to Fire (it is in the chain map,
+but no other type leads to it), and Steelix also takes the Fire and Fighting weakness hits
+from the real chart. Lightning takes 10 less from Metal moves, and that is the only
+defence in the game.
+
 Read an arrow as "is weak to". Our chain matches the real chart on these steps:
 Water beats Fire, Lightning (electric) beats Water, Psychic beats Fighting,
 Darkness beats Psychic.
 
 Two steps do not match the real games:
 - Lightning is weak to Fighting. In the real chart electric is weak to ground.
-- Darkness is weak to Fire. In the real chart dark is weak to fighting, bug
-  and fairy.
+- Darkness is weak to Grass. In the real chart dark is weak to fighting, bug
+  and fairy. (This line used to say Fire, which was a reading mistake: in our
+  chain Grass beats Darkness, and the code and the batches agree with that.)
 
 ## What this means for the next Pokémon
 

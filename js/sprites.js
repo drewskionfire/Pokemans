@@ -279,5 +279,36 @@ window.POCKET_ART = {
       <path d="M 70 74 L 76 82 L 66 82 Z" fill="#3d7a4b" stroke="#2f5c39" stroke-width="2.4" stroke-linejoin="round"/>
       <ellipse cx="22" cy="60" rx="7.5" ry="11" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" transform="rotate(-14 22 60)"/>
       <ellipse cx="78" cy="60" rx="7.5" ry="11" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" transform="rotate(14 78 60)"/>
-      <ellipse cx="50" cy="24" rx="21" ry="15" fill="#57a066" stroke="#2f5c39" stroke-width="3"/>`
+      <ellipse cx="50" cy="24" rx="21" ry="15" fill="#57a066" stroke="#2f5c39" stroke-width="3"/>`,
+
+  // Steelix: a stack of rock segments under a steel head. Front view.
+  steelixFront: `
+      <path d="M 30 88 L 20 94 L 34 96 Z" fill="#8b9199" stroke="#4b4f57" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="82" rx="19" ry="11" fill="#8b9199" stroke="#4b4f57" stroke-width="3"/>
+      <path d="M 78 76 L 90 72 L 80 84 Z" fill="#6f757d" stroke="#4b4f57" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="64" rx="22" ry="12" fill="#9aa0a8" stroke="#4b4f57" stroke-width="3"/>
+      <path d="M 20 62 L 8 58 L 18 70 Z" fill="#6f757d" stroke="#4b4f57" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="46" rx="19" ry="11" fill="#8b9199" stroke="#4b4f57" stroke-width="3"/>
+      <path d="M 76 44 L 88 38 L 78 50 Z" fill="#6f757d" stroke="#4b4f57" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="27" rx="20" ry="14" fill="#a7adb5" stroke="#4b4f57" stroke-width="3"/>
+      <path d="M 36 14 L 50 2 L 64 14 Z" fill="#b9c0c8" stroke="#4b4f57" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 34 34 L 66 34 L 60 44 L 54 38 L 50 44 L 46 38 L 40 44 Z" fill="#f0f2f4" stroke="#4b4f57" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="41" cy="24" rx="4.6" ry="5" fill="#c0392b" stroke="#4b4f57" stroke-width="1.8"/>
+      <ellipse cx="59" cy="24" rx="4.6" ry="5" fill="#c0392b" stroke="#4b4f57" stroke-width="1.8"/>
+      <ellipse cx="38" cy="90" rx="8" ry="5" fill="#9aa0a8" stroke="#4b4f57" stroke-width="2.4"/>
+      <ellipse cx="62" cy="90" rx="8" ry="5" fill="#9aa0a8" stroke="#4b4f57" stroke-width="2.4"/>`,
+
+  // Steelix, back view: the same segments with the tail toward the camera.
+  steelixBack: `
+      <path d="M 70 88 L 80 94 L 66 96 Z" fill="#8b9199" stroke="#4b4f57" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="82" rx="19" ry="11" fill="#8b9199" stroke="#4b4f57" stroke-width="3"/>
+      <ellipse cx="50" cy="64" rx="22" ry="12" fill="#9aa0a8" stroke="#4b4f57" stroke-width="3"/>
+      <path d="M 80 62 L 92 58 L 82 70 Z" fill="#6f757d" stroke="#4b4f57" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="46" rx="19" ry="11" fill="#8b9199" stroke="#4b4f57" stroke-width="3"/>
+      <path d="M 24 44 L 12 38 L 22 50 Z" fill="#6f757d" stroke="#4b4f57" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="27" rx="20" ry="14" fill="#a7adb5" stroke="#4b4f57" stroke-width="3"/>
+      <path d="M 36 14 L 50 2 L 64 14 Z" fill="#b9c0c8" stroke="#4b4f57" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 50 34 L 56 42 L 50 50 L 44 42 Z" fill="#8b9199" stroke="#4b4f57" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="90" rx="8" ry="5" fill="#9aa0a8" stroke="#4b4f57" stroke-width="2.4"/>
+      <ellipse cx="62" cy="90" rx="8" ry="5" fill="#9aa0a8" stroke="#4b4f57" stroke-width="2.4"/>`
 };

@@ -9,6 +9,16 @@
   // run low, which leaves the pair near even.
   const WEAKNESS_BONUS = 10;
 
+  // A defence from the real chart: a ½× hit does a flat 10 less. One relation is on for
+  // now, so the Steelix test can show it. The other seven pairs have no defence and keep
+  // the numbers they had.
+  const RESIST_CUT = 10;
+  const RESIST_FROM = { Lightning: ['Metal'] };
+
+  // A second weakness where the real chart has one and our single chain cannot hold it.
+  // Steel takes 2× from Fire and from Fighting, so Steelix takes both weakness hits.
+  const EXTRA_WEAK_TO = { Metal: ['Fighting'] };
+
   // Each type is weak to the next one in the Pocket type chain.
   const WEAKNESS_TO = {
     Grass: 'Fire',
@@ -171,6 +181,26 @@
         { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.92 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
+    },
+
+    // TEMP: Steelix is here to test the Steel (Metal) type against Pikachu. In the final
+    // game he is the last step of the Onix line, so this entry moves or grows when that
+    // line exists. He is a wall: 320 HP, the most in the roster, and low ATK.
+    // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
+    // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
+    steelix: {
+      id: 'steelix',
+      name: 'Steelix',
+      type: 'Metal',
+      portraitBg: 'linear-gradient(145deg, #eef1f4, #9aa3ad)',
+      maxHp: 320,
+      attack: 26,
+      moves: [
+        { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
+        { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
+        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.9 },
+        { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
+      ]
     }
   };
 
@@ -252,20 +282,44 @@
   /* =========================================================
      DAMAGE MATH
      ========================================================= */
+  function weakNames(type) {
+    const extra = EXTRA_WEAK_TO[type] || [];
+    return [weaknessOf(type) || '—'].concat(extra).join(', ');
+  }
+
   function weaknessBonus(defender, move) {
-    return weaknessOf(defender.type) === move.type ? WEAKNESS_BONUS : 0;
+    if (weaknessOf(defender.type) === move.type) return WEAKNESS_BONUS;
+    const extra = EXTRA_WEAK_TO[defender.type] || [];
+    return extra.indexOf(move.type) !== -1 ? WEAKNESS_BONUS : 0;
+  }
+
+  function resistCut(defender, move) {
+    const list = RESIST_FROM[defender.type] || [];
+    return list.indexOf(move.type) !== -1 ? RESIST_CUT : 0;
+  }
+
+  function resistNames(type) {
+    const list = RESIST_FROM[type] || [];
+    return list.length ? list.join(', ') : '—';
   }
 
   function resolveDamage(attacker, defender, move) {
     const bonus = weaknessBonus(defender, move);
+    const cut = resistCut(defender, move);
     const base = move.power + Math.round(attacker.attack * 0.35);
     const scaled = Math.round(base * (0.92 + Math.random() * 0.16));
-    return { total: scaled + bonus, scaled: scaled, weaknessHit: bonus > 0 };
+    return {
+      total: Math.max(1, scaled + bonus - cut),
+      scaled: scaled,
+      weaknessHit: bonus > 0,
+      resistHit: cut > 0
+    };
   }
 
   // Average damage, used by the AI to spot a knockout.
   function estimateDamage(attacker, defender, move) {
-    return Math.round(move.power + attacker.attack * 0.35 + weaknessBonus(defender, move));
+    const raw = move.power + attacker.attack * 0.35 + weaknessBonus(defender, move) - resistCut(defender, move);
+    return Math.round(Math.max(1, raw));
   }
 
   function applyDamage(defender, total) {
@@ -296,7 +350,15 @@
     const base = best.power + Math.round(attacker.attack * 0.35);
     const boosted = Math.round(base * sp.multiplier);
     const bonus = weaknessBonus(defender, sp);
-    return { moveName: best.name, base: base, boosted: boosted, bonus: bonus, total: boosted + bonus };
+    const cut = resistCut(defender, sp);
+    return {
+      moveName: best.name,
+      base: base,
+      boosted: boosted,
+      bonus: bonus,
+      cut: cut,
+      total: Math.max(1, boosted + bonus - cut)
+    };
   }
 
   /* =========================================================
@@ -325,8 +387,10 @@
     dom.grid.classList.toggle('pick-grid-tight', list.length >= 5);
     dom.grid.classList.toggle('pick-grid-five', list.length === 5);
     dom.grid.classList.toggle('pick-grid-seven', list.length === 7);
+    dom.grid.classList.toggle('pick-grid-eight', list.length === 8);
     list.forEach(function (mon) {
-      const weak = weaknessOf(mon.type) || '—';
+      const weak = weakNames(mon.type);
+      const res = resistNames(mon.type);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pick-card';
@@ -334,10 +398,10 @@
         '<span class="pick-portrait" style="background:' + mon.portraitBg + '">' + spriteSvg(mon.id, 'front') + '</span>' +
         '<span class="pick-name">' + mon.name + '</span>' +
         '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>' +
-        '<span class="weak-tag">Weak to ' + weak + '</span>' +
+        '<span class="weak-tag">Weak to ' + weak + ' · resists ' + res + '</span>' +
         '<span class="pick-stats">HP ' + mon.maxHp + ' · ATK ' + mon.attack + '</span>' +
         '<span class="pick-moves">' + mon.moves.map(function (m) { return m.name; }).join(' · ') + '</span>';
-      btn.setAttribute('aria-label', 'Choose ' + mon.name + ', ' + mon.type + ' type, ' + mon.maxHp + ' HP, weak to ' + weak);
+      btn.setAttribute('aria-label', 'Choose ' + mon.name + ', ' + mon.type + ' type, ' + mon.maxHp + ' HP, weak to ' + weak + ', takes less damage from ' + res);
       btn.addEventListener('click', function () { startBattle(mon.id); });
       dom.grid.appendChild(btn);
     });
@@ -517,6 +581,9 @@
     if (dmg.weaknessHit) {
       lines.push({ text: 'Weakness hit! +' + WEAKNESS_BONUS + ' (' + dmg.scaled + ' → ' + dmg.total + ')', kind: 'weak' });
     }
+    if (dmg.resistHit) {
+      lines.push({ text: 'Resisted! −' + RESIST_CUT + ' (' + dmg.scaled + ' → ' + dmg.total + ')', kind: 'weak' });
+    }
     addLog(lines);
 
     await sleep(380);
@@ -554,7 +621,8 @@
       {
         text: 'Critical hit! ' + sp.multiplier + '× ' + dmg.moveName +
           ' (' + dmg.base + ' → ' + dmg.boosted + ')' +
-          (dmg.bonus ? ' + ' + dmg.bonus + ' weakness' : ''),
+          (dmg.bonus ? ' + ' + dmg.bonus + ' weakness' : '') +
+          (dmg.cut ? ' − ' + dmg.cut + ' resisted' : ''),
         kind: 'special'
       }
     ]);
@@ -687,7 +755,7 @@
       $(role + '-name').textContent = mon.name;
       typeEl.textContent = mon.type;
       typeEl.className = 'type-pill type-' + mon.type.toLowerCase();
-      $(role + '-weakness').textContent = 'Weak: ' + weak;
+      $(role + '-weakness').textContent = 'Weak: ' + weakNames(mon.type) + ' · Resists: ' + resistNames(mon.type);
       orderEl.textContent = goesFirst ? '1ST' : '2ND';
       orderEl.className = goesFirst ? 'order-badge first-badge' : 'order-badge';
 

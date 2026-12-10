@@ -97,12 +97,23 @@ screenshots/        check images, not part of the game, ignored by git
       Mew was the clear top at 61.0% in the next run. Cut: ATK 30 → 27 and Psychic 95% →
       100%. He now wins 50.7% to 55.5%. See the section below.
 - [x] Pikachu (55.5%) was the top. Cut: Thunderbolt 92% → 90% accuracy, because the
-      damage could not move without a cliff. He now averages 52.6%. See the section below.
-- [ ] Squirtle (56.4%), Mew (56.0%) and Charmander (55.2%) are now the three highest, and
-      they are inside the run-to-run noise of this harness. Measure twice before a cut.
-- [ ] One run of 400 is not a firm number. The same build gave Squirtle 52.5% to 59.0% in
-      four runs, because the foe mix varies (Pikachu appears in 45 to 85 of the 400 games).
-      Three runs of 400 per Pokémon is the smallest useful sample.
+      damage could not move without a cliff. He averages 52.1% in the fixed-foe batch.
+- [ ] Use the fixed-foe batch from here. A rate near 53% is level in that harness, not 50%.
+      See "Fixed-foe batch" below for why.
+- [ ] Machop (48.2%) is the low one and Charmander (56.1%) the high one, a 7.9-point spread.
+      Machop loses the Mew pair 22.7% to 68.9% and the Squirtle pair 72.7% to 55.3%.
+- [ ] The widest pair is still Pikachu against Squirtle: 88.6% and 40.2% (sum 129). Next is
+      Bulbasaur against Charmander: 31.1% and 53.8% (sum 85). Balance the pairs, not the
+      totals, because a lopsided pair moves both Pokémon the same way.
+- [x] A second type lever (each type takes 20 or 10 less from another type) was tested and
+      is not kept. It breaks pairs: 16 of 42 per-foe cells fall outside 30% to 70% at −20.
+      One flat 10 is a whole hit in a five-hit fight.
+- [ ] If the type chart should carry more of the balance, the fight needs more hits first.
+      Test a higher HP bar with lower damage a hit (for example 600 HP and 60 damage), then
+      try the defence again on that build.
+- [x] One run of 400 was not a firm number. The same build gave Squirtle 52.5% to 59.0% in
+      four runs, because the foe mix varied (Pikachu appeared in 45 to 85 of the 400 games).
+      The fixed-foe batch below fixes the mix, and the drift fell to 0 to 3.5 points.
 - [ ] Mew is the most accurate Pokémon now. His best move is 49 PWR at 100%, and every
       other strongest move is 49 to 52 PWR at 90% to 92%. Decide if 100% stays.
 - [ ] The Pikachu/Squirtle pair stays wide: Pikachu wins 86.2% of it and Squirtle 39.0%.
@@ -162,6 +173,203 @@ Win rate against each foe:
   bar almost every time.
 - Decision taken: keep a cushion and retune the damage numbers and the weakness bonus to
   match it. The new run is below.
+
+### Steelix, temporary, December 2026
+
+Steelix is in the roster to test the Steel (our `Metal`) type against Pikachu. He is
+marked TEMP in `js/game.js`: in the final game he is the last step of the Onix line, so
+that entry moves or grows when the line exists.
+
+- Type: Metal. HP 320, the most in the roster, and ATK 26, so he is a wall, not a hitter.
+- Moves: Iron Tail (Metal 50, 90%), Crunch (Darkness 45, 95%), Slam (Colorless 40, 95%),
+  Bind (Colorless 25, FIRST).
+- Two chart rules came in with him, and they touch no other pair:
+  - Steel takes 2× from Fire and from Fighting there. Our chain holds one weakness, so the
+    second one is a small extra list: Steelix takes the weakness hit from Charmander and
+    from Machop.
+  - Steel moves do ½× to an Electric Pokémon there, so Pikachu takes 10 less from his
+    Metal moves. This is the only defence in the game: the other eight types have none.
+
+Fixed-foe batch, now 8 Pokémon and 7 foes, so 462 battles each (66 against each foe):
+
+| You pick | Win rate |
+|---|---|
+| Charmander | 57.4% (265/462) |
+| Pikachu | 55.2% (255/462) |
+| Squirtle | 55.0% (254/462) |
+| Steelix | 52.6% (243/462) |
+| Machop | 51.3% (237/462) |
+| Mew | 48.7% (225/462) |
+| Bulbasaur | 47.4% (219/462) |
+| Tyranitar | 47.2% (218/462) |
+
+Spread 10.2 points, mean 51.9%. Do not line this up with the 7-Pokémon batch: the foe
+mix changed, so every rate moved.
+
+The Pikachu test, 66 games each way:
+
+| Pair | Pikachu as player | Steelix as player |
+|---|---|---|
+| Pikachu vs Steelix | 62.1% (41/66) | 30.3% (20/66) |
+
+The type says Pikachu should have the edge and he does: his Lightning does full damage to
+Metal, and Steelix's Metal moves lose 10 to Pikachu. That pair is also the closest pair in
+the game: 62.1% and 30.3% add up to 92, where Pikachu against Squirtle adds up to 129.
+
+Steelix against the rest (as the player): Tyranitar 72.7%, Squirtle 75.8%, Bulbasaur 65.2%,
+Mew 54.5%, Charmander 36.4%, Machop 33.3%, Pikachu 30.3%. He loses to the two types that
+land a weakness hit on him and beats the slow ones, which is what a wall should do.
+
+Open points:
+
+- [ ] Steelix is TEMP. Decide his evolution line (Onix first?) and whether the roster keeps
+      a Steel Pokémon at all.
+- [ ] The defence is on for one relation only. If a second Steel Pokémon arrives, the rule
+      needs a real home. The full version from the chart is in the test below, and that one
+      measured worse.
+- [ ] The 8-card picker is a new grid class, `pick-grid-eight`. I could not open the page in
+      a browser, so the layout is unchecked.
+
+### Test: a second type lever, a resistance, December 2026
+
+Idea from the user: give every type a defence as well as a weakness. Each type would take
+20 less damage from one other type, for example Pikachu takes less from Steel. The offence
+stays at +10, because +20 was already tested and rejected (the bonus alone decided a weak
+fight).
+
+Which type gives the defence: the type that beats the type that beats you. Fire is weak to
+Water, and Water is weak to Lightning, so Fire takes less from Lightning. This gives every
+type one defence against a type that is not its weakness:
+
+| Type | Weak to | Takes less from |
+|---|---|---|
+| Fire | Water | Lightning |
+| Water | Lightning | Fighting |
+| Lightning | Fighting | Psychic |
+| Fighting | Psychic | Darkness |
+| Psychic | Darkness | Grass |
+| Darkness | Grass | Fire |
+| Grass | Fire | Water |
+
+It was built, run with the fixed-foe batch (396 battles each), then taken out again.
+
+| Cut | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar | Spread |
+|---|---|---|---|---|---|---|---|---|
+| No defence (kept) | 56.1% | 55.6% | 48.2% | 54.5% | 52.1% | 52.4% | 51.9% | 7.9 |
+| −10 (tried) | 54.8% | 49.2% | 52.0% | 53.3% | 57.6% | 47.5% | 53.3% | 10.1 |
+| −20 (tried) | 53.3% | 53.0% | 52.3% | 53.8% | 51.0% | 47.7% | 55.8% | 8.1 |
+
+The totals look close, but the pairs give it away. Count the 42 per-foe cells that fall
+outside 30% to 70%:
+
+- No defence: 3 cells, the worst is Pikachu against Squirtle at 88.6%.
+- −10: 15 cells. Charmander beat Pikachu 90.9% and lost to Tyranitar 16.7%. Squirtle beat
+  Bulbasaur 13.6%. Mew beat Bulbasaur 80.3% and lost to Pikachu 18.2%.
+- −20: 16 cells, and 10 of them sit at 1.5% to 4.5% or 95% to 100%. Charmander won 66 of 66
+  against Pikachu and 1 of 66 against Tyranitar. Mew won 66 of 66 against Bulbasaur and 3 of
+  66 against Pikachu. Tyranitar won 65 of 66 against Charmander.
+
+Why it fails: at about 60 damage a hit on a 290 HP bar, a fight is a five-hit race. Ten
+damage is a whole hit, so a weakness and a defence on the same pair is a two-hit swing, and
+a 20 cut turns a five-hit kill into an eight-hit kill. The type levers are simply too big for
+this damage-to-HP ratio.
+
+Verdict: not kept. `js/game.js` and `index.html` are back at the build that was committed,
+and the version tag stays at `?v=8`. A check run after the revert gave Pikachu 53.5%, which
+is inside the 51.3% to 53.0% from the fixed-foe batch.
+
+#### The same test with the real chart, later in December 2026
+
+Then I used the real chart instead of a made-up rule: every ½× relation on
+https://pokemondb.net/type became a flat 10 off, limited to the types we have. Fire takes ½
+from Fire and Grass, Grass takes ½ from Water, Grass and Lightning, Fighting takes ½ from
+Dark, Psychic takes ½ from Fighting and Psychic, and so on. The 0× rows were left out,
+because Psychic does 0 to Dark there and Mew could then never hurt Tyranitar.
+
+One round of the fixed-foe batch, 396 battles each:
+
+| You pick | Win rate |
+|---|---|
+| Mew | 59.1% (234/396) |
+| Bulbasaur | 57.1% (226/396) |
+| Charmander | 54.3% (215/396) |
+| Squirtle | 51.5% (204/396) |
+| Machop | 49.7% (197/396) |
+| Pikachu | 48.0% (190/396) |
+| Tyranitar | 46.0% (182/396) |
+
+Spread 13.1 points, against 7.9 with no defence, so this is worse than the made-up rule.
+The pairs show why: Mew won 66 of 66 against Machop, Charmander won 59 of 66 against
+Bulbasaur, and Bulbasaur won 3 of 66 against Charmander. A resistance is a whole hit too,
+and it lands on top of a weakness, so the swing doubles.
+
+Verdict: not kept either. Reverted again, `?v=8` again, and no game file changed.
+
+#### What the chart cannot fix
+
+The real chart agrees with the direction of our three widest pairs: Lightning beats Water,
+Psychic beats Fighting, and Fire beats Grass. Our worst pairs are Pikachu over Squirtle
+(88.6% and 40.2%), Mew over Machop (68.9% and 22.7%) and Charmander over Bulbasaur (53.8%
+and 31.1%). The type data says those directions are right. So the wideness comes from the
+stats and the hit counts, not from the type rules, and a type change cannot close it.
+
+One real error did come out of the chart: `docs/reference/type-chart.md` said our Darkness
+is weak to Fire. The chain and the code both have Darkness weak to Grass, and the batches
+agree. That line is fixed.
+
+### Fixed-foe batch, December 2026
+
+Method change. The random foe used to give every run a different mix, and that mix moved a
+rate by up to 6 points. Every run now faces each foe the same number of times.
+
+- 400 does not divide by six, so a run is 396 battles: 66 against each of the other six.
+- Half of the games against each foe go first and half go second. Heads is forced, so the
+  coin is 33 heads and 33 tails per foe.
+- The harness plays the strongest move and clicks the special when it is ready, as before.
+  It now runs in Node with jsdom against the local server, because the preview browser
+  stopped connecting. It loads `index.html` and `js/game.js` unchanged, sets reduced motion
+  the same way and waits for the same DOM states. The one browser run with the fixed mix
+  gave Pikachu 51.0% and jsdom gave 51.3% and 53.0%, so the two harnesses agree.
+
+Two rounds, 396 battles per Pokémon per round:
+
+| You pick | Round 1 | Round 2 | Both rounds | Run before |
+|---|---|---|---|---|
+| Charmander | 55.6% (220/396) | 56.6% (224/396) | 56.1% (444/792) | 55.2% |
+| Squirtle | 55.1% (218/396) | 56.1% (222/396) | 55.6% (440/792) | 56.4% |
+| Mew | 56.3% (223/396) | 52.8% (209/396) | 54.5% (432/792) | 56.0% |
+| Bulbasaur | 52.3% (207/396) | 52.5% (208/396) | 52.4% (415/792) | 53.1% |
+| Pikachu | 51.3% (203/396) | 53.0% (210/396) | 52.1% (413/792) | 52.6% |
+| Tyranitar | 51.5% (204/396) | 52.3% (207/396) | 51.9% (411/792) | 54.5% |
+| Machop | 48.2% (191/396) | 48.2% (191/396) | 48.2% (382/792) | 50.9% |
+
+- The spread is 7.9 points, 48.2% to 56.1%.
+- The round-to-round drift is now 0 to 3.5 points, against up to 6 points with the random
+  foe mix. Machop gave the same number twice, and Mew moved the most (3.5 points).
+- The seven rates average 53.0%, so 53% is the level line in this harness and 50% is not.
+  The player side is stronger than the AI side: only the player can fire the special, and
+  the AI picks at random among its weakness moves 70% of the time, which is sometimes its
+  weaker move. Compare the Pokémon with each other, not with 50%.
+
+Win rate against each foe, both rounds together, 132 games per cell:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 68.9% (91) | 56.8% (75) | 50.0% (66) | 51.5% (68) | 53.8% (71) | 55.3% (73) |
+| Squirtle | 60.6% (80) | — | 55.3% (73) | 64.4% (85) | 40.2% (53) | 58.3% (77) | 54.5% (72) |
+| Machop | 47.7% (63) | 72.7% (96) | — | 22.7% (30) | 52.3% (69) | 46.2% (61) | 47.7% (63) |
+| Mew | 55.3% (73) | 66.7% (88) | 68.9% (91) | — | 50.0% (66) | 47.0% (62) | 39.4% (52) |
+| Pikachu | 43.2% (57) | 88.6% (117) | 39.4% (52) | 52.3% (69) | — | 43.2% (57) | 46.2% (61) |
+| Bulbasaur | 31.1% (41) | 62.9% (83) | 53.8% (71) | 56.8% (75) | 62.9% (83) | — | 47.0% (62) |
+| Tyranitar | 49.2% (65) | 65.9% (87) | 50.0% (66) | 56.1% (74) | 53.0% (70) | 37.1% (49) | — |
+
+- The special was ready in 216 of 396 Squirtle games in round 1 and 221 in round 2. Every
+  special won its battle.
+- The pair with the widest gap in both directions is Pikachu against Squirtle: 88.6% and
+  40.2%. That pair is the main reason Pikachu is not the lowest.
+- Bulbasaur against Charmander is lopsided the same way in both directions: Charmander wins
+  53.8% and Bulbasaur wins 31.1%. Fire hits Grass for the weakness bonus, so Charmander
+  holds that pair both ways.
 
 ### Pikachu cut, December 2026
 

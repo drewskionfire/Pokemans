@@ -1059,6 +1059,46 @@ button {
   .select-header p { font-size: 0.72rem; }
 }
 
+.type-metal {
+  background: rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+  border-color: rgba(203, 213, 225, 0.55);
+}
+
+/* Eight cards: two rows of four, the same card shapes as the seven-card grid. */
+.pick-grid-eight {
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.pick-grid-eight .pick-card {
+  grid-column: span 2;
+  padding: 6px 4px;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.pick-grid-eight .pick-portrait {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.pick-grid-eight .pick-name {
+  font-size: 0.7rem;
+}
+
+.pick-grid-eight .type-pill,
+.pick-grid-eight .weak-tag {
+  font-size: 0.5rem;
+  padding: 1px 4px;
+  white-space: normal;
+}
+
+.pick-grid-eight .pick-stats {
+  font-size: 0.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
