@@ -96,13 +96,18 @@
       // The only one who can hit Machop's weakness. He had the lowest win
       // rate, so Psychic is a little more accurate (88% -> 95%).
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
-      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      // stat change cannot flip a pair by one hit.
+      // ATK 30 -> 27 is -1 DMG a hit, so his best move now makes 58. He won 61.0%
+      // at ATK 30, where five hits of 59 are 295 against a 290 HP bar. Five hits of
+      // 58 are exactly 290, so the five-hit kill is a coin toss and he fell to 46.0%.
+      // ATK 24 was tried too: it drops him to 40.3%, because five hits of 57 fall
+      // short and he needs six. Psychic is now 100% accurate to put the miss back.
       maxHp: 290,
-      attack: 30,
+      attack: 27,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 49, accuracy: 0.95 },
+        { name: 'Psychic', type: 'Psychic', power: 49, accuracy: 1 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },

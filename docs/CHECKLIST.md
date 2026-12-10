@@ -93,8 +93,20 @@ screenshots/        check images, not part of the game, ignored by git
       multiplier, or a lower Aqua Tail. Decide which one to try.
       Done: the multiplier and the bar cannot change the kill, so Squirtle's HP is 242. He
       now wins 52.8% and the spread is 10.7 points.
-- [ ] Mew (58.5%) and Tyranitar (54.8%) sit above the middle of a 10.7-point spread. Decide
-      if Mew needs a small cut.
+- [x] Mew (58.5%) and Tyranitar (54.8%) sat above the middle of a 10.7-point spread, and
+      Mew was the clear top at 61.0% in the next run. Cut: ATK 30 → 27 and Psychic 95% →
+      100%. He now wins 50.7% to 55.5%. See the section below.
+- [ ] Pikachu (55.5%) and Charmander (54.5%) are the two highest now, 5.5 and 4.5 points
+      above the middle. The spread is 6.2 points, so both are close enough to leave for now.
+- [ ] Mew is the most accurate Pokémon now. His best move is 49 PWR at 100%, and every
+      other strongest move is 49 to 52 PWR at 92%. Decide if 100% stays or goes back to 95%.
+- [ ] The Pikachu/Squirtle pair stays wide: Pikachu wins 86.2% of it and Squirtle 39.0%.
+      A stat cannot even it. See the probe below. Decide between two rule changes: the
+      special follows turn order again (the pair was 44/48 then, and the spread 6.8), or
+      the pair stays as it is until the ability system arrives.
+- [ ] Tried 400 base HP for all seven, to answer the size and cushion question. Squirtle
+      went to 87.0% and the spread to 45 points. Not kept. HP does not even a pair, because
+      it only moves the hit counts, and the hit counts are what decide a fight.
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
 - [ ] The new baseline is 290 HP for all seven, 60 damage on every strongest move and a +10
@@ -145,6 +157,152 @@ Win rate against each foe:
   bar almost every time.
 - Decision taken: keep a cushion and retune the damage numbers and the weakness bonus to
   match it. The new run is below.
+
+### Mew cut, December 2026
+
+Mew was the top at 61.0%. His best move, Psychic, made 59 DMG: 49 PWR plus 10 from ATK 30.
+Five hits of 59 are 295 against a 290 HP bar, so his five-hit kill was safe, and he needed
+five hits while most foes needed five too.
+
+The HP bar is the cliff. Five hits of 58 are exactly 290, so the kill becomes a coin toss.
+
+| Mew build | Win rate |
+|---|---|
+| ATK 30, Psychic 95% (before) | 61.0% (244/400) |
+| ATK 24, Psychic 95% | 40.3% (161/400) and 39.0% (156/400) |
+| ATK 27, Psychic 95% | 46.0% (180/400) and 47.3% (189/400) |
+| ATK 27, Psychic 100% (kept) | 50.7% (203/400) and 55.5% (222/400) |
+
+- ATK 30 → 24 was the first try. It makes 57, five hits are 285, so he needs six hits and he
+  fell to about 40%. Too far.
+- ATK 27 makes 58. Five hits of 58 are 290, so the five-hit kill is a coin toss and he fell
+  to about 47%.
+- Psychic then went from 95% to 100% accuracy to put back the miss that the ATK cut took
+  away. That build is kept, and four runs of 400 games give 52.9% (846/1600).
+
+### Numbers: seven Pokémon, Mew at ATK 27, December 2026
+
+400 battles per Pokémon, the foe picked at random from the other six.
+Mew 290/27 with Psychic at 100%, the other six unchanged.
+
+| You pick | Win rate | Run before |
+|---|---|---|
+| Pikachu | 55.5% (222/400) | 53.5% |
+| Charmander | 54.5% (218/400) | 50.5% |
+| Bulbasaur | 54.0% (216/400) | 47.5% |
+| Tyranitar | 52.8% (211/400) | 53.3% |
+| Mew | 50.7% (203/400) | 61.0% |
+| Machop | 50.0% (200/400) | 50.0% |
+| Squirtle | 49.3% (197/400) | 51.5% |
+
+Spread: 6.2 points, 49.3% to 55.5%. This is the tightest spread so far, against 6.8 points
+in the retune run and 13.5 in the run before this one.
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 65.2% (43/66) | 54.7% (35/64) | 59.3% (35/59) | 47.9% (35/73) | 57.4% (39/68) | 44.3% (31/70) |
+| Squirtle | 53.7% (36/67) | — | 51.9% (28/54) | 73.8% (48/65) | 30.6% (26/85) | 47.7% (31/65) | 43.8% (28/64) |
+| Machop | 56.1% (37/66) | 72.2% (39/54) | — | 18.8% (12/64) | 51.4% (36/70) | 55.3% (42/76) | 48.6% (34/70) |
+| Mew | 47.6% (30/63) | 66.7% (44/66) | 64.6% (42/65) | — | 36.5% (27/74) | 44.3% (31/70) | 46.8% (29/62) |
+| Pikachu | 47.9% (34/71) | 87.3% (62/71) | 43.2% (32/74) | 49.2% (29/59) | — | 46.2% (30/65) | 58.3% (35/60) |
+| Bulbasaur | 53.5% (38/71) | 68.7% (46/67) | 55.2% (37/67) | 50.0% (31/62) | 43.1% (31/72) | — | 54.1% (33/61) |
+| Tyranitar | 44.6% (33/74) | 62.1% (41/66) | 52.2% (35/67) | 50.0% (31/62) | 54.5% (36/66) | 53.8% (35/65) | — |
+
+- The special appeared in 196 of 400 Squirtle games and won every one.
+- The widest pair is still Pikachu against Squirtle: 87.3% one way and 30.6% the other.
+- The next is Machop against Mew: 18.8% one way and 64.6% the other. Mew's ATK cut made
+  that pair wider, because Machop is the foe that Mew hits with a weakness (Psychic on
+  Fighting) and Mew now needs one more hit for it.
+- Mew's four runs at this build: 50.7%, 55.5%, 50.7% and 54.5%, for 52.9% overall.
+
+### Probe: Pikachu against Squirtle, December 2026
+
+This pair was the widest left, 88.7% in the run before, so it got its own probe. Each battle
+forced this pair, and no stat changed. Build: 290 HP for six, Squirtle 242 HP, +10 weakness
+bonus, special 1.9× at a 25% bar and always first. 400 battles in each direction:
+
+| Player | Wins | Rate |
+|---|---|---|
+| Pikachu | 362/400 | 90.5% |
+| Squirtle | 146/400 | 36.5% |
+
+The same pair reads 90.5% one way and 63.5% the other. The special is the cause: only the
+player can use it. Every Squirtle win used the special (146 of 146).
+
+The stat gap is one hit: Pikachu needs four Thunderbolts for 242 HP (65 to 75 each) and
+Squirtle needs five Aqua Tails for 290 HP (55 to 65 each). Pikachu wins the race by one turn.
+
+Why no stat evens this pair:
+
+- Squirtle's HP does not help the Pikachu side. Pikachu's lowest roll is 65, so four hits are
+  260. Squirtle must pass 260 HP before Pikachu needs a fifth hit, and every value over 260
+  also lifts Squirtle's own rate by more than 20 points.
+- Pikachu's damage does not help either. Squirtle survives four hits only when Thunderbolt
+  falls from 50 to about 33 PWR, and then Pikachu needs seven hits against a 290 HP foe.
+- A stronger move does not help. The harness and the AI both play the strongest move, so a
+  stronger move lands on every foe, not only on Pikachu.
+- The pair total stays above 100% at every HP. The player side gets the special, so the two
+  rates add to about 125%, and each rate moves the same way when HP moves.
+
+### Test: 400 base HP for all seven, December 2026
+
+This tested the idea of a higher base HP, to hold the matchups steady until abilities arrive.
+All seven had 400 HP, with no other change. 200 battles each, foe random from the other six:
+
+| You pick | Win rate | Rate at the current HP |
+|---|---|---|
+| Squirtle | 87.0% (174/200) | 51.5% |
+| Mew | 63.0% (126/200) | 61.0% |
+| Tyranitar | 55.0% (110/200) | 53.3% |
+| Charmander | 50.0% (100/200) | 50.5% |
+| Bulbasaur | 47.5% (95/200) | 47.5% |
+| Pikachu | 46.0% (92/200) | 53.5% |
+| Machop | 42.0% (84/200) | 50.0% |
+
+The pair at 400 HP: Pikachu as player 88.0% (176/200), Squirtle as player 80.5% (161/200).
+
+- A higher HP does not even the pairs. A longer fight gives Squirtle more time to reach the
+  25% bar, so he went from 51.5% to 87.0%.
+- The spread went from 13.5 to 45 points.
+- HP only sets how many hits each side needs. Pikachu's four hits against Squirtle's five
+  stay four against five at any HP, because the +10 weakness bonus does not scale.
+- Not kept. The six are back at 290 HP and Squirtle at 242 HP.
+
+### Numbers: seven Pokémon, re-run at 242 HP, December 2026
+
+No stat changed from commit 6fc2a6e. This run confirms that build with fresh numbers.
+400 battles per Pokémon, the foe picked at random from the other six.
+
+| You pick | Win rate | Run before |
+|---|---|---|
+| Mew | 61.0% (244/400) | 58.5% |
+| Pikachu | 53.5% (214/400) | 51.8% |
+| Tyranitar | 53.3% (213/400) | 54.8% |
+| Squirtle | 51.5% (206/400) | 52.8% |
+| Charmander | 50.5% (202/400) | 49.0% |
+| Machop | 50.0% (200/400) | 47.8% |
+| Bulbasaur | 47.5% (190/400) | 50.3% |
+
+Spread: 13.5 points, 47.5% to 61.0%. Mew is the top.
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 67.8% (40/59) | 50.8% (33/65) | 46.0% (29/63) | 42.2% (27/64) | 65.2% (43/66) | 36.1% (30/83) |
+| Squirtle | 52.6% (40/76) | — | 52.3% (34/65) | 52.2% (35/67) | 39.0% (23/59) | 51.7% (31/60) | 58.9% (43/73) |
+| Machop | 49.2% (31/63) | 72.7% (48/66) | — | 22.7% (17/75) | 56.7% (38/67) | 42.1% (24/57) | 58.3% (42/72) |
+| Mew | 53.6% (37/69) | 77.3% (58/75) | 60.3% (44/73) | — | 54.7% (35/64) | 62.7% (42/67) | 53.8% (28/52) |
+| Pikachu | 53.2% (33/62) | 86.2% (56/65) | 41.6% (32/77) | 44.1% (26/59) | — | 51.7% (31/60) | 46.8% (36/77) |
+| Bulbasaur | 31.5% (23/73) | 64.6% (42/65) | 43.8% (28/64) | 36.5% (23/63) | 47.6% (30/63) | — | 61.1% (44/72) |
+| Tyranitar | 62.0% (31/50) | 65.1% (41/63) | 51.2% (42/82) | 47.0% (31/66) | 55.8% (43/77) | 40.3% (25/62) | — |
+
+- The special appeared in 205 of 400 Squirtle games and won all 205.
+- The widest pair is Pikachu against Squirtle: 86.2% one way and 39.0% the other.
+- The next widest is Machop against Mew: 22.7% one way and 60.3% the other.
+- A second Pikachu run of 400 games gave 55.5% (222/400), so his rate sits at about 54%.
 
 ### Tune Squirtle's HP for the always-first special, December 2026
 
