@@ -4,7 +4,10 @@
   /* =========================================================
      RULES DATA
      ========================================================= */
-  const WEAKNESS_BONUS = 20;
+  // +10 is the retuned bonus. At +20 on a 60-damage hit, a weakness fight was decided
+  // by the bonus alone. At +10 the weak side still needs one hit fewer when the rolls
+  // run low, which leaves the pair near even.
+  const WEAKNESS_BONUS = 10;
 
   // Each type is weak to the next one in the Pocket type chain.
   const WEAKNESS_TO = {
@@ -25,15 +28,14 @@
       name: 'Charmander',
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff4e6, #ffd3a1)',
-      // High HP and a small attack bump keep the +20 weakness hit from
-      // deciding the fight. Squirtle cannot win in two hits. ATK 30 is worth
-      // +1 DMG a hit over ATK 28, his only small step up.
-      maxHp: 170,
+      // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
+      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      maxHp: 290,
       attack: 30,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 45, accuracy: 0.92 },
+        { name: 'Flame Burst', type: 'Fire', power: 49, accuracy: 0.92 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -42,30 +44,27 @@
       name: 'Squirtle',
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
-      // Tough enough to take three plain hits from Charmander. HP 160 stops two
-      // Thunderbolts (58 + 20 each) from killing him.
-      // ATK 24 gives +8 DMG. ATK 26 was tried and gave +9, but it did not help
-      // against Pikachu and it pushed the other four apart, so he went back.
-      // Aqua Tail is 56, so it hits for 64, or 84 on Water's weakness days.
-      maxHp: 160,
+      // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
+      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      maxHp: 290,
       attack: 24,
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 56, accuracy: 0.92 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.92 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
-      // Special: unlocks when the foe drops below 40% of its HP.
-      // Deals 2.3x the damage of Squirtle's strongest move, which is 147 now that
-      // Aqua Tail is 56. That is a little over half of a 266 HP bar, so it pays
-      // off when the foe is already under 40%.
-      // 55% was tried and gave the same results, so the bar is back at 40%.
+      // Special: unlocks when the foe drops below 25% of its HP and deals 1.9x the
+      // damage of Squirtle's strongest move. That is 114 against a 290 HP bar, and
+      // the bar is 72. At 35% the bar was 101, and the special then ended fights one
+      // turn early, which made Squirtle win about 63% of his games. At 25% it lands
+      // on the same turn as a plain move.
       special: {
         name: 'Watermageddon',
         type: 'Water',
         megaName: 'Mega Blastoise',
-        multiplier: 2.3,
-        unlockBelow: 0.4
+        multiplier: 1.9,
+        unlockBelow: 0.25
       }
     },
     machop: {
@@ -76,14 +75,14 @@
       // Has no Psychic move, so he can never land a weakness hit. He has
       // good bulk, but no more than the starters, or he wins by stats alone.
       // ATK 28 is +10 DMG, the one small step up from ATK 27's +9.
-      // HP 176: three Flame Bursts hit for 168, so a 168 HP Machop died in three.
-      // At 176 they take four.
-      maxHp: 176,
+      // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
+      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      maxHp: 290,
       attack: 28,
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 46, accuracy: 0.85 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.92 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -94,14 +93,14 @@
       portraitBg: 'linear-gradient(145deg, #fff0f6, #f4b6d0)',
       // The only one who can hit Machop's weakness. He had the lowest win
       // rate, so Psychic is a little more accurate (88% -> 95%).
-      // HP 160: two Crunches with the Darkness weakness hit for 79 each, so 158
-      // used to kill him. At 160 they take three.
-      maxHp: 160,
+      // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
+      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      maxHp: 290,
       attack: 30,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.95 },
+        { name: 'Psychic', type: 'Psychic', power: 49, accuracy: 0.95 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -110,19 +109,18 @@
       name: 'Pikachu',
       type: 'Lightning',
       portraitBg: 'linear-gradient(145deg, #fffbe6, #ffe083)',
-      // The first Lightning Pokémon. He gets the +20 hit on Water, so Squirtle
-      // takes a weakness hit at last. Machop gets the +20 hit on him.
-      // HP 176: Machop's Cross Chop hits for 76 with the weakness, so two of them
-      // used to kill a 145 HP Pikachu. Three Aqua Tails (64 each) still kill him,
-      // and three Thunderbolts still kill a 160 HP Mew.
-      maxHp: 176,
+      // The first Lightning Pokémon. He gets the weakness hit on Water, so Squirtle
+      // takes one at last. Machop gets the weakness hit on him.
+      // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
+      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      maxHp: 290,
       attack: 28,
       moves: [
         { name: 'Thunder Shock', type: 'Lightning', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
         // Aims at 90%. 85% was tried to ease the Squirtle pair. It worked, but
         // Pikachu fell to 36% overall, so the aim goes up one step.
-        { name: 'Thunderbolt', type: 'Lightning', power: 48, accuracy: 0.9 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.92 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -132,17 +130,16 @@
       type: 'Grass',
       portraitBg: 'linear-gradient(145deg, #effaf1, #a9e3c4)',
       // The first Grass Pokémon. Grass is weak to Fire, so Charmander lands the
-      // +20 hit on him. No Pokémon is weak to Grass yet (Darkness is next in the
+      // weakness hit on him. No Pokémon is weak to Grass yet (Darkness is next in the
       // chain), so he lands no weakness hit, like Machop.
-      // HP 158 and ATK 28 (+10) keep the three-hit count against all five: two
-      // Thunderbolts (156) and two Flame Bursts with the bonus (152) fall short,
-      // and three Aqua Tails (159) just reach him.
-      maxHp: 158,
+      // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
+      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      maxHp: 290,
       attack: 28,
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 48, accuracy: 0.92 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.92 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -152,15 +149,16 @@
       type: 'Darkness',
       portraitBg: 'linear-gradient(145deg, #eef7ee, #9ec9a4)',
       // The first Darkness Pokémon. Darkness is weak to Grass, so Bulbasaur lands
-      // the +20 hit on him. His own Darkness moves land it on Mew, the only
-      // Psychic Pokémon, so two Crunches reach Mew's 145 HP.
-      // HP 158 and ATK 30 (+11) keep the three-hit count against the others.
-      maxHp: 158,
+      // the weakness hit on him. His own Darkness moves land it on Mew, the only
+      // Psychic Pokémon.
+      // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
+      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      maxHp: 290,
       attack: 30,
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 48, accuracy: 0.92 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.92 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     }
@@ -281,7 +279,7 @@
     return foe.currentHp > 0 && foe.currentHp <= foe.maxHp * me.special.unlockBelow;
   }
 
-  // 2.5x the damage of his strongest move, with the weakness bonus on top.
+  // 1.9x the damage of his strongest move, with the weakness bonus on top.
   function specialDamage(attacker, defender) {
     const sp = attacker.special;
     const best = strongestMove(attacker);
@@ -451,7 +449,10 @@
   function chooseSpecial() {
     if (state.busy || !specialReady()) return;
     const sp = state.player.special;
-    runTurn({ name: sp.name, type: sp.type, special: true });
+    // Priority 2 beats every move in the game, so a ready special always lands. Without
+    // it, a foe that moves first can kill Squirtle on the turn the special is ready, and
+    // Pikachu's Volt Tackle (FIRST) always moved before the cannons.
+    runTurn({ name: sp.name, type: sp.type, special: true, priority: 2 });
   }
 
   async function runTurn(playerMove) {
@@ -720,21 +721,21 @@
         '<span class="move-sub">PWR ' + move.power +
           (move.accuracy < 1 ? ' · ' + Math.round(move.accuracy * 100) + '% ACC' : '') +
           (move.priority ? ' · FIRST' : '') +
-          (isStrong ? ' <span class="move-weak-hint">+20</span>' : '') +
+          (isStrong ? ' <span class="move-weak-hint">+' + WEAKNESS_BONUS + '</span>' : '') +
         '</span>';
       btn.setAttribute(
         'aria-label',
         'Use ' + move.name + ', ' + move.type + ' type, ' + move.power + ' power' +
           (move.accuracy < 1 ? ', ' + Math.round(move.accuracy * 100) + ' percent accuracy' : '') +
           (move.priority ? ', always strikes first' : '') +
-          (isStrong ? ', hits the weakness for 20 extra damage' : '')
+          (isStrong ? ', hits the weakness for ' + WEAKNESS_BONUS + ' extra damage' : '')
       );
       btn.addEventListener('click', function () { chooseMove(index); });
       dom.panel.appendChild(btn);
     });
   }
 
-  // The special button appears only while the foe is under 40% of its total HP.
+  // The special button appears only while the foe is under 25% of its total HP.
   function updateSpecial() {
     const ready = specialReady();
     const existing = dom.panel.querySelector('.special-btn');
@@ -757,8 +758,8 @@
         '<span class="move-title">' + sp.name + '</span>' +
         '<span class="move-type-tag type-water">' + sp.multiplier + '×</span>' +
       '</span>' +
-      '<span class="move-sub">Foe under ' + Math.round(sp.unlockBelow * 100) + '% HP · evolve and fire</span>';
-    btn.setAttribute('aria-label', 'Use special move ' + sp.name + ', ' + sp.multiplier + ' times the damage of ' + strongestMove(state.player).name);
+      '<span class="move-sub">Foe under ' + Math.round(sp.unlockBelow * 100) + '% HP · always first</span>';
+    btn.setAttribute('aria-label', 'Use special move ' + sp.name + ', ' + sp.multiplier + ' times the damage of ' + strongestMove(state.player).name + ', always strikes first');
     btn.addEventListener('click', chooseSpecial);
     dom.panel.appendChild(btn);
     dom.panel.classList.add('has-special');
@@ -774,7 +775,8 @@
     rematch.type = 'button';
     rematch.className = 'end-btn';
     rematch.textContent = 'REMATCH';
-    rematch.addEventListener('click', function () { startBattle(state.player.id, state.target.id); });
+    // A rematch picks a foe at random again, so the same opponent does not come back.
+    rematch.addEventListener('click', function () { startBattle(state.player.id); });
 
     const switchBtn = document.createElement('button');
     switchBtn.type = 'button';

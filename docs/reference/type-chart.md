@@ -34,7 +34,7 @@ Darkness.
 
 ## How our game differs
 
-Our game uses one chain of 7 types and a flat +20 damage for a weakness hit:
+Our game uses one chain of 7 types and a flat +10 damage for a weakness hit:
 
     Fire -> Water -> Lightning -> Fighting -> Psychic -> Darkness -> Grass -> Fire
 

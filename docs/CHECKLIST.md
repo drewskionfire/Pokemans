@@ -62,9 +62,10 @@ screenshots/        check images, not part of the game, ignored by git
       use no weakness hit, so 2 or 3 points of HP or move power can decide the fight.
 - [ ] Decide if the HP boost stays: Charmander 170 HP, ATK 30; Squirtle 160 HP, ATK 24;
       Machop 168 HP, ATK 28; Pikachu 156 HP, ATK 28.
-- [ ] Decide the special's bar. It unlocks at 40% of the foe's HP. 25% would make it land
-      later and less often. At 55% it changed nothing, so the bar is not the way to fix
-      Pikachu against Squirtle.
+- [x] Decide the special's bar. It is now 25% of the foe's HP, with a 1.9x multiplier.
+      At 35% and 1.9x the special ended fights one turn early and Squirtle won 62.8%. At 25%
+      it lands on the same turn as a plain hit. At 55% it changed nothing, and at a 40% bar
+      with 2.3x it always finished the fight.
 - [ ] All five are now within 7 points, so the roster is even enough to add a sixth
       Pokémon. Charmander is the lowest at 45.3% and Mew the highest at 52.5%. Decide if
       Charmander gets a small boost, or if the next Pokémon comes first.
@@ -80,8 +81,21 @@ screenshots/        check images, not part of the game, ignored by git
 - [ ] The real cause of the pair: Squirtle needs three Aqua Tails for 159 against 156 HP,
       which needs above-average rolls, and Pikachu needs three Thunderbolts for 234 against
       160 HP, which is sure. Squirtle's three-hit is the shaky one.
+- [x] REMATCH picked the same foe. It now picks a foe at random again, like the first
+      battle. The picker and `startBattle` already used a random foe.
+- [x] The special is a plain move in the turn order, so a foe that moves first can kill
+      Squirtle on the turn the special is ready, and Pikachu's Volt Tackle (FIRST) always
+      moved first. The special now has priority 2 and always strikes first. The cost is
+      large: Squirtle went from 54.8% to 75.3%. See the run below.
+- [ ] Squirtle is now far ahead at 75.3%, and the spread is 32 points. He needs a step
+      back. The special is the cause: he wins 299 of the 299 games where it appears and
+      2 of the 101 games where it does not. The levers are the 25% bar and the 1.9x
+      multiplier, or a lower Aqua Tail. Decide which one to try.
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
+- [ ] The new baseline is 290 HP for all seven, 60 damage on every strongest move and a +10
+      weakness bonus. The spread is 6.8 points. A small step on Squirtle (special 1.9x →
+      1.85x) is the only obvious one left; a sixth Pokémon or a Dragon type may matter more.
 
 ### Test run: cushion HP for all seven, December 2026
 
@@ -125,8 +139,100 @@ Win rate against each foe:
 - So the even numbers earlier were partly the result of hit-count ties, not of even stats.
 - The special appeared in 385 of 400 Squirtle games, because longer fights reach the 40%
   bar almost every time.
-- Decision needed: either go back to the old HP and live with the pair flips, or keep a
-  cushion and retune the damage numbers and the weakness bonus to match it.
+- Decision taken: keep a cushion and retune the damage numbers and the weakness bonus to
+  match it. The new run is below.
+
+### Special always strikes first: seven Pokémon, December 2026
+
+The special now has priority 2, so it lands before any move, including Volt Tackle (FIRST).
+Nothing else changed from the run below it: 290 HP for all seven, 60 damage on every
+strongest move, weakness bonus +10, special 1.9x at a 25% bar.
+400 full battles per Pokémon, the foe picked at random from the other six.
+
+| You pick | Win rate | Run before |
+|---|---|---|
+| Squirtle | 75.3% (301/400) | 54.8% |
+| Mew | 55.8% (223/400) | 54.0% |
+| Tyranitar | 50.5% (202/400) | 48.0% |
+| Charmander | 46.5% (186/400) | 52.3% |
+| Pikachu | 45.8% (183/400) | 48.3% |
+| Machop | 43.8% (175/400) | 49.5% |
+| Bulbasaur | 43.3% (173/400) | 49.5% |
+
+Spread: 32 points, 43.3% to 75.3%.
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 46.3% (31/67) | 50.0% (31/62) | 43.1% (25/58) | 49.3% (34/69) | 49.3% (35/71) | 41.1% (30/73) |
+| Squirtle | 78.9% (45/57) | — | 68.5% (50/73) | 78.1% (50/64) | 78.5% (73/93) | 72.2% (39/54) | 74.6% (44/59) |
+| Machop | 39.1% (25/64) | 45.8% (27/59) | — | 27.7% (18/65) | 52.4% (43/82) | 47.4% (27/57) | 47.9% (35/73) |
+| Mew | 55.1% (43/78) | 54.4% (31/57) | 64.8% (46/71) | — | 53.8% (28/52) | 60.0% (42/70) | 45.8% (33/72) |
+| Pikachu | 45.8% (33/72) | 49.0% (25/51) | 47.2% (25/53) | 47.1% (32/68) | — | 48.8% (42/86) | 37.1% (26/70) |
+| Bulbasaur | 32.5% (25/77) | 42.9% (24/56) | 43.5% (27/62) | 42.0% (29/69) | 49.3% (33/67) | — | 50.7% (35/69) |
+| Tyranitar | 57.1% (32/56) | 44.4% (28/63) | 50.6% (42/83) | 54.2% (39/72) | 49.2% (32/65) | 47.5% (29/61) | — |
+
+- The special decides every Squirtle game: 299 of the 299 games where it appeared, against
+  2 of the 101 games where it did not.
+- The problem is the pairing. Squirtle needs three normal hits to bring a 290 HP foe under
+  the 25% bar, and the special then kills on the next turn. A foe needs five hits, so
+  Squirtle finishes about a turn early in almost every game.
+- Before the change the special lost the race when the coin gave the foe the first move, or
+  when Pikachu used Volt Tackle. That kept him near 55%.
+- The other six are within 12.5 points of each other (43.3% to 55.8%). Squirtle alone makes
+  the 32-point spread.
+
+### Retune: cushion HP, damage numbers and weakness bonus, December 2026
+
+Every HP is 290, so five hits of 60 damage (300) is the kill, and no HP sits on a hit total.
+Every strongest move now makes 60 damage: Flame Burst 49, Aqua Tail 52, Cross Chop 50,
+Psychic 49, Thunderbolt 50, Razor Leaf 50, Crunch 49. The weakness bonus is +10, down from
++20, and it is shown on the buttons from the same constant.
+Charmander 290/30, Squirtle 290/24, Machop 290/28, Mew 290/30, Pikachu 290/28,
+Bulbasaur 290/28, Tyranitar 290/30, special 1.9 at a 25% bar, Cross Chop and Thunderbolt 92%.
+400 full battles per Pokémon, the foe picked at random from the other six.
+
+| You pick | Win rate | Run before |
+|---|---|---|
+| Squirtle | 54.8% (219/400) | 51.8% |
+| Mew | 54.0% (216/400) | 52.3% |
+| Charmander | 52.3% (209/400) | 42.3% |
+| Machop | 49.5% (198/400) | 47.8% |
+| Bulbasaur | 49.5% (198/400) | 37.8% |
+| Pikachu | 48.3% (193/400) | 51.3% |
+| Tyranitar | 48.0% (192/400) | 44.0% |
+
+Spread: 6.8 points, 48.0% to 54.8%.
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 45.6% (31/68) | 56.7% (34/60) | 45.7% (37/81) | 48.4% (30/62) | 63.5% (40/63) | 56.1% (37/66) |
+| Squirtle | 67.2% (45/67) | — | 51.3% (39/76) | 55.7% (34/61) | 47.6% (30/63) | 54.9% (39/71) | 51.6% (32/62) |
+| Machop | 58.1% (36/62) | 47.9% (35/73) | — | 34.7% (25/72) | 58.0% (40/69) | 50.0% (33/66) | 50.0% (29/58) |
+| Mew | 61.0% (36/59) | 54.5% (36/66) | 56.1% (32/57) | — | 51.4% (37/72) | 58.1% (50/86) | 41.7% (25/60) |
+| Pikachu | 47.7% (31/65) | 44.1% (26/59) | 30.5% (18/59) | 55.1% (38/69) | — | 60.6% (40/66) | 48.8% (40/82) |
+| Bulbasaur | 50.0% (29/58) | 47.4% (37/78) | 37.7% (29/77) | 50.8% (30/59) | 61.9% (39/63) | — | 52.3% (34/65) |
+| Tyranitar | 48.1% (37/77) | 45.5% (30/66) | 61.9% (39/63) | 47.7% (31/65) | 38.0% (27/71) | 48.3% (28/58) | — |
+
+- The spread is the best so far: 6.8 points against 14.5 before the retune.
+- How it works: all seven need five hits for a kill, so both sides finish on the same turn
+  and the coin and the misses decide. A +10 weakness hit is 70, which still needs five hits,
+  so it does not buy a turn. It only guards against low rolls.
+- The weakness hit is now a small edge, not a switch. The widest pair is Squirtle against
+  Charmander at 67.2%, and Machop against Mew at 34.7%.
+- The special had to change twice. At 2.3x and a 40% bar it deals 138 from a 116 HP bar,
+  so it always finished the fight: Squirtle won 90.5%. At 1.9x and a 35% bar he won 62.8%,
+  because his weakness hits reach that bar one turn early. At a 25% bar it lands on the
+  same turn as a plain hit, and he sits at 54.8%.
+- Cross Chop and Thunderbolt both went to 92% accuracy to match the other strongest moves.
+  Machop was at 85% and won 35.8% in a test of the new HP.
+- Two runs before this one, kept for reference: at 290 HP with +10 and no other change,
+  Squirtle won 90.5% and Machop 35.8%. At a 35% bar Squirtle won 62.8%.
+- Squirtle is still the highest at 54.8%. The next small step would be the special at 1.85x
+  or 1.8x, which lowers his late-fight finish.
 
 ### Numbers: seven Pokémon, Pikachu at 176 HP, December 2026
 
