@@ -209,5 +209,75 @@ window.POCKET_ART = {
       <circle cx="27" cy="58" r="7" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
       <circle cx="73" cy="58" r="7" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>
       <path d="M 44 56 Q 50 66 56 56" fill="none" stroke="#e8b93a" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="50" cy="32" r="21" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>`
+      <circle cx="50" cy="32" r="21" fill="#ffd84d" stroke="#b4801b" stroke-width="3"/>`,
+
+  // Bulbasaur, front view: teal body, red eyes, two small ears and the green
+  // bulb above the head.
+  bulbasaurFront: `
+      <ellipse cx="50" cy="12" rx="16" ry="11" fill="#7cc85c" stroke="#3f7a2e" stroke-width="3"/>
+      <path d="M 50 3 L 50 21 M 38 7 Q 50 12 62 7" fill="none" stroke="#4f9a3a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 36 19 L 30 6 L 44 15 Z" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 64 19 L 70 6 L 56 15 Z" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="85" rx="10" ry="5.5" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3"/>
+      <ellipse cx="62" cy="85" rx="10" ry="5.5" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3"/>
+      <ellipse cx="50" cy="67" rx="18" ry="17" fill="#9ce6c8" stroke="#3f8f70" stroke-width="3"/>
+      <ellipse cx="24" cy="62" rx="7" ry="9" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3"/>
+      <ellipse cx="76" cy="62" rx="7" ry="9" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3"/>
+      <ellipse cx="50" cy="34" rx="21" ry="18" fill="#a4ebcf" stroke="#3f8f70" stroke-width="3"/>
+      <circle cx="38" cy="56" r="3" fill="#7cc9ac"/>
+      <circle cx="62" cy="56" r="3" fill="#7cc9ac"/>
+      <circle cx="50" cy="70" r="3.4" fill="#7cc9ac"/>
+      <ellipse cx="41" cy="33" rx="4.2" ry="5.4" fill="#c93b3b"/>
+      <circle cx="39.8" cy="31" r="1.5" fill="#ffffff"/>
+      <ellipse cx="59" cy="33" rx="4.2" ry="5.4" fill="#c93b3b"/>
+      <circle cx="57.8" cy="31" r="1.5" fill="#ffffff"/>
+      <path d="M 44 43 Q 50 47 56 43" fill="none" stroke="#3f8f70" stroke-width="2.4" stroke-linecap="round"/>`,
+
+  bulbasaurBack: `
+      <ellipse cx="50" cy="46" rx="28" ry="24" fill="#7cc85c" stroke="#3f7a2e" stroke-width="3"/>
+      <path d="M 50 24 L 50 68 M 28 40 Q 50 48 72 40 M 30 56 Q 50 62 70 56" fill="none" stroke="#4f9a3a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 36 19 L 30 6 L 44 15 Z" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 64 19 L 70 6 L 56 15 Z" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="85" rx="10" ry="5.5" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3"/>
+      <ellipse cx="62" cy="85" rx="10" ry="5.5" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3"/>
+      <ellipse cx="20" cy="64" rx="7" ry="9" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3"/>
+      <ellipse cx="80" cy="64" rx="7" ry="9" fill="#8fdfc0" stroke="#3f8f70" stroke-width="3"/>
+      <ellipse cx="50" cy="20" rx="21" ry="14" fill="#a4ebcf" stroke="#3f8f70" stroke-width="3"/>
+      <circle cx="41" cy="17" r="2.6" fill="#7cc9ac"/>
+      <circle cx="59" cy="17" r="2.6" fill="#7cc9ac"/>`,
+
+  // Tyranitar, front view: dark green rock skin, red belly plate, head spikes.
+  tyranitarFront: `
+      <path d="M 30 22 L 26 6 L 42 16 Z" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 70 22 L 74 6 L 58 16 Z" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 22 40 L 12 34 L 20 52 Z" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 78 40 L 88 34 L 80 52 Z" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="86" rx="11" ry="5.5" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3"/>
+      <ellipse cx="62" cy="86" rx="11" ry="5.5" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3"/>
+      <ellipse cx="50" cy="67" rx="21" ry="18" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3"/>
+      <path d="M 36 62 L 64 62 L 60 82 L 40 82 Z" fill="#c1553f" stroke="#7f2f22" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="58" rx="7.5" ry="11" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" transform="rotate(-14 24 58)"/>
+      <ellipse cx="76" cy="58" rx="7.5" ry="11" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" transform="rotate(14 76 58)"/>
+      <ellipse cx="50" cy="33" rx="22" ry="18" fill="#57a066" stroke="#2f5c39" stroke-width="3"/>
+      <path d="M 42 17 L 46 6 L 50 17 L 54 6 L 58 17" fill="#4e8f5c" stroke="#2f5c39" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="41" cy="31" rx="5" ry="6" fill="#f2d24b" stroke="#2f5c39" stroke-width="2"/>
+      <ellipse cx="41" cy="31" rx="2" ry="4.4" fill="#20302a"/>
+      <ellipse cx="59" cy="31" rx="5" ry="6" fill="#f2d24b" stroke="#2f5c39" stroke-width="2"/>
+      <ellipse cx="59" cy="31" rx="2" ry="4.4" fill="#20302a"/>
+      <path d="M 40 43 L 60 43 L 56 49 L 52 45 L 48 49 L 44 45 Z" fill="#f4f1e4" stroke="#2f5c39" stroke-width="2.2" stroke-linejoin="round"/>`,
+
+  tyranitarBack: `
+      <path d="M 50 70 L 62 84 L 44 86 Z" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 34 20 L 30 6 L 44 16 Z" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 66 20 L 70 6 L 56 16 Z" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 42 17 L 46 7 L 50 17 L 54 7 L 58 17" fill="#4e8f5c" stroke="#2f5c39" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="86" rx="11" ry="5.5" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3"/>
+      <ellipse cx="62" cy="86" rx="11" ry="5.5" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3"/>
+      <ellipse cx="50" cy="66" rx="22" ry="19" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3"/>
+      <path d="M 50 48 L 58 58 L 50 68 L 42 58 Z" fill="#3d7a4b" stroke="#2f5c39" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 30 74 L 24 82 L 34 82 Z" fill="#3d7a4b" stroke="#2f5c39" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 70 74 L 76 82 L 66 82 Z" fill="#3d7a4b" stroke="#2f5c39" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="22" cy="60" rx="7.5" ry="11" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" transform="rotate(-14 22 60)"/>
+      <ellipse cx="78" cy="60" rx="7.5" ry="11" fill="#4e8f5c" stroke="#2f5c39" stroke-width="3" transform="rotate(14 78 60)"/>
+      <ellipse cx="50" cy="24" rx="21" ry="15" fill="#57a066" stroke="#2f5c39" stroke-width="3"/>`
 };

@@ -83,6 +83,144 @@ screenshots/        check images, not part of the game, ignored by git
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
 
+### Numbers: seven Pokémon on one picker screen, December 2026
+
+The picker changed: seven cards now sit four in the first row and three in the
+second, centered. All seven show without scrolling. Game stats did not change.
+Tyranitar 158/30, Bulbasaur 158/28, Charmander 170/30, Squirtle 160/24, Machop 168/28,
+Mew 145/30, Pikachu 156/28 with Thunderbolt at 90%.
+400 full battles per Pokémon, the foe picked at random from the other six.
+
+| You pick | Win rate |
+|---|---|
+| Tyranitar | 61.0% (244/400) |
+| Squirtle | 54.3% (217/400) |
+| Bulbasaur | 53.0% (212/400) |
+| Charmander | 52.8% (211/400) |
+| Machop | 47.8% (191/400) |
+| Mew | 40.5% (162/400) |
+| Pikachu | 40.0% (160/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 31.5% (23/73) | 52.5% (31/59) | 51.2% (42/82) | 63.0% (46/73) | 66.7% (34/51) | 56.5% (35/62) |
+| Squirtle | 57.1% (40/70) | — | 68.2% (45/66) | 38.0% (27/71) | 38.9% (21/54) | 61.1% (44/72) | 59.7% (40/67) |
+| Machop | 40.9% (27/66) | 69.7% (46/66) | — | 29.0% (20/69) | 55.2% (37/67) | 46.6% (34/73) | 45.8% (27/59) |
+| Mew | 54.7% (35/64) | 47.4% (36/76) | 48.0% (24/50) | — | 36.2% (21/58) | 39.2% (29/74) | 21.8% (17/78) |
+| Pikachu | 32.2% (19/59) | 52.3% (34/65) | 35.3% (24/68) | 32.6% (28/86) | — | 42.2% (27/64) | 48.3% (28/58) |
+| Bulbasaur | 16.7% (11/66) | 67.6% (50/74) | 71.9% (46/64) | 39.4% (26/66) | 57.4% (35/61) | — | 63.8% (44/69) |
+| Tyranitar | 61.3% (38/62) | 64.1% (41/64) | 58.7% (37/63) | 94.3% (66/70) | 50.7% (35/69) | 37.5% (27/72) | — |
+
+- Tyranitar is now 61.0%, up from 55.8% in the run before. Mew fell from 48.8% to 40.5%
+  and Pikachu from 46.8% to 40.0%, with the same game code. So two runs of 400 can differ
+  by 5 to 8 points, more than the ±5 the binomial margin suggests. Treat a gap under 8
+  points between two runs as no change.
+- Tyranitar against Mew is 94.3% here, 89.8% in the run before. Two Crunches (79 each)
+  reach Mew's 145 HP and Mew needs three hits on 158. It is the worst pair in the game.
+- Tyranitar's worst foe is Bulbasaur at 37.5%: Grass beats Darkness.
+- Bulbasaur's worst foe is Charmander at 16.7%: Fire beats Grass.
+- Pikachu and Mew are the two lowest, at 40.0% and 40.5%, about 20 points under Tyranitar.
+- The seven sit between 40.0% and 61.0%, a spread of 21 points.
+- The special appeared in 357 of 400 Squirtle games (89.3%). All 217 Squirtle wins came
+  from it. In the 43 games without it, Squirtle won none.
+
+### Numbers: seven Pokémon with Tyranitar, December 2026
+
+Tyranitar is new: Darkness type, 158 HP, ATK 30 (+11). His moves are Dark Pulse
+(Darkness 35, 100%), Tackle (Colorless 30, 100%), Crunch (Darkness 48, 92%) and Feint
+Attack (Darkness 25, priority 1).
+The roster is now Fire, Water, Fighting, Psychic, Lightning, Grass and Darkness. Only
+Colorless and Dragon are still missing, and Colorless is a move type, not a pick type.
+400 full battles per Pokémon, the foe picked at random from the other six.
+The player clicks the special when it is ready, else the move with the most power.
+
+| You pick | Win rate |
+|---|---|
+| Tyranitar | 55.8% (223/400) |
+| Bulbasaur | 53.3% (213/400) |
+| Charmander | 52.8% (211/400) |
+| Squirtle | 51.0% (204/400) |
+| Mew | 48.8% (195/400) |
+| Pikachu | 46.8% (187/400) |
+| Machop | 44.3% (177/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 38.8% (33/85) | 67.2% (39/58) | 43.3% (29/67) | 70.2% (40/57) | 59.7% (37/62) | 46.5% (33/71) |
+| Squirtle | 57.5% (42/73) | — | 48.5% (32/66) | 45.2% (28/62) | 35.6% (21/59) | 56.5% (35/62) | 59.0% (46/78) |
+| Machop | 26.0% (20/77) | 77.3% (58/75) | — | 26.8% (19/71) | 57.1% (36/63) | 33.9% (20/59) | 43.6% (24/55) |
+| Mew | 52.0% (39/75) | 65.2% (43/66) | 65.7% (44/67) | — | 46.4% (26/56) | 42.5% (31/73) | 19.0% (12/63) |
+| Pikachu | 40.6% (26/64) | 70.1% (54/77) | 31.8% (21/66) | 38.2% (26/68) | — | 56.7% (34/60) | 40.0% (26/65) |
+| Bulbasaur | 28.4% (19/67) | 58.7% (44/75) | 65.1% (41/63) | 40.0% (26/65) | 62.3% (43/69) | — | 65.6% (40/61) |
+| Tyranitar | 55.1% (38/69) | 62.3% (48/77) | 56.9% (37/65) | 89.8% (53/59) | 42.1% (32/76) | 27.8% (15/54) | — |
+
+- Tyranitar lands at 55.8%, the highest rate so far.
+- Bulbasaur lands his weakness hit at last: 65.6% against Tyranitar, because Grass beats
+  Darkness. Tyranitar returns the favour on Mew: 89.8%, because two Crunches (79 each with
+  the +20) kill Mew's 145 HP. That is the new worst pair, worse than Pikachu's 70% against
+  Squirtle was.
+- Tyranitar's worst foe is Bulbasaur at 27.8%. That is the Fire-style weakness again.
+- Machop is now the lowest at 44.3%. He lands no weakness hit on anyone, and one more foe
+  makes his average drop.
+- The seven sit between 44.3% and 55.8%, a spread of 11.5 points. That is wider than the
+  six had, and the new Darkness pair is the reason.
+- The special appeared in 338 of 400 Squirtle games (84.5%). All 204 Squirtle wins came
+  from it. In the 62 games without it, Squirtle won none.
+- Harness note: 400 battles take about 12 seconds, so all seven ran in one batch.
+- The 95% margin is about ±5 points per win rate and ±8.5 points per matchup.
+
+### Numbers: six Pokémon with Bulbasaur, December 2026
+
+Bulbasaur is new: Grass type, 158 HP, ATK 28 (+10). His moves are Vine Whip (Grass 35,
+100%), Tackle (Colorless 30, 100%), Razor Leaf (Grass 48, 92%) and Bullet Seed (Grass 25,
+priority 1).
+Charmander 170/30, Squirtle 160/24, Machop 168/28, Mew 145/30, Pikachu 156/28,
+Thunderbolt 90%.
+400 full battles per Pokémon, the foe picked at random from the other five.
+The player clicks the special when it is ready, else the move with the most power.
+
+| You pick | Win rate |
+|---|---|
+| Charmander | 53.5% (214/400) |
+| Mew | 53.3% (213/400) |
+| Squirtle | 50.0% (200/400) |
+| Bulbasaur | 50.0% (200/400) |
+| Machop | 47.0% (188/400) |
+| Pikachu | 46.8% (187/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur |
+|---|---|---|---|---|---|---|
+| Charmander | — | 34.0% (34/100) | 59.0% (49/83) | 57.1% (44/77) | 67.1% (47/70) | 57.1% (40/70) |
+| Squirtle | 56.8% (42/74) | — | 61.0% (47/77) | 50.0% (49/98) | 28.2% (22/78) | 54.8% (40/73) |
+| Machop | 20.0% (14/70) | 76.8% (53/69) | — | 26.3% (26/99) | 70.7% (65/92) | 42.9% (30/70) |
+| Mew | 36.4% (24/66) | 56.0% (47/84) | 65.6% (63/96) | — | 50.7% (37/73) | 51.9% (42/81) |
+| Pikachu | 44.4% (36/81) | 56.5% (39/69) | 38.0% (30/79) | 45.5% (35/77) | — | 50.0% (47/94) |
+| Bulbasaur | 23.8% (19/80) | 70.9% (61/86) | 55.3% (42/76) | 44.4% (32/72) | 53.5% (46/86) | — |
+
+- Bulbasaur lands at 50.0%, in the middle of the pack, so his stats are in line with the
+  other five and need no change on the first pass.
+- He is weak to Fire, so Charmander is his worst foe at 23.8%. That is close to Squirtle's
+  31.0% against Charmander, the same kind of weakness matchup.
+- He lands no weakness hit himself: Grass beats Darkness, and no Darkness Pokémon was in
+  the roster in this run.
+- His best foe is Squirtle at 70.9%. Both need three hits, and three Aqua Tails (159)
+  barely reach his 158 HP, so Squirtle's three-hit is the shaky one.
+- The six sit between 46.8% and 53.5%, a spread of 6.7 points, which is about the same as
+  the five had before.
+- A pair can read differently from the two sides, because the foe picks its moves with a
+  little more variety than the player. Charmander against Squirtle reads 34.0% and 56.8%.
+  Treat any single matchup as ±8.5.
+- Harness note: a battle can hang on turn 1 when the foe wins the coin and the page is in
+  a background tab. The fix is to call bringToFront and to raise the idle-spin limit, then
+  reload and replay any game that hangs. All 2,400 games here are clean, 0 hangs.
+- The 95% margin is about ±5 points per win rate and ±8.5 points per matchup.
+
 ### Numbers: five Pokémon, Thunderbolt at 90%, December 2026
 
 Pikachu's Thunderbolt went from 95% to 90% accuracy. That is one step down from 95% and
@@ -487,6 +625,23 @@ Damage, AI choice and turn order are the real code.
       but Pikachu 50.0% → 36.0% overall, so it went back to 95%.
 - [x] Thunderbolt 95% → 90%. Pair 70% → about 64%, Pikachu 50.0% → 46.0%, spread 3.5
       points, the tightest so far.
+- [x] Bulbasaur added as the first Grass Pokémon: 158 HP, ATK 28, Vine Whip, Tackle, Razor
+      Leaf, Bullet Seed. He wins 50.0%, in the middle of the six.
+- [x] The picker takes six cards: five and six now share the small three-across grid, and
+      five still centers its last two cards. Six cards read 3 + 3 and fit the screen.
+- [x] Tyranitar added as the first Darkness Pokémon: 158 HP, ATK 30, Dark Pulse, Tackle,
+      Crunch, Feint Attack. He wins 55.8%, the highest rate so far.
+- [x] Bulbasaur now lands a weakness hit: 65.6% against Tyranitar.
+- [ ] Tyranitar beats Mew about 90% (94.3% in the newest run). Two Crunches (79 each)
+      reach Mew's 145 HP, and Mew's Psychic needs three hits on 158. Raising Tyranitar's HP
+      does not help the pair. The fix to try is Mew HP 145 → 160: two Crunches (158) would
+      fall short, and Pikachu's two Thunderbolts (156) would fall short too.
+- [x] The picker fits seven cards on one screen without scrolling: four in the first row,
+      three centered in the second. Cards are 72 wide and 183 to 195 tall, and the screen
+      reads 669 px of content in a 669 px box.
+- [ ] Machop is the lowest at 44.3%. He is the only one weak to Psychic, so Mew beats him
+      65.7%. He does land the +20 on Pikachu (57.1%), but one good foe out of six is not
+      enough. He stays low until another Lightning Pokémon joins.
 - [x] Pikachu HP 145 → 156. Machop's Cross Chop takes three hits, not two, so Pikachu's
       rate against Machop went 21.1% → 43.0% and his own rate 40.8% → 50.0%.
 - [x] Aqua Tail 45 → 64 PWR tried, then not kept. Pikachu's rate against Squirtle went

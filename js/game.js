@@ -120,6 +120,44 @@
         { name: 'Thunderbolt', type: 'Lightning', power: 48, accuracy: 0.9 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
+    },
+    bulbasaur: {
+      id: 'bulbasaur',
+      name: 'Bulbasaur',
+      type: 'Grass',
+      portraitBg: 'linear-gradient(145deg, #effaf1, #a9e3c4)',
+      // The first Grass Pokémon. Grass is weak to Fire, so Charmander lands the
+      // +20 hit on him. No Pokémon is weak to Grass yet (Darkness is next in the
+      // chain), so he lands no weakness hit, like Machop.
+      // HP 158 and ATK 28 (+10) keep the three-hit count against all five: two
+      // Thunderbolts (156) and two Flame Bursts with the bonus (152) fall short,
+      // and three Aqua Tails (159) just reach him.
+      maxHp: 158,
+      attack: 28,
+      moves: [
+        { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
+        { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Razor Leaf', type: 'Grass', power: 48, accuracy: 0.92 },
+        { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
+      ]
+    },
+    tyranitar: {
+      id: 'tyranitar',
+      name: 'Tyranitar',
+      type: 'Darkness',
+      portraitBg: 'linear-gradient(145deg, #eef7ee, #9ec9a4)',
+      // The first Darkness Pokémon. Darkness is weak to Grass, so Bulbasaur lands
+      // the +20 hit on him. His own Darkness moves land it on Mew, the only
+      // Psychic Pokémon, so two Crunches reach Mew's 145 HP.
+      // HP 158 and ATK 30 (+11) keep the three-hit count against the others.
+      maxHp: 158,
+      attack: 30,
+      moves: [
+        { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
+        { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Crunch', type: 'Darkness', power: 48, accuracy: 0.92 },
+        { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
+      ]
     }
   };
 
@@ -269,9 +307,11 @@
   function renderPicker() {
     dom.grid.innerHTML = '';
     const list = Object.values(ROSTER);
-    // Five cards use a wider grid: three in the first row, two in the middle
-    // of the second row.
+    // Five or six cards sit three to a row with smaller cards. With five, the
+    // last two are centered in the second row.
+    dom.grid.classList.toggle('pick-grid-tight', list.length >= 5);
     dom.grid.classList.toggle('pick-grid-five', list.length === 5);
+    dom.grid.classList.toggle('pick-grid-seven', list.length === 7);
     list.forEach(function (mon) {
       const weak = weaknessOf(mon.type) || '—';
       const btn = document.createElement('button');
