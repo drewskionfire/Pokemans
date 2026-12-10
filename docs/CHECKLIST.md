@@ -96,10 +96,15 @@ screenshots/        check images, not part of the game, ignored by git
 - [x] Mew (58.5%) and Tyranitar (54.8%) sat above the middle of a 10.7-point spread, and
       Mew was the clear top at 61.0% in the next run. Cut: ATK 30 → 27 and Psychic 95% →
       100%. He now wins 50.7% to 55.5%. See the section below.
-- [ ] Pikachu (55.5%) and Charmander (54.5%) are the two highest now, 5.5 and 4.5 points
-      above the middle. The spread is 6.2 points, so both are close enough to leave for now.
+- [x] Pikachu (55.5%) was the top. Cut: Thunderbolt 92% → 90% accuracy, because the
+      damage could not move without a cliff. He now averages 52.6%. See the section below.
+- [ ] Squirtle (56.4%), Mew (56.0%) and Charmander (55.2%) are now the three highest, and
+      they are inside the run-to-run noise of this harness. Measure twice before a cut.
+- [ ] One run of 400 is not a firm number. The same build gave Squirtle 52.5% to 59.0% in
+      four runs, because the foe mix varies (Pikachu appears in 45 to 85 of the 400 games).
+      Three runs of 400 per Pokémon is the smallest useful sample.
 - [ ] Mew is the most accurate Pokémon now. His best move is 49 PWR at 100%, and every
-      other strongest move is 49 to 52 PWR at 92%. Decide if 100% stays or goes back to 95%.
+      other strongest move is 49 to 52 PWR at 90% to 92%. Decide if 100% stays.
 - [ ] The Pikachu/Squirtle pair stays wide: Pikachu wins 86.2% of it and Squirtle 39.0%.
       A stat cannot even it. See the probe below. Decide between two rule changes: the
       special follows turn order again (the pair was 44/48 then, and the spread 6.8), or
@@ -157,6 +162,62 @@ Win rate against each foe:
   bar almost every time.
 - Decision taken: keep a cushion and retune the damage numbers and the weakness bonus to
   match it. The new run is below.
+
+### Pikachu cut, December 2026
+
+Pikachu was the top at 55.5%. His best move, Thunderbolt, made 60 DMG at 92% accuracy.
+The DMG could not take the cut. ATK 27 makes it 59, five hits are 295 against a 290 HP bar,
+so the five-hit kill becomes a coin toss. Mew lost 15 points on that same step. So the cut
+is the aim: Thunderbolt goes from 92% to 90%, which is the aim the code comment already had.
+
+| Pikachu build | Win rate |
+|---|---|
+| Thunderbolt 92% (before) | 55.5% (222/400) |
+| Thunderbolt 90% (kept) | 52.6% (841/1600) |
+
+Four runs at 90%: 53.3%, 50.5%, 52.8% and 53.8%. The move aims at 90% and lands near 50%.
+
+### Numbers: seven Pokémon, Pikachu at 90%, December 2026
+
+400 battles per Pokémon per round, the foe picked at random from the other six. Two rounds
+per Pokémon, and Squirtle and Charmander got a third round because their first numbers were
+far apart. Mew 290/27 with Psychic at 100%, Pikachu with Thunderbolt at 90%, the rest
+unchanged.
+
+| You pick | Round 1 | Round 2 | Mean | Run before |
+|---|---|---|---|---|
+| Squirtle | 57.8% (231/400) | 56.3% (225/400) | 56.4% (902/1600) | 49.3% |
+| Mew | 56.5% (226/400) | 53.8% (215/400) | 56.0% (672/1200) | 50.7% |
+| Charmander | 55.3% (221/400) | 56.3% (225/400) | 55.2% (662/1200) | 54.5% |
+| Tyranitar | 53.3% (213/400) | 55.8% (223/400) | 54.5% (436/800) | 52.8% |
+| Bulbasaur | 50.5% (202/400) | 55.8% (223/400) | 53.1% (425/800) | 54.0% |
+| Pikachu | 52.8% (211/400) | 53.8% (215/400) | 52.6% (841/1600) | 55.5% |
+| Machop | 49.3% (197/400) | 52.5% (210/400) | 50.9% (407/800) | 50.0% |
+
+The mean column holds every run of the round or rounds above, so Squirtle has four runs,
+Charmander and Mew three, and the rest two. Mean of the seven means: 54.1%.
+
+- The spread is 5.5 points, 50.9% to 56.4%. It is the tightest spread so far, but the noise
+  is now bigger than the spread, so read the order with care.
+- The seven means sit a little over 50% because some pairs are lopsided in both directions.
+  Pikachu beat Squirtle 91.5% in round 1, and Squirtle beat Pikachu 42.3% in the same round,
+  so that one pair adds 34 points that the middle cannot spend.
+- Squirtle's win rate follows his special. He fired 229 specials in the 400 games of round
+  1 and won 231 of them, and he fired 224 in a later run and won 225. Every special won
+  its battle.
+
+Round 1 win rate against each foe. Each cell is about 60 to 80 games, so it can be 6 points
+out.
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 71.6% (48/67) | 59.5% (44/74) | 46.2% (30/65) | 51.3% (39/76) | 54.1% (33/61) | 47.4% (27/57) |
+| Squirtle | 59.6% (34/57) | — | 59.4% (41/69) | 75.0% (51/68) | 42.3% (30/71) | 65.2% (43/66) | 46.4% (32/69) |
+| Machop | 49.3% (34/69) | 61.9% (39/63) | — | 19.4% (14/72) | 62.1% (41/66) | 54.5% (30/55) | 52.0% (39/75) |
+| Mew | 42.3% (30/71) | 66.7% (50/75) | 80.3% (49/61) | — | 55.1% (38/69) | 44.1% (26/59) | 50.8% (33/65) |
+| Pikachu | 59.6% (28/47) | 91.5% (65/71) | 35.0% (28/80) | 40.0% (30/75) | — | 43.2% (32/74) | 52.8% (28/53) |
+| Bulbasaur | 37.3% (28/75) | 63.0% (34/54) | 58.0% (40/69) | 52.7% (39/74) | 49.2% (32/65) | — | 46.0% (29/63) |
+| Tyranitar | 47.5% (28/59) | 69.6% (39/56) | 60.5% (49/81) | 57.7% (41/71) | 43.3% (29/67) | 40.9% (27/66) | — |
 
 ### Mew cut, December 2026
 

@@ -126,8 +126,11 @@
         { name: 'Thunder Shock', type: 'Lightning', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
         // Aims at 90%. 85% was tried to ease the Squirtle pair. It worked, but
-        // Pikachu fell to 36% overall, so the aim goes up one step.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.92 },
+        // Pikachu fell to 36% overall, so the aim went up one step to 92. He then
+        // won 55.5% at 92%, so the aim is back at 90. His best move makes 60 DMG
+        // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
+        // would make it 59, five hits of 295, and that is a coin toss.
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.9 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
