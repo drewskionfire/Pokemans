@@ -39,13 +39,17 @@
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff4e6, #ffd3a1)',
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
-      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      // stat change cannot flip a pair by one hit.
+      // ATK 30 -> 29 makes his best move 59, so five hits are 295 against a 290 HP
+      // bar: the fifth hit still kills, but a low roll no longer can. That step cost
+      // him more than one, so Flame Burst is a little more accurate (92% -> 95%),
+      // which puts about two points back without a whole DMG step.
       maxHp: 290,
-      attack: 30,
+      attack: 29,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 49, accuracy: 0.92 },
+        { name: 'Flame Burst', type: 'Fire', power: 49, accuracy: 0.95 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -86,11 +90,12 @@
       portraitBg: 'linear-gradient(145deg, #eef2f8, #b3bfd3)',
       // Has no Psychic move, so he can never land a weakness hit. He has
       // good bulk, but no more than the starters, or he wins by stats alone.
-      // ATK 28 is +10 DMG, the one small step up from ATK 27's +9.
+      // ATK 28 and ATK 29 both give +10 DMG, so ATK 28 -> 30 is the next real step:
+      // +11, and Cross Chop makes 61. He was the low one at 52.8%.
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
-      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      // stat change cannot flip a pair by one hit.
       maxHp: 290,
-      attack: 28,
+      attack: 30,
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
@@ -112,6 +117,9 @@
       // 58 are exactly 290, so the five-hit kill is a coin toss and he fell to 46.0%.
       // ATK 24 was tried too: it drops him to 40.3%, because five hits of 57 fall
       // short and he needs six. Psychic is now 100% accurate to put the miss back.
+      // ATK 28 was tried as a small step back up (58 -> 59 DMG) and it is too far:
+      // five hits of 59 are 295 against the 290 HP bar, so the five-hit kill stops
+      // being a coin toss and he jumped to 57.6%. ATK stays at 27.
       maxHp: 290,
       attack: 27,
       moves: [
@@ -152,14 +160,16 @@
       // The first Grass Pokémon. Grass is weak to Fire, so Charmander lands the
       // weakness hit on him. No Pokémon is weak to Grass yet (Darkness is next in the
       // chain), so he lands no weakness hit, like Machop.
-      // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
-      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      // HP 300 was tried and it is far too much: he went from 47.4% to 61.5%,
+      // because five plain hits no longer kill him outright. HP stays at 290 and
+      // Razor Leaf is a little more accurate instead (92% -> 95%), which is the
+      // small step his 47.4% needed.
       maxHp: 290,
       attack: 28,
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.92 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.95 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -172,13 +182,18 @@
       // the weakness hit on him. His own Darkness moves land it on Mew, the only
       // Psychic Pokémon.
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
-      // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
+      // stat change cannot flip a pair by one hit.
+      // Crunch 49 -> 50 was tried and it is too sharp a lever: 61 DMG kills Squirtle's
+      // 242 HP bar in four hits where 60 leaves him on 240, so Tyranitar swung from
+      // 46.1% to 56.3%. HP 300 went to 56.7% too. Both are back. Crunch accuracy is
+      // the lever that lifts his low 47.0%: 92% -> 95% ran hot at 56.9%, so it sits
+      // at 93%, between the miss he could not afford and the hot run.
       maxHp: 290,
       attack: 30,
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.92 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.93 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -186,6 +201,10 @@
     // TEMP: Steelix is here to test the Steel (Metal) type against Pikachu. In the final
     // game he is the last step of the Onix line, so this entry moves or grows when that
     // line exists. He is a wall: 320 HP, the most in the roster, and low ATK.
+    // Five plain hits of 60 are 300, so 320 HP means six hits and 300 means five:
+    // at 320 he won 58.7% of his games, at 300 only 43.1%. He keeps the six-hit
+    // body, and the balance comes off his ATK instead: 26 -> 24 makes Iron Tail 58,
+    // so five of his hits are exactly the 290 HP bar and the kill is a coin toss.
     // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
     // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
     steelix: {
@@ -194,7 +213,7 @@
       type: 'Metal',
       portraitBg: 'linear-gradient(145deg, #eef1f4, #9aa3ad)',
       maxHp: 320,
-      attack: 26,
+      attack: 24,
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },

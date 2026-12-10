@@ -174,6 +174,54 @@ Win rate against each foe:
 - Decision taken: keep a cushion and retune the damage numbers and the weakness bonus to
   match it. The new run is below.
 
+### Spread pass, eight Pokémon, December 2026
+
+Machop and Tyranitar were low and Charmander was high, so their stats moved. The batch
+now runs 132 battles against each foe, 924 battles per Pokémon, because the same setup
+swings by up to 5 points at 66 per foe. That swing is bigger than most one-stat steps, so
+one pass cannot settle a tune; the steps below were each measured on its own.
+
+| You pick | Win rate |
+|---|---|
+| Charmander | 55.6% (514/924) |
+| Squirtle | 54.2% (501/924) |
+| Machop | 54.1% (500/924) |
+| Bulbasaur | 53.5% (494/924) |
+| Tyranitar | 50.8% (469/924) |
+| Pikachu | 50.5% (467/924) |
+| Steelix | 46.9% (433/924) |
+| Mew | 46.4% (429/924) |
+
+Spread 9.2 points, mean 51.5%. Do not line this up with the 66-per-foe table below: both
+the foe count and the sample size differ.
+
+What changed, and what did not survive:
+
+- Charmander ATK 30 → 29, so Flame Burst makes 59, and Flame Burst 92% → 95%. The ATK
+  step alone took him to 47.4 to 50.9%, which is too low; the accuracy step put him back
+  near 53%.
+- Machop ATK 28 → 30. ATK 28 and 29 both give +10 DMG, so 30 is the next real step: +11,
+  and Cross Chop makes 61.
+- Tyranitar: Crunch 49 → 50 was tried and not kept. 61 DMG kills Squirtle's 242 HP bar in
+  four hits where 60 leaves him on 240, so Tyranitar ran from 46.1% to 56.3%. HP 300 was
+  tried too and gave 56.7%. Crunch stays at 49 and is 93% accurate instead of 92%.
+- Bulbasaur: HP 300 was tried and not kept. Five plain hits no longer kill him, so he ran
+  from 47.4% to 61.5%. HP is back at 290 and Razor Leaf is 95% accurate instead of 92%.
+- Steelix: HP 300 was tried and not kept. Five hits of 60 are 300, so 300 HP means five
+  hits to kill and 320 HP means six: at 320 he won 58.7%, at 300 only 43.1%. He keeps the
+  six-hit body at 320 HP and his ATK went 26 → 24, so Iron Tail makes 58 and five of his
+  hits are exactly the 290 HP bar.
+
+Still open:
+
+- [ ] Mew is the low end at 46.4% and has no small step: 58 DMG is exactly five hits of a
+      290 HP bar, so ATK 28 (59 DMG) took him to 57.6% and any cut makes him need six
+      hits. The lever has to be something else, such as HP 295 or the accuracy of a
+      second move.
+- [ ] Steelix is next at 46.9%. ATK 24 → 25 makes Iron Tail 59, which would likely bring
+      him to about 52%, back inside the band.
+- [ ] Squirtle is at 54.2% with his special, and no stat of his moved in this pass.
+
 ### Steelix, temporary, December 2026
 
 Steelix is in the roster to test the Steel (our `Metal`) type against Pikachu. He is
