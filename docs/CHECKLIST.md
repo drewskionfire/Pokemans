@@ -83,6 +83,50 @@ screenshots/        check images, not part of the game, ignored by git
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
 
+### Numbers: seven Pokémon, Machop at 176 HP, December 2026
+
+Machop's HP went from 168 to 176. Three Flame Bursts hit for 168, so Charmander used to
+kill him in three. At 176 they take four.
+Charmander 170/30, Squirtle 160/24, Mew 160/30, Pikachu 156/28, Bulbasaur 158/28,
+Tyranitar 158/30, Thunderbolt 90%.
+400 full battles per Pokémon, the foe picked at random from the other six.
+
+| You pick | Win rate |
+|---|---|
+| Mew | 62.5% (250/400) |
+| Machop | 56.5% (226/400) |
+| Squirtle | 52.0% (208/400) |
+| Charmander | 49.8% (199/400) |
+| Bulbasaur | 47.5% (190/400) |
+| Tyranitar | 47.0% (188/400) |
+| Pikachu | 45.8% (183/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 27.3% (18/66) | 46.2% (30/65) | 42.6% (26/61) | 74.5% (38/51) | 61.0% (47/77) | 50.0% (40/80) |
+| Squirtle | 60.6% (43/71) | — | 50.0% (29/58) | 34.2% (25/73) | 47.4% (27/57) | 62.1% (41/66) | 57.3% (43/75) |
+| Machop | 42.6% (23/54) | 76.7% (46/60) | — | 25.7% (18/70) | 65.6% (42/64) | 71.2% (47/66) | 58.1% (50/86) |
+| Mew | 55.2% (37/67) | 87.3% (55/63) | 72.6% (53/73) | — | 60.0% (42/70) | 56.8% (42/74) | 39.6% (21/53) |
+| Pikachu | 55.2% (32/58) | 69.8% (44/63) | 17.3% (13/75) | 42.5% (31/73) | — | 49.3% (33/67) | 46.9% (30/64) |
+| Bulbasaur | 39.1% (25/64) | 73.0% (54/74) | 30.2% (26/86) | 45.6% (26/57) | 36.5% (19/52) | — | 59.7% (40/67) |
+| Tyranitar | 47.5% (28/59) | 66.7% (44/66) | 47.7% (31/65) | 48.6% (34/70) | 52.3% (34/65) | 22.7% (17/75) | — |
+
+- Machop went from 41.0% to 56.5%, the second highest, and Charmander no longer wins his
+  pair: Charmander against Machop is 46.2%, and Machop against Charmander 42.6%, so it is
+  about even.
+- Mew is still the highest at 62.5%, up from 58.8%. He is now 160 HP, and three Psychic
+  hits need 183 against that.
+- Tyranitar fell from 53.8% to 47.0%, and Bulbasaur from 53.0% to 47.5%. Both are inside
+  the 5 to 8 points of drift seen between runs, but this is a second run in a row below
+  their best.
+- Pikachu against Machop reads 17.3% here and 47.5% in the run before, with no hit-count
+  change in that pair. That is more than drift and looks like a bad sample of 75 games.
+- The seven sit between 45.8% and 62.5%, a spread of 16.7 points.
+- The special appeared in 345 of 400 Squirtle games (86.3%). All 208 Squirtle wins came
+  from it. In the 55 games without it, Squirtle won none.
+
 ### Numbers: seven Pokémon, Mew at 160 HP, December 2026
 
 Mew's HP went from 145 to 160. Two Crunches with the Darkness weakness hit for 79 each,
@@ -675,10 +719,12 @@ Damage, AI choice and turn order are the real code.
 - [x] Bulbasaur now lands a weakness hit: 65.6% against Tyranitar.
 - [x] Mew HP 145 → 160. Tyranitar against Mew went 94.3% → about 64%, so two Crunches no
       longer kill. Mew's own rate went 40.5% → 58.8%.
-- [ ] Mew is now the highest at 58.8% and Machop the lowest at 41.0%. Mew's 160 HP is
-      the reason: Pikachu's two Thunderbolts (156) fall short, and three Psychic hits need
-      183. The next step to try is Machop HP 168 → 176: three Flame Bursts (168) would fall
-      short, so Charmander would need a fourth hit.
+- [x] Machop HP 168 → 176. Three Flame Bursts (168) now fall short, and Machop went
+      41.0% → 56.5%.
+- [ ] Mew is still the highest, now 62.5%. His 160 HP makes three Psychic hits need 183,
+      which is the most damage any Pokémon needs to land on him. The step to try next is
+      Pikachu HP 156 → 168, so three Thunderbolts (234) still kill Mew but Pikachu also
+      survives one more hit from the others.
 - [x] The picker fits seven cards on one screen without scrolling: four in the first row,
       three centered in the second. Cards are 72 wide and 183 to 195 tall, and the screen
       reads 669 px of content in a 669 px box.

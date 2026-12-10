@@ -75,7 +75,9 @@
       // Has no Psychic move, so he can never land a weakness hit. He has
       // good bulk, but no more than the starters, or he wins by stats alone.
       // ATK 28 is +10 DMG, the one small step up from ATK 27's +9.
-      maxHp: 168,
+      // HP 176: three Flame Bursts hit for 168, so a 168 HP Machop died in three.
+      // At 176 they take four.
+      maxHp: 176,
       attack: 28,
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
