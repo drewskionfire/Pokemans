@@ -124,12 +124,16 @@
       // kill from a coin toss into six hits for the foes who sit at 58. Mew went
       // 47.6% -> 53.1%, but he is a foe for the rest and Steelix fell 47.4% -> 45.2%.
       // The spread went 8.9 -> 9.5, so HP stays at 290.
+      // Confusion and Pound never fire, because the batch always plays Psychic: at 50%
+      // accuracy Confusion changed nothing at all. So Psychic is the lever: 49 at 100%
+      // left him at 47.7%, and 50 at 98% makes 59 DMG with a 2% miss, which took him
+      // to 51.3% and the spread 8.9 -> 7.1.
       maxHp: 290,
       attack: 27,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 49, accuracy: 1 },
+        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.98 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },

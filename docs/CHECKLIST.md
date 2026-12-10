@@ -187,16 +187,17 @@ foe, 924 per Pokémon. A repeat run at the same seed gives exactly the same rate
 
 | You pick | Win rate |
 |---|---|
-| Charmander | 56.3% (520/924) |
-| Bulbasaur | 55.3% (511/924) |
-| Squirtle | 54.5% (504/924) |
-| Tyranitar | 53.2% (492/924) |
-| Machop | 52.4% (484/924) |
-| Pikachu | 51.2% (473/924) |
-| Mew | 47.7% (441/924) |
-| Steelix | 47.4% (438/924) |
+| Charmander | 54.7% (505/924) |
+| Bulbasaur | 54.5% (504/924) |
+| Squirtle | 53.2% (492/924) |
+| Tyranitar | 53.1% (491/924) |
+| Machop | 52.8% (488/924) |
+| Mew | 51.3% (474/924) |
+| Pikachu | 51.0% (471/924) |
+| Steelix | 47.6% (440/924) |
 
-Spread 8.9 points, mean 52.3%.
+Spread 7.1 points, mean 52.3%. The table runs with Mew's Psychic at 50 power and 98%
+accuracy, which landed after the passes below.
 
 How to run it:
 
@@ -233,14 +234,12 @@ What changed, and what did not survive:
 
 Still open:
 
-- [ ] Mew is the low end at 47.6% and his ATK has no small step: 58 DMG is exactly five
-      hits of a 290 HP bar, so ATK 28 (59 DMG) took him to 57.6% and any cut makes him
-      need six hits. HP 295 was tried and does not fit (below). The lever has to come
-      from something else, such as the accuracy of a second move.
+- [ ] Steelix is now the only low end at 47.6%, and his ATK and HP are both used up:
+      ATK 25 jumps him to 56.5% and HP 300 drops him to 43.1%. The fix has to come with
+      his Onix line, not from a stat nudge.
 - [ ] Two pairs are much wider than the overall rates: Squirtle beats Pikachu 83.3%
       (110/132) and Charmander beats Steelix 81.1% (107/132).
-- [ ] Charmander is the top at 56.3% after his step down. Check if he needs one more
-      small cut once the lows are up.
+- [ ] Charmander is the top at 54.7% and needs nothing while the spread is 7.1 points.
 
 Steelix ATK 25 was tried at the same seed and dropped. Iron Tail goes 58 → 59, so five
 of his hits are 295 against the 290 HP bar and the five-hit kill stops being a coin toss.
@@ -257,6 +256,15 @@ Charmander 54.7, Squirtle 54.5, Bulbasaur 54.5, Tyranitar 53.0, Machop 52.3, Pik
 he fell from 47.4% to 45.2% and now loses to Mew 90 games of 132. Spread 9.5 points,
 against 8.9 at HP 290, so the step fixes one low end and adds a lower one. HP stays at
 290.
+
+Mew's Psychic is the lever that worked. Confusion and Pound cannot move him at all: the
+batch always plays the highest-PWR move, and Confusion at 50% accuracy left him on the
+same 441 wins, with the same result against every foe. So Psychic went from 49 power at
+100% to 50 at 98%: one more point of damage, 58 -> 59, and a 2% miss. He went from
+47.7% to 51.3%, and the field moved with him: Charmander 54.7, Bulbasaur 54.5, Squirtle
+53.2, Tyranitar 53.1, Machop 52.8, Pikachu 51.0, Steelix 47.6. Spread 8.9 -> 7.1 points.
+The accuracy ladder at 50 power was 97% 50.1, 98% 51.3, 99% 54.0, so 98% is the closest
+fit to the mean.
 
 ### Steelix, temporary, December 2026
 
