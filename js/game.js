@@ -120,6 +120,10 @@
       // ATK 28 was tried as a small step back up (58 -> 59 DMG) and it is too far:
       // five hits of 59 are 295 against the 290 HP bar, so the five-hit kill stops
       // being a coin toss and he jumped to 57.6%. ATK stays at 27.
+      // HP 295 was tried and dropped: five 58-damage hits are 290, so 295 turns that
+      // kill from a coin toss into six hits for the foes who sit at 58. Mew went
+      // 47.6% -> 53.1%, but he is a foe for the rest and Steelix fell 47.4% -> 45.2%.
+      // The spread went 8.9 -> 9.5, so HP stays at 290.
       maxHp: 290,
       attack: 27,
       moves: [

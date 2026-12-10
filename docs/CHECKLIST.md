@@ -233,10 +233,10 @@ What changed, and what did not survive:
 
 Still open:
 
-- [ ] Mew is the low end at 47.7% and has no small step: 58 DMG is exactly five hits of a
-      290 HP bar, so ATK 28 (59 DMG) took him to 57.6% and any cut makes him need six
-      hits. The lever has to be something else, such as HP 295 or the accuracy of a
-      second move.
+- [ ] Mew is the low end at 47.6% and his ATK has no small step: 58 DMG is exactly five
+      hits of a 290 HP bar, so ATK 28 (59 DMG) took him to 57.6% and any cut makes him
+      need six hits. HP 295 was tried and does not fit (below). The lever has to come
+      from something else, such as the accuracy of a second move.
 - [ ] Two pairs are much wider than the overall rates: Squirtle beats Pikachu 83.3%
       (110/132) and Charmander beats Steelix 81.1% (107/132).
 - [ ] Charmander is the top at 56.3% after his step down. Check if he needs one more
@@ -248,6 +248,15 @@ He went from 47.4% to 56.5%, 522 of 924, and the rest of the field moved by 0.6 
 points: Charmander 54.9, Bulbasaur 54.5, Squirtle 53.9, Tyranitar 52.6, Machop 50.8,
 Pikachu 49.8, Mew 47.6. Spread 8.9 points either way, so the step only chooses which end
 he sits on. He stays at ATK 24.
+
+Mew HP 295 was tried at the same seed and dropped as well. Five 58-damage hits are 290,
+so a 295 bar turns that kill from a coin toss into six hits for the foes who sit at 58.
+Mew went from 47.6% to 53.1%, 491 of 924, and the rest of the field moved a little:
+Charmander 54.7, Squirtle 54.5, Bulbasaur 54.5, Tyranitar 53.0, Machop 52.3, Pikachu
+50.3, Steelix 45.2. Mew is a foe for the other seven, and Steelix paid for the change:
+he fell from 47.4% to 45.2% and now loses to Mew 90 games of 132. Spread 9.5 points,
+against 8.9 at HP 290, so the step fixes one low end and adds a lower one. HP stays at
+290.
 
 ### Steelix, temporary, December 2026
 
