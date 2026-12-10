@@ -11,6 +11,7 @@ js/sprites.js       the SVG art of the eight sprites
 js/game.js          the game logic and the stats of each Pokémon
 docs/CHECKLIST.md   this file
 docs/reference/     the real type chart and the notes on the big Pokédex table
+tools/              the seeded fixed-foe batch that measures the win rates
 screenshots/        check images, not part of the game, ignored by git
 ```
 
@@ -177,23 +178,41 @@ Win rate against each foe:
 ### Spread pass, eight Pokémon, December 2026
 
 Machop and Tyranitar were low and Charmander was high, so their stats moved. The batch
-now runs 132 battles against each foe, 924 battles per Pokémon, because the same setup
-swings by up to 5 points at 66 per foe. That swing is bigger than most one-stat steps, so
-one pass cannot settle a tune; the steps below were each measured on its own.
+runs 132 battles against each foe, 924 battles per Pokémon, because the same setup swings
+by up to 5 points at 66 per foe. That swing is bigger than most one-stat steps, so one
+pass cannot settle a tune; the steps below were each measured on its own.
+
+The batch is now seeded, so these are the firm numbers. Seed 20261210, 132 battles per
+foe, 924 per Pokémon. A repeat run at the same seed gives exactly the same rates.
 
 | You pick | Win rate |
 |---|---|
-| Charmander | 55.6% (514/924) |
-| Squirtle | 54.2% (501/924) |
-| Machop | 54.1% (500/924) |
-| Bulbasaur | 53.5% (494/924) |
-| Tyranitar | 50.8% (469/924) |
-| Pikachu | 50.5% (467/924) |
-| Steelix | 46.9% (433/924) |
-| Mew | 46.4% (429/924) |
+| Charmander | 56.3% (520/924) |
+| Bulbasaur | 55.3% (511/924) |
+| Squirtle | 54.5% (504/924) |
+| Tyranitar | 53.2% (492/924) |
+| Machop | 52.4% (484/924) |
+| Pikachu | 51.2% (473/924) |
+| Mew | 47.7% (441/924) |
+| Steelix | 47.4% (438/924) |
 
-Spread 9.2 points, mean 51.5%. Do not line this up with the 66-per-foe table below: both
-the foe count and the sample size differ.
+Spread 8.9 points, mean 52.3%.
+
+How to run it:
+
+```
+npm install jsdom                          once, from the repo root
+python3 -m http.server 3000                in another terminal, from the repo root
+node tools/fixed-foe-batch.cjs all 132 20261210
+```
+
+The first argument takes a list too, such as `charmander,mew`. The third is the seed and
+defaults to 20261210. A different seed moves every number a little, so compare runs only
+at the same seed. An earlier run of this table was not seeded and read up to 2.4 points
+away, which is why the seed is fixed now.
+
+Do not line this up with the 66-per-foe tables below: the foe count and the sample size
+differ.
 
 What changed, and what did not survive:
 
@@ -214,13 +233,16 @@ What changed, and what did not survive:
 
 Still open:
 
-- [ ] Mew is the low end at 46.4% and has no small step: 58 DMG is exactly five hits of a
+- [ ] Mew is the low end at 47.7% and has no small step: 58 DMG is exactly five hits of a
       290 HP bar, so ATK 28 (59 DMG) took him to 57.6% and any cut makes him need six
       hits. The lever has to be something else, such as HP 295 or the accuracy of a
       second move.
-- [ ] Steelix is next at 46.9%. ATK 24 → 25 makes Iron Tail 59, which would likely bring
+- [ ] Steelix is next at 47.4%. ATK 24 → 25 makes Iron Tail 59, which would likely bring
       him to about 52%, back inside the band.
-- [ ] Squirtle is at 54.2% with his special, and no stat of his moved in this pass.
+- [ ] Two pairs are much wider than the overall rates: Squirtle beats Pikachu 83.3%
+      (110/132) and Charmander beats Steelix 81.1% (107/132).
+- [ ] Charmander is the top at 56.3% after his step down. Check if he needs one more
+      small cut once the lows are up.
 
 ### Steelix, temporary, December 2026
 
