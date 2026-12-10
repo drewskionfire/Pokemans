@@ -205,6 +205,8 @@
     // at 320 he won 58.7% of his games, at 300 only 43.1%. He keeps the six-hit
     // body, and the balance comes off his ATK instead: 26 -> 24 makes Iron Tail 58,
     // so five of his hits are exactly the 290 HP bar and the kill is a coin toss.
+    // ATK 25 was tried and dropped: Iron Tail 59 makes that kill certain and took
+    // him from 47.4% to 56.5%, the top of the field.
     // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
     // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
     steelix: {

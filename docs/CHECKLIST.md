@@ -237,12 +237,17 @@ Still open:
       290 HP bar, so ATK 28 (59 DMG) took him to 57.6% and any cut makes him need six
       hits. The lever has to be something else, such as HP 295 or the accuracy of a
       second move.
-- [ ] Steelix is next at 47.4%. ATK 24 → 25 makes Iron Tail 59, which would likely bring
-      him to about 52%, back inside the band.
 - [ ] Two pairs are much wider than the overall rates: Squirtle beats Pikachu 83.3%
       (110/132) and Charmander beats Steelix 81.1% (107/132).
 - [ ] Charmander is the top at 56.3% after his step down. Check if he needs one more
       small cut once the lows are up.
+
+Steelix ATK 25 was tried at the same seed and dropped. Iron Tail goes 58 → 59, so five
+of his hits are 295 against the 290 HP bar and the five-hit kill stops being a coin toss.
+He went from 47.4% to 56.5%, 522 of 924, and the rest of the field moved by 0.6 to 1.6
+points: Charmander 54.9, Bulbasaur 54.5, Squirtle 53.9, Tyranitar 52.6, Machop 50.8,
+Pikachu 49.8, Mew 47.6. Spread 8.9 points either way, so the step only chooses which end
+he sits on. He stays at ATK 24.
 
 ### Steelix, temporary, December 2026
 
