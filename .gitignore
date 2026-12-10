@@ -1,3 +1,4 @@
 # Screenshot checks. Not part of the game.
 screenshots/
 shots/
+node_modules/

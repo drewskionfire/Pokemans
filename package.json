@@ -1,0 +1,12 @@
+{
+  "name": "1v1-pocket-battle",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A small one-on-one Pokemon battle game, plus the seeded batch that measures the win rates.",
+  "scripts": {
+    "batch": "node tools/fixed-foe-batch.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}
