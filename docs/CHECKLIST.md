@@ -83,6 +83,47 @@ screenshots/        check images, not part of the game, ignored by git
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
 
+### Numbers: seven Pokémon, Mew at 160 HP, December 2026
+
+Mew's HP went from 145 to 160. Two Crunches with the Darkness weakness hit for 79 each,
+so 158 used to kill him. At 160 they take three hits.
+Tyranitar 158/30, Bulbasaur 158/28, Charmander 170/30, Squirtle 160/24, Machop 168/28,
+Pikachu 156/28, Thunderbolt 90%.
+400 full battles per Pokémon, the foe picked at random from the other six.
+
+| You pick | Win rate |
+|---|---|
+| Mew | 58.8% (235/400) |
+| Tyranitar | 53.8% (215/400) |
+| Squirtle | 53.3% (213/400) |
+| Bulbasaur | 53.0% (212/400) |
+| Charmander | 51.8% (207/400) |
+| Pikachu | 46.5% (186/400) |
+| Machop | 41.0% (164/400) |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 32.9% (24/73) | 62.7% (42/67) | 51.6% (32/62) | 58.1% (36/62) | 60.9% (39/64) | 47.2% (34/72) |
+| Squirtle | 71.0% (44/62) | — | 58.6% (41/70) | 38.5% (25/65) | 40.0% (24/60) | 55.4% (41/74) | 55.1% (38/69) |
+| Machop | 25.0% (18/72) | 75.8% (50/66) | — | 28.4% (21/74) | 47.5% (29/61) | 36.2% (21/58) | 36.2% (25/69) |
+| Mew | 59.2% (45/76) | 78.6% (55/70) | 63.3% (38/60) | — | 67.2% (41/61) | 52.4% (33/63) | 32.9% (23/70) |
+| Pikachu | 38.0% (27/71) | 79.6% (43/54) | 34.9% (22/63) | 38.4% (28/73) | — | 54.9% (39/71) | 39.7% (27/68) |
+| Bulbasaur | 28.6% (20/70) | 61.3% (38/62) | 69.6% (48/69) | 50.0% (28/56) | 44.4% (32/72) | — | 64.8% (46/71) |
+| Tyranitar | 57.1% (36/63) | 66.7% (44/66) | 48.7% (37/76) | 59.7% (40/67) | 60.4% (32/53) | 34.7% (26/75) | — |
+
+- Tyranitar against Mew: 94.3% → 59.7% from Tyranitar's games, and 67.1% from Mew's
+  games. Call it about 64%. The pair is fixed: two Crunches no longer kill.
+- Mew went from 40.5% to 58.8% and is now the highest. Three Psychic hits need 183 against
+  a 160 HP Mew, and Pikachu's two Thunderbolts (156) no longer kill him either.
+- Machop is the lowest at 41.0%. He is weak to Psychic, and Mew is now the strongest, so
+  he lost his best matchup.
+- The seven sit between 41.0% and 58.8%, a spread of 17.8 points. That is a little
+  tighter than the 21 points of the run before.
+- The special appeared in 357 of 400 Squirtle games (89.3%). All 213 Squirtle wins came
+  from it. In the 43 games without it, Squirtle won none.
+
 ### Numbers: seven Pokémon on one picker screen, December 2026
 
 The picker changed: seven cards now sit four in the first row and three in the
@@ -632,10 +673,12 @@ Damage, AI choice and turn order are the real code.
 - [x] Tyranitar added as the first Darkness Pokémon: 158 HP, ATK 30, Dark Pulse, Tackle,
       Crunch, Feint Attack. He wins 55.8%, the highest rate so far.
 - [x] Bulbasaur now lands a weakness hit: 65.6% against Tyranitar.
-- [ ] Tyranitar beats Mew about 90% (94.3% in the newest run). Two Crunches (79 each)
-      reach Mew's 145 HP, and Mew's Psychic needs three hits on 158. Raising Tyranitar's HP
-      does not help the pair. The fix to try is Mew HP 145 → 160: two Crunches (158) would
-      fall short, and Pikachu's two Thunderbolts (156) would fall short too.
+- [x] Mew HP 145 → 160. Tyranitar against Mew went 94.3% → about 64%, so two Crunches no
+      longer kill. Mew's own rate went 40.5% → 58.8%.
+- [ ] Mew is now the highest at 58.8% and Machop the lowest at 41.0%. Mew's 160 HP is
+      the reason: Pikachu's two Thunderbolts (156) fall short, and three Psychic hits need
+      183. The next step to try is Machop HP 168 → 176: three Flame Bursts (168) would fall
+      short, so Charmander would need a fourth hit.
 - [x] The picker fits seven cards on one screen without scrolling: four in the first row,
       three centered in the second. Cards are 72 wide and 183 to 195 tall, and the screen
       reads 669 px of content in a 669 px box.

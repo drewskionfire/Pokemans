@@ -91,7 +91,9 @@
       portraitBg: 'linear-gradient(145deg, #fff0f6, #f4b6d0)',
       // The only one who can hit Machop's weakness. He had the lowest win
       // rate, so Psychic is a little more accurate (88% -> 95%).
-      maxHp: 145,
+      // HP 160: two Crunches with the Darkness weakness hit for 79 each, so 158
+      // used to kill him. At 160 they take three.
+      maxHp: 160,
       attack: 30,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
