@@ -215,6 +215,10 @@
     // so five of his hits are exactly the 290 HP bar and the kill is a coin toss.
     // ATK 25 was tried and dropped: Iron Tail 59 makes that kill certain and took
     // him from 47.4% to 56.5%, the top of the field.
+    // Iron Tail accuracy is the lever that evens the Charmander pair. He plays no other
+    // move, so each point of accuracy shows up in all seven pairs. At 92% he went 47.6%
+    // -> 51.1% and Charmander's pair 81.1% -> 75.0%, and the field spread fell 7.1 ->
+    // 3.8 points. 93% gives 53.5%, and 95% gives 58.9%, which is too far.
     // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
     // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
     steelix: {
@@ -227,7 +231,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.9 },
+        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.92 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     }

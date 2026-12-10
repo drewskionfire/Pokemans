@@ -197,7 +197,8 @@ foe, 924 per Pokémon. A repeat run at the same seed gives exactly the same rate
 | Steelix | 47.6% (440/924) |
 
 Spread 7.1 points, mean 52.3%. The table runs with Mew's Psychic at 50 power and 98%
-accuracy, which landed after the passes below.
+accuracy, which landed after the passes below. A later Iron Tail step took the spread to
+3.8 points; see "Pair pass" below.
 
 How to run it:
 
@@ -234,12 +235,19 @@ What changed, and what did not survive:
 
 Still open:
 
-- [ ] Steelix is now the only low end at 47.6%, and his ATK and HP are both used up:
-      ATK 25 jumps him to 56.5% and HP 300 drops him to 43.1%. The fix has to come with
-      his Onix line, not from a stat nudge.
-- [ ] Two pairs are much wider than the overall rates: Squirtle beats Pikachu 83.3%
-      (110/132) and Charmander beats Steelix 81.1% (107/132).
-- [ ] Charmander is the top at 54.7% and needs nothing while the spread is 7.1 points.
+- [x] Steelix was the only low end at 47.6%. Iron Tail 90% → 92% fixed it: he wins
+      51.1% and the field spread fell from 7.1 to 3.8 points. See "Pair pass" below.
+- [x] Charmander beat Steelix 81.1% (107/132). The same step took it to 75.0%
+      (99/132), and Steelix's own side went 33.3% → 39.4%. The pair is still wide, but
+      both ends moved toward the middle.
+- [ ] Pikachu beats Squirtle 83.3% (110/132), and Squirtle wins 34.1% (45/132). This
+      pair did not move. Hit counts and the special decide it, not a stat. See "Pair
+      pass" below for the three levers that were tested.
+- [ ] Bulbasaur is the top at 53.9% and Charmander is next at 53.8%, so neither needs a
+      change while the spread is 3.8 points.
+- [ ] Steelix beats Squirtle 84.0% (111/132), up from 80.3% before the Iron Tail step.
+      Squirtle lands no weakness hit on Steelix, so that pair follows Steelix's aim alone,
+      and it is still open. See "Pair pass" below.
 
 Steelix ATK 25 was tried at the same seed and dropped. Iron Tail goes 58 → 59, so five
 of his hits are 295 against the 290 HP bar and the five-hit kill stops being a coin toss.
@@ -266,6 +274,67 @@ same 441 wins, with the same result against every foe. So Psychic went from 49 p
 The accuracy ladder at 50 power was 97% 50.1, 98% 51.3, 99% 54.0, so 98% is the closest
 fit to the mean.
 
+### Pair pass, December 2026
+
+Two pairs were much wider than the field: Pikachu over Squirtle and Charmander over
+Steelix. Note the direction: the 110/132 cell belongs to Pikachu's row, so Pikachu beats
+Squirtle 83.3% and Squirtle beats Pikachu 34.1%. An earlier note had this back to front.
+
+Steelix has a smooth lever. His best move is the only move he plays, so each point of
+Iron Tail accuracy shows up in all seven of his pairs:
+
+| Iron Tail | Steelix total | Charmander vs Steelix | Steelix vs Charmander |
+|---|---|---|---|
+| 90% (before) | 47.6% (440) | 81.1% (107/132) | 33.3% (44/132) |
+| 92% (kept) | 51.1% (472) | 75.0% (99/132) | 39.4% (52/132) |
+| 93% (tried) | 53.5% (494) | 74.2% (98/132) | 40.2% (53/132) |
+| 95% (tried) | 58.9% (544) | 72.0% (95/132) | 43.9% (58/132) |
+
+92% is kept. It narrows the pair by 6.1 points and leaves Steelix near the middle. 95%
+narrows the pair only 3 more points, but it adds 11.3 points to his total, so it spoils
+the field.
+
+The step is not free: it widens Steelix's pair with Squirtle, from 80.3% (106/132) at 90%
+to 84.0% (111/132) at 92%. Squirtle lands no weakness hit on Steelix, so he has no answer
+to the extra Iron Tail hits. That pair stays open. Squirtle's own rate against Steelix is
+52.3% (69/132). The Charmander pair is still the wider one, 75.0% and 39.4%, so it got
+the step first.
+
+Full field at Iron Tail 92%, seed 20261210, 132 battles per foe, 924 per Pokémon:
+
+| You pick | Win rate |
+|---|---|
+| Bulbasaur | 53.9% (498/924) |
+| Charmander | 53.8% (497/924) |
+| Squirtle | 52.7% (487/924) |
+| Tyranitar | 52.6% (486/924) |
+| Machop | 52.5% (485/924) |
+| Steelix | 51.1% (472/924) |
+| Mew | 51.1% (472/924) |
+| Pikachu | 50.1% (463/924) |
+
+Spread 3.8 points, mean 52.0%, against 7.1 points and 52.3% before. All eight sit
+between 50.1% and 53.9%.
+
+The Pikachu/Squirtle pair did not move. Three levers were tried at the same seed:
+
+- Thunderbolt 90% → 92%: Pikachu beat Squirtle 113/132 (85.6%) and his total went to
+  55.0%. The pair got wider, so this is not kept.
+- Aqua Tail 92% → 95%: Squirtle beat Pikachu 49/132 (37.1%), which is 4 games more,
+  while his total went to 58.0%. The pair barely moves and the field spoils, so this is
+  not kept.
+- Flame Burst 95% → 90%, on the other pair: Charmander still beat Steelix 107/132
+  (81.1%) and his total read 54.2%. Charmander's misses do not decide that pair, so
+  this is not kept either.
+
+Why the Pikachu pair is stuck: Pikachu kills Squirtle in four hits (70 damage against
+242 HP) and Squirtle needs five turns, because his fourth Aqua Tail leaves Pikachu on
+50 HP and the special fires on turn five. Pikachu wins every tie. The pair flips only at
+a cliff: Squirtle at 281 HP or more, where Pikachu needs five hits, or a special bar of
+38% of the foe's HP, where the special fires after three hits. Both take Squirtle far
+above the field, and the special rule (it always strikes first) stays. So the pair stays
+as it is: a stat step cannot land between 34% and 90%.
+
 ### Steelix, temporary, December 2026
 
 Steelix is in the roster to test the Steel (our `Metal`) type against Pikachu. He is
@@ -273,7 +342,7 @@ marked TEMP in `js/game.js`: in the final game he is the last step of the Onix l
 that entry moves or grows when the line exists.
 
 - Type: Metal. HP 320, the most in the roster, and ATK 26, so he is a wall, not a hitter.
-- Moves: Iron Tail (Metal 50, 90%), Crunch (Darkness 45, 95%), Slam (Colorless 40, 95%),
+- Moves: Iron Tail (Metal 50, 92%), Crunch (Darkness 45, 95%), Slam (Colorless 40, 95%),
   Bind (Colorless 25, FIRST).
 - Two chart rules came in with him, and they touch no other pair:
   - Steel takes 2× from Fire and from Fighting there. Our chain holds one weakness, so the
