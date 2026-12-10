@@ -83,6 +83,45 @@ screenshots/        check images, not part of the game, ignored by git
 - [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
       For now the AI never uses it.
 
+### Numbers: repeat run, seven Pokémon, Machop at 176 HP, December 2026
+
+This is a second run of the same code, to check the numbers from the run before. Nothing
+changed in the game.
+400 full battles per Pokémon, the foe picked at random from the other six.
+
+| You pick | Win rate | Run before |
+|---|---|---|
+| Machop | 59.8% (239/400) | 56.5% |
+| Mew | 55.8% (223/400) | 62.5% |
+| Squirtle | 53.0% (212/400) | 52.0% |
+| Charmander | 51.8% (207/400) | 49.8% |
+| Tyranitar | 49.8% (199/400) | 47.0% |
+| Bulbasaur | 47.0% (188/400) | 47.5% |
+| Pikachu | 45.8% (183/400) | 45.8% |
+
+Win rate against each foe:
+
+| You pick | Charmander | Squirtle | Machop | Mew | Pikachu | Bulbasaur | Tyranitar |
+|---|---|---|---|---|---|---|---|
+| Charmander | — | 36.7% (29/79) | 51.5% (34/66) | 47.5% (28/59) | 62.7% (42/67) | 58.0% (40/69) | 56.7% (34/60) |
+| Squirtle | 64.2% (43/67) | — | 41.5% (27/65) | 45.9% (28/61) | 34.4% (21/61) | 68.1% (49/72) | 59.5% (44/74) |
+| Machop | 43.3% (26/60) | 82.7% (67/81) | — | 31.8% (21/66) | 83.3% (60/72) | 58.7% (37/63) | 48.3% (28/58) |
+| Mew | 69.4% (43/62) | 67.1% (55/82) | 60.0% (45/75) | — | 55.9% (33/59) | 44.3% (27/61) | 32.8% (20/61) |
+| Pikachu | 44.2% (34/77) | 72.1% (49/68) | 21.0% (13/62) | 43.8% (28/64) | — | 43.3% (29/67) | 48.4% (30/62) |
+| Bulbasaur | 27.0% (17/63) | 62.5% (40/64) | 38.2% (29/76) | 38.2% (21/55) | 52.6% (30/57) | — | 60.0% (51/85) |
+| Tyranitar | 47.3% (35/74) | 55.7% (34/61) | 39.1% (27/69) | 62.5% (40/64) | 51.3% (39/76) | 42.9% (24/56) | — |
+
+- Pikachu against Machop is real: 17.3% in the run before, 21.0% here, and 16.7% from
+  Machop's side. The earlier guess that it was a bad sample was wrong.
+- Why: Machop's Karate Chop (50 + 10 + 20 = 70) lands every time, and Pikachu's Thunderbolt
+  aims at 90%. Both need three hits, so the misses decide it.
+- The two runs of the same code differ by 0 to 6.7 points per win rate, mostly under 3.
+  So the 8 points between two earlier runs was high for drift but not impossible.
+- The seven sit between 45.8% and 59.8% here, a spread of 14 points. Machop is the highest
+  and Pikachu the lowest.
+- The special appeared in 343 of 400 Squirtle games (85.8%). All 212 Squirtle wins came
+  from it. In the 57 games without it, Squirtle won none.
+
 ### Numbers: seven Pokémon, Machop at 176 HP, December 2026
 
 Machop's HP went from 168 to 176. Three Flame Bursts hit for 168, so Charmander used to
@@ -721,10 +760,13 @@ Damage, AI choice and turn order are the real code.
       longer kill. Mew's own rate went 40.5% → 58.8%.
 - [x] Machop HP 168 → 176. Three Flame Bursts (168) now fall short, and Machop went
       41.0% → 56.5%.
-- [ ] Mew is still the highest, now 62.5%. His 160 HP makes three Psychic hits need 183,
-      which is the most damage any Pokémon needs to land on him. The step to try next is
-      Pikachu HP 156 → 168, so three Thunderbolts (234) still kill Mew but Pikachu also
-      survives one more hit from the others.
+- [x] Pikachu's 17.3% against Machop was checked with a repeat run: 21.0% this time and
+      16.7% from Machop's side. It is real, not a bad sample. Machop's hits never miss
+      where Pikachu's aim at 90%.
+- [ ] The picture after two runs: Machop about 58%, Mew about 59%, then Squirtle 52.5%,
+      Charmander 50.8%, Tyranitar 48.4%, Bulbasaur 47.3%, Pikachu 45.8%. Mew and Machop
+      lead by about 10 points. The next step is to lift Pikachu, who is lowest in both
+      runs, for example Pikachu HP 156 → 168.
 - [x] The picker fits seven cards on one screen without scrolling: four in the first row,
       three centered in the second. Cards are 72 wide and 183 to 195 tall, and the screen
       reads 669 px of content in a 669 px box.
