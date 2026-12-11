@@ -30,10 +30,11 @@
 // number of games that started with HEADS.
 
 const { JSDOM, VirtualConsole } = require('jsdom');
+// The roster lives in one place, tools/roster.cjs, so the batch and the three-seed
+// field tool always measure the same eight.
+const { ORDER, NAME } = require('./roster.cjs');
 
 const BASE = process.env.BATCH_BASE || 'http://127.0.0.1:3000/';
-const ORDER = ['charmander', 'squirtle', 'machop', 'mew', 'pikachu', 'bulbasaur', 'tyranitar', 'steelix'];
-const NAME = { charmander: 'Charmander', squirtle: 'Squirtle', machop: 'Machop', mew: 'Mew', pikachu: 'Pikachu', bulbasaur: 'Bulbasaur', tyranitar: 'Tyranitar', steelix: 'Steelix' };
 const DEFAULT_SEED = 20261210;
 
 function tick() { return new Promise((r) => setTimeout(r, 0)); }

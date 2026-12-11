@@ -630,6 +630,26 @@ is the sign that they are different samples of the same match.
   player follows the harness rule (highest PWR, special when ready) and the foe uses its own
   AI, so the same pair can read differently from each side.
 
+#### When to use the three-seed field tool
+
+`tools/three-seed-field.cjs` runs the whole field at three seeds and prints each spread,
+the mean spread, and the Pikachu/Squirtle pair with both sides added together. It calls the
+batch, so the seed, the 132 battles per foe and the play style stay the same.
+
+```
+node tools/three-seed-field.cjs              all eight, 132 per foe, the three seeds
+node tools/three-seed-field.cjs 66 20261210 one seed only, 66 per foe
+```
+
+- Use it after a balance step, before you write the number down. One seed can read the pair
+  5 points low: the same field reads 56.8% at seed 20261210 and 66.3% at seed 424242.
+- Use it when a step changes one cell by a few games. That can be noise: one cell carries
+  about 4 points at 132 games per foe.
+- Do not use it for every quick probe. A full run takes about 15 minutes on two cores, so
+  start it in the background. A one-Pokémon batch is enough while the levers are moving.
+- The roster is in `tools/roster.cjs`, and both tools read it. Add a Pokémon there, not in
+  the tools.
+
 ### 600 HP, tried and dropped, December 2026
 
 The question was whether longer fights make the two wide pairs easier to tune. The step:
