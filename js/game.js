@@ -15,12 +15,23 @@
   const RESIST_CUT = 10;
   const RESIST_FROM = { Lightning: ['Metal'] };
 
-  // One pair sits on a cliff: five Flame Bursts at 69 kill Steelix's 320 bar outright,
-  // while five Iron Tails (290) kill Charmander only on good rolls. A smaller Fire hit
-  // on Metal, 5 instead of 10, makes Charmander's five-hit kill a coin toss too. Only
-  // that one pair reads this table. The card, the HUD, the button and the log all take
-  // their number from it, so the screen never says +10 for a +5 hit.
-  const WEAK_BONUS_FOR = { Metal: { Fire: 5 } };
+  // Three pairs sat on a cliff, so three hits read 5 instead of 10 here.
+  // - Fire on Metal: five Flame Bursts at 69 kill Steelix's 320 bar outright, while
+  //   five Iron Tails (290) kill Charmander only on good rolls. 5 makes Charmander's
+  //   five-hit kill a coin toss too.
+  // - Lightning on Water: at 10 Pikachu kills Squirtle's 242 bar in four hits. At 5 a
+  //   low roll on every hit leaves Squirtle alive, and the two sides of the pair sit
+  //   much closer: 71.2% and 62.9% against 71.2% and 34.1%.
+  // - Darkness on Psychic: Mew is the only Psychic, and Steelix carries a Darkness move
+  //   (Crunch), so 10 there cost him nearly every Steelix game. At 5 his Steelix cell
+  //   went 19 -> 45 wins of 132 and his Tyranitar cell 66 -> 88.
+  // The card, the HUD, the button and the log all take their number from this table, so
+  // the screen never says +10 for a +5 hit.
+  const WEAK_BONUS_FOR = {
+    Metal: { Fire: 5 },
+    Water: { Lightning: 5 },
+    Psychic: { Darkness: 5 }
+  };
 
   // A second weakness where the real chart has one and our single chain cannot hold it.
   // Steel takes 2× from Fire and from Fighting, so Steelix takes both weakness hits.
@@ -50,13 +61,14 @@
       // ATK 30 -> 29 makes his best move 59, so five hits are 295 against a 290 HP
       // bar: the fifth hit still kills, but a low roll no longer can. That step cost
       // him more than one, so Flame Burst is a little more accurate (92% -> 95%),
-      // which puts about two points back without a whole DMG step.
+      // which puts about two points back without a whole DMG step. The field pass then
+      // took the aim to 98%, to lift the bottom of the field.
       maxHp: 290,
       attack: 29,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 49, accuracy: 0.95 },
+        { name: 'Flame Burst', type: 'Fire', power: 49, accuracy: 0.98 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -102,13 +114,14 @@
       // ATK 28 and ATK 29 both give +10 DMG, so ATK 28 -> 30 is the next real step:
       // +11, and Cross Chop makes 61. He was the low one at 52.8%.
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
-      // stat change cannot flip a pair by one hit.
+      // stat change cannot flip a pair by one hit. Cross Chop's aim went 92% -> 93% in
+      // the field pass, which is a small lift rather than a whole DMG step.
       maxHp: 290,
       attack: 30,
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.92 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.93 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -138,13 +151,14 @@
       // left him at 47.7%, and 50 at 98% makes 59 DMG with a 2% miss, which took him
       // to 51.3% and the spread 8.9 -> 7.1. The foe's special then took him to 46.3%,
       // so the aim went one step to 99%: 49.0%. One point of aim is about 2.7 points
-      // of rate on this build.
+      // of rate on this build, so the field pass put Psychic at 100% and spent the rest
+      // of his lift on a smaller Darkness hit: see WEAK_BONUS_FOR. He reached 53.5%.
       maxHp: 290,
       attack: 27,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.99 },
+        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 1 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -164,10 +178,11 @@
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
         // Aims at 90%. 85% was tried to ease the Squirtle pair. It worked, but
         // Pikachu fell to 36% overall, so the aim went up one step to 92. He then
-        // won 55.5% at 92%, so the aim is back at 90. His best move makes 60 DMG
+        // won 55.5% at 92%, so the aim went back to 90. The field pass took it to 93%,
+        // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.9 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.93 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -182,13 +197,13 @@
       // HP 300 was tried and it is far too much: he went from 47.4% to 61.5%,
       // because five plain hits no longer kill him outright. HP stays at 290 and
       // Razor Leaf is a little more accurate instead (92% -> 95%), which is the
-      // small step his 47.4% needed.
+      // small step his 47.4% needed. The field pass took the aim to 97%.
       maxHp: 290,
       attack: 28,
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.95 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.97 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -205,14 +220,15 @@
       // Crunch 49 -> 50 was tried and it is too sharp a lever: 61 DMG kills Squirtle's
       // 242 HP bar in four hits where 60 leaves him on 240, so Tyranitar swung from
       // 46.1% to 56.3%. HP 300 went to 56.7% too. Both are back. Crunch accuracy is
-      // the lever that lifts his low 47.0%: 92% -> 95% ran hot at 56.9%, so it sits
-      // at 93%, between the miss he could not afford and the hot run.
+      // the lever that lifts his low 47.0%: 92% -> 95% ran hot at 56.9%, so it sat at
+      // 93%, between the miss he could not afford and the hot run. The field pass put it
+      // at 96%, which lifted him from 47.6% to 51.1% without spoiling the spread.
       maxHp: 290,
       attack: 30,
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.93 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.96 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -230,7 +246,9 @@
     // move, so each point of accuracy shows up in all seven pairs. At 92% he went 47.6%
     // -> 51.1% and Charmander's pair 81.1% -> 75.0%, and the field spread fell 7.1 ->
     // 3.8 points. The foe's special then took him to 45.8%, so the aim went one step to
-    // 93%: 47.9%. 95% read 58.9% on the older build, so it stays out.
+    // 93%: 47.9%. 95% read 58.9% on the older build, so it stayed out; the field pass put
+    // it at 94%, which held. His Crunch is the move that lands the smaller Darkness hit
+    // on Mew, so that pair is also softer than it looks.
     // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
     // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
     steelix: {
@@ -243,7 +261,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.93 },
+        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.94 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     }

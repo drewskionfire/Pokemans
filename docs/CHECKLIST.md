@@ -250,9 +250,9 @@ Still open:
 - [x] Steelix beats Mew 56.1% (74/132) against 15.9% (21/132). Mew HP 296 was tried and
       dropped, and the pair stays: the HP moved only Steelix's side. See "Mew HP 296"
       below.
-- [ ] Squirtle is the top at 52.4%, and Charmander and Pikachu tie at the bottom on
-      47.8%. The spread is 4.6 points, and the order inside it is close to the batch
-      noise, so tune pairs, not names.
+- [ ] Squirtle is the top at 54.4% and Machop the bottom at 49.8%, a 4.6-point spread with
+      the pair at 62.9% and 76.5%. See "Seven steps" below. The order inside the spread is
+      close to the batch noise, so tune pairs, not names.
 
 Steelix ATK 25 was tried at the same seed and dropped. Iron Tail goes 58 → 59, so five
 of his hits are 295 against the 290 HP bar and the five-hit kill stops being a coin toss.
@@ -516,6 +516,42 @@ two at the bottom: Charmander's Flame Burst aim 95% → 98% and Pikachu's Thunde
 - To hold 4.6 points with Squirtle at 56.0, the bottom has to reach about 51.4. That is a lift
   of 3.7 points for six Pokémon, not one small step.
 - Not committed. The field stays at 4.6 with the pair at 71.2% and 34.1% until you choose.
+
+### Seven steps: two smaller weakness hits and five aim steps, December 2026
+
+The two-step above brought the pair closer and spoiled the spread. This pass kept both of its
+steps and added five more, so the bottom of the field could rise to meet Squirtle.
+
+- Two smaller weakness hits: Lightning on Water at 5, and Darkness on Psychic at 5. Mew is
+  the only Psychic and Steelix carries a Darkness move (Crunch), so the second one is Mew's
+  lever: his Steelix cell went 19 → 45 wins of 132 and his Tyranitar cell 66 → 88.
+- Aim steps: Flame Burst 95% → 98%, Thunderbolt 90% → 93%, Psychic 99% → 100%, Iron Tail
+  93% → 94%, Cross Chop 92% → 93%, Razor Leaf 95% → 97%, Crunch 93% → 96%.
+- Tyranitar is in the pass although he is not in the pair. At 47.6% he would have been the
+  bottom and would have held the spread at 8.3 on his own.
+
+| You pick | Seven steps | Before |
+|---|---|---|
+| Squirtle | 54.4% (503) | 52.4% (484) |
+| Mew | 53.5% (494) | 49.0% (453) |
+| Pikachu | 51.3% (474) | 47.8% (442) |
+| Tyranitar | 51.1% (472) | 48.7% (450) |
+| Charmander | 50.5% (467) | 47.8% (442) |
+| Steelix | 50.3% (465) | 51.0% (471) |
+| Bulbasaur | 50.2% (464) | 50.1% (463) |
+| Machop | 49.8% (460) | 50.5% (467) |
+
+- The pair: Squirtle 62.9% (83/132) and Pikachu 76.5% (101/132), against 34.1% and 71.2%.
+  The two sides are 13.6 points apart instead of 37.1.
+- Squirtle's rate is 54.4% (503/924), which is 1.6 below the 56.0 the two-step alone gave him,
+  because the other six are stronger foes now.
+- The spread is 4.6 points, from Squirtle's 54.4 to Machop's 49.8.
+- To put Squirtle back at 56.0 with an aim step of his own would take the spread back to about
+  7, because he is the top. The spread was kept and the top was left 1.6 low.
+- Mew's run was repeated and matched exactly. That matters here, because the Psychic/Darkness
+  step moved two of his cells by 26 and 22 games.
+- All seven steps are in `js/game.js`, with the comments beside each Pokémon updated, and
+  `game.js?v=18` in `index.html`.
 
 #### How to read a pair from one batch
 
