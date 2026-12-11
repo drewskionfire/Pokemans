@@ -97,7 +97,20 @@ function pairFrom(pikachu, squirtle, perFoe) {
 
   console.log('field: ' + seeds.length + ' seeds, ' + perFoe + ' battles per foe, ' + jobs.length + ' batch runs');
   console.log('');
-  const results = await runAll(jobs, Number(process.env.THREE_SEED_JOBS || 4));
+  let results;
+  try {
+    results = await runAll(jobs, Number(process.env.THREE_SEED_JOBS || 4));
+  } catch (e) {
+    console.error(e && e.message ? e.message : String(e));
+    process.exit(1);
+  }
+  // A broken roster stops the run at the first job, with the message from the
+  // batch, so no partial field is printed as if it were a result.
+  const stopped = results.find((r) => r.error && r.error.indexOf('tools/roster.cjs') !== -1);
+  if (stopped) {
+    console.error(stopped.error);
+    process.exit(1);
+  }
 
   const spreadList = [];
   let pairWinsAll = 0;

@@ -39,6 +39,23 @@ const DEFAULT_SEED = 20261210;
 
 function tick() { return new Promise((r) => setTimeout(r, 0)); }
 
+// The tools pick a card by the name the page shows, so tools/roster.cjs must list
+// the same eight names in the same order as the picker. A cheap check of the loaded
+// page: if the game gains or renames a card and the roster does not, stop here with
+// the two lists side by side, instead of reading "page did not load" or a wrong rate.
+function checkRoster(doc) {
+  const served = Array.prototype.slice.call(doc.querySelectorAll('.pick-name')).map((e) => e.textContent.trim());
+  const listed = ORDER.map((k) => NAME[k]);
+  const same = served.length === listed.length && served.every((n, i) => n === listed[i]);
+  if (same) return;
+  throw new Error(
+    'tools/roster.cjs does not match the cards the game serves.\n' +
+    '  tools/roster.cjs: ' + (listed.join(', ') || '(empty)') + '\n' +
+    '  the game serves:  ' + (served.join(', ') || '(none)') + '\n' +
+    'Fix tools/roster.cjs so the keys, the names and the order match the picker in js/game.js, then run again.'
+  );
+}
+
 async function makePage() {
   const vc = new VirtualConsole();
   vc.on('jsdomError', () => {});
@@ -84,6 +101,7 @@ async function makePage() {
   for (let i = 0; i < 400; i += 1) {
     if (dom.window.document.querySelectorAll('.pick-card').length === ORDER.length) break;
   }
+  checkRoster(dom.window.document);
   return dom;
 }
 
@@ -95,10 +113,6 @@ async function runOne(pick, perFoe, seed) {
   const qa = (s) => Array.prototype.slice.call(doc.querySelectorAll(s));
 
   const cards = qa('.pick-name').map((e) => e.textContent);
-  if (cards.length !== ORDER.length) {
-    win.close();
-    return { error: 'page did not load', cards };
-  }
 
   const others = ORDER.filter((k) => k !== pick);
   const log = q('#battle-log');
@@ -167,7 +181,13 @@ async function runOne(pick, perFoe, seed) {
   const seed = Number(process.argv[4] || DEFAULT_SEED);
   for (const p of picks) {
     const t0 = Date.now();
-    const r = await runOne(p, perFoe, seed);
+    let r;
+    try {
+      r = await runOne(p, perFoe, seed);
+    } catch (e) {
+      console.error(e && e.message ? e.message : String(e));
+      process.exit(1);
+    }
     r.seconds = Math.round((Date.now() - t0) / 100) / 10;
     console.log(JSON.stringify(r));
   }
