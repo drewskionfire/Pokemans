@@ -650,6 +650,25 @@ node tools/three-seed-field.cjs 66 20261210 one seed only, 66 per foe
 - The roster is in `tools/roster.cjs`, and both tools read it. Add a Pokémon there, not in
   the tools.
 
+#### The roster check
+
+A cheap check ties that list to the game. When a page loads, `tools/fixed-foe-batch.cjs`
+compares the eight names in `tools/roster.cjs` with the names of the cards the page serves,
+in the same order. It reads the page that is already open, so it costs no battles.
+
+If the two lists differ, the batch stops with exit code 1 and prints both lists:
+
+```
+tools/roster.cjs does not match the cards the game serves.
+  tools/roster.cjs: Charmander, Squirtle, MachopX, Mew, Pikachu, Bulbasaur, Tyranitar, Steelix
+  the game serves:  Charmander, Squirtle, Machop, Mew, Pikachu, Bulbasaur, Tyranitar, Steelix
+Fix tools/roster.cjs so the keys, the names and the order match the picker in js/game.js, then run again.
+```
+
+- Both tools stop on this message. `tools/three-seed-field.cjs` stops at the first job that
+  fails it, so it never prints a spread from a partial field.
+- Fix the list, then run again. Do not read the message as a failed page load.
+
 ### 600 HP, tried and dropped, December 2026
 
 The question was whether longer fights make the two wide pairs easier to tune. The step:
