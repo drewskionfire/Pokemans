@@ -420,8 +420,8 @@ Seed 20261210, 132 battles per foe, 924 per Pokémon:
   card, the two HUD lines, the move button hint and the battle log, so this hit says +5
   where the rest say +10. The line on the select screen no longer states a number.
 - Open: keep it or not. It is right for the pair, because the gap is what a lopsided pair
-  costs, and wrong for the sum, which rose 5 points. A wider HP bar would let the bonus
-  be a smooth number instead of a value that lands on a cliff.
+  costs, and wrong for the sum, which rose 5 points. A wider HP bar was tried at 600 HP
+  and dropped, so the bonus stays a flat number for now. See "600 HP" below.
 
 ### Mew HP 296, tried and dropped, December 2026
 
@@ -458,9 +458,49 @@ Decision: the pair stays. A Metal cut on Psychic (Iron Tail 53 against Mew) woul
 Steelix six hits too, which should move Mew's side at last, but the same arithmetic lifts
 Mew to about 53%, above Squirtle, and the spread to about 5 points. It would also be the
 second fudge in a seven-type game, with no line in the real chart behind it. Both wide
-pairs, this one and Pikachu/Squirtle, are hit-count races, so they belong with the wider
-HP bar: at 600 HP and 60 damage a hit, a 5- or 10-point cut is a slice of a fight instead
-of a whole turn.
+pairs, this one and Pikachu/Squirtle, are hit-count races. The 600 HP build was tried to
+give them room and is dropped; see below.
+
+### 600 HP, tried and dropped, December 2026
+
+The question was whether longer fights make the two wide pairs easier to tune. The step:
+double every HP bar and leave damage alone, so 290 → 580, 242 → 484 and 320 → 640. The
+special still unlocks at 25% and still hits for 114. Seed 20261210, 132 battles per foe,
+924 per Pokémon.
+
+| You pick | 600 HP | Now |
+|---|---|---|
+| Mew | 59.1% (546) | 49.0% (453) |
+| Charmander | 55.5% (513) | 47.8% (442) |
+| Bulbasaur | 50.9% (470) | 50.1% (463) |
+| Machop | 50.3% (465) | 50.5% (467) |
+| Squirtle | 49.5% (457) | 52.4% (484) |
+| Steelix | 49.4% (456) | 51.0% (471) |
+| Tyranitar | 49.0% (453) | 48.7% (450) |
+| Pikachu | 46.5% (430) | 47.8% (442) |
+
+The spread is 12.6 points against 4.6 now.
+
+- Steelix against Mew reads 50.8% (67/132) and 22.0% (29/132), against 56.1% and 15.9%.
+  Steelix's side came down 5.3 points and Mew's side rose 6.1, so the pair is a little
+  narrower, and Mew's side is still the worst number in the game.
+- Pikachu against Squirtle reads 79.5% (105/132) and 40.2% (53/132), against 71.2% and
+  34.1%. This pair got wider.
+- The answer is no: the pairs do not get easier to tune, they get harder. A hit is now
+  about 10% of a bar. The +10 weakness is 1.7% of a bar where it is 3.4%, and Squirtle's
+  114 special is 20% where it is 39%. The two numbers that tuned these pairs lost half
+  their weight.
+- So the special stopped deciding the turn. It fired 523 times in 924 games and Squirtle
+  still fell from 52.4% to 49.5%, because the special that held him up is now one small
+  hit. That is also why the Pikachu pair widened.
+- Mew ran away with it. His bar now takes ten 59-damage hits, and his own 580 bar takes ten
+  foe hits, so the coin decides most of his fights. He went to 59.1% and Pikachu fell to
+  46.5% against him and Machop.
+
+Verdict: dropped. A 600 HP build needs damage to grow with it, about 120 a hit, and then
+the fight is the same shape as now, with the same five-hit cliffs. For long fights as a
+feel, the weakness hit has to be a share of the bar (10% of HP, not a flat 10), and that is
+its own pass. No game file changed.
 
 ### Steelix, temporary, December 2026
 
