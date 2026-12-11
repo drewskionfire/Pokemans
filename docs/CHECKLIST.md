@@ -707,8 +707,28 @@ Three seeds, 132 battles per foe, 924 per Pokémon:
 - Half a point is not a whole percent. The move buttons and the screen reader label used to
   round the aim, so 90.5% would have read as 91%. A new `accuracyText` helper prints
   "90.5%" instead.
-- In `js/game.js`: Aqua Tail at 90.5%, `Water: { Lightning: 2 }`, and `game.js?v=25` in
+- In `js/game.js`: Aqua Tail at 90.5%, `Water: { Lightning: 2 }`, and `game.js?v=26` in
   `index.html`.
+
+Two more seeds, same build, to see if seed 20261210's 47.0% is sampling noise:
+
+| Seed | Pair (both sides, 264 games) | Spread | Lowest and highest |
+|---|---|---|---|
+| 13579 | 55.7% (147) | 5.1 | Steelix 47.6 · Mew 52.7 |
+| 246810 | 51.5% (136) | 4.1 | Machop 48.9 · Mew 53.0 |
+
+- Over the two extra seeds the pair was 53.6% (283 of 528 games) and the mean spread was
+  4.6 points: 5.1 at seed 13579, where Steelix is the low pick.
+- Over five seeds the pair reads 47.0% / 51.5% / 53.8% / 55.7% / 58.7%, pooled 53.3%
+  (704 of 1320 games). The five spreads are 4.2 / 4.0 / 4.5 / 5.1 / 4.1 points, mean 4.4.
+- Each seed plays 264 pair games, so one seed's reading swings about 3.1 points either way
+  from the true rate. Seed 20261210 sits 2.1 of those swings below the pool, and seed 424242
+  sits 1.8 above it. One seed in about twenty-five drifts that far, and with five seeds the
+  chance that at least one does is about one in ten.
+- So 47.0% at seed 20261210 is consistent with sampling noise. It is the edge of what noise
+  usually does. It is not proof of a fault at that seed. Read the pooled pair, 53.3%, and do
+  not tune a stat to one seed: a test at Thunderbolt 93.5% lifted that seed's pair by only
+  0.3 points (47.0% → 47.3%) and seed 424242's by 0.8 (58.7% → 59.5%), so it was put back.
 
 ### Aqua Tail at 90%, December 2026
 
