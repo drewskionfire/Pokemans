@@ -313,26 +313,41 @@ window.POCKET_ART = {
       <ellipse cx="62" cy="90" rx="8" ry="5" fill="#9aa0a8" stroke="#4b4f57" stroke-width="2.4"/>`
 };
 
-// The foe faces the player, so its Mega Blastoise needs a front view: the Squirtle
-// front art, with a shell behind it, two shoulder cannons that aim at the camera and
-// a rocket pod on each side of the shell.
+// The foe faces the player, so its Mega Blastoise needs a front view. It follows the
+// real look: a dark blue body, a brown shell with a pale rim, a big grey cannon over
+// each shoulder, and a cannon muzzle on each arm. Inline SVG, like the rest of the art.
 window.POCKET_ART.megaBlastoiseFront =
-  '<ellipse cx="50" cy="62" rx="40" ry="22" fill="#9a5f2a" stroke="#5a3416" stroke-width="3"/>' +
-  '<ellipse cx="50" cy="62" rx="31" ry="15" fill="#b5763a" stroke="#5a3416" stroke-width="2"/>' +
-  '<line x1="34" y1="58" x2="16" y2="18" stroke="#5a3416" stroke-width="17" stroke-linecap="round"/>' +
-  '<line x1="34" y1="58" x2="16" y2="18" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/>' +
-  '<line x1="66" y1="58" x2="84" y2="18" stroke="#5a3416" stroke-width="17" stroke-linecap="round"/>' +
-  '<line x1="66" y1="58" x2="84" y2="18" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/>' +
-  '<g transform="translate(-2 -3) scale(1.05)">' + window.POCKET_ART.squirtleFront + '</g>' +
-  '<ellipse cx="16" cy="16" rx="9" ry="6" fill="#475569" stroke="#15618f" stroke-width="2.5"/>' +
-  '<ellipse cx="16" cy="16" rx="4" ry="2.4" fill="#0f172a"/>' +
-  '<ellipse cx="84" cy="16" rx="9" ry="6" fill="#475569" stroke="#15618f" stroke-width="2.5"/>' +
-  '<ellipse cx="84" cy="16" rx="4" ry="2.4" fill="#0f172a"/>' +
-  '<g transform="translate(20 68) rotate(-22)">' +
-    '<rect x="-4.5" y="-7" width="9" height="15" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>' +
-    '<path d="M -4.5 8 L 0 17 L 4.5 8 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>' +
-  '</g>' +
-  '<g transform="translate(80 68) rotate(22)">' +
-    '<rect x="-4.5" y="-7" width="9" height="15" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>' +
-    '<path d="M -4.5 8 L 0 17 L 4.5 8 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>' +
-  '</g>';
+  '<ellipse cx="50" cy="62" rx="41" ry="25" fill="#dfe4ea" stroke="#7c4a22" stroke-width="3"/>' +
+  '<ellipse cx="50" cy="62" rx="35" ry="19" fill="#7c4a22" stroke="#4a2a12" stroke-width="2"/>' +
+  '<path d="M 22 56 q 28 -13 56 0" fill="none" stroke="#9a6a3c" stroke-width="2.2" opacity="0.9"/>' +
+  '<line x1="35" y1="56" x2="22" y2="20" stroke="#5b6577" stroke-width="19" stroke-linecap="round"/>' +
+  '<line x1="35" y1="56" x2="22" y2="20" stroke="#dfe4ea" stroke-width="12" stroke-linecap="round"/>' +
+  '<line x1="65" y1="56" x2="78" y2="20" stroke="#5b6577" stroke-width="19" stroke-linecap="round"/>' +
+  '<line x1="65" y1="56" x2="78" y2="20" stroke="#dfe4ea" stroke-width="12" stroke-linecap="round"/>' +
+  '<path d="M 30 82 q -16 4 -22 -4 q 9 -7 20 -3 Z" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3" stroke-linejoin="round"/>' +
+  '<ellipse cx="50" cy="68" rx="19" ry="17" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
+  '<ellipse cx="50" cy="70" rx="12" ry="12" fill="#e9cb93" stroke="#c19a5f" stroke-width="2"/>' +
+  '<path d="M 42 66 q 8 -5 16 0 M 40 74 q 10 6 20 0" fill="none" stroke="#c19a5f" stroke-width="1.8" opacity="0.8"/>' +
+  '<circle cx="50" cy="33" r="21" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
+  '<path d="M 34 22 q 16 -8 32 0" fill="none" stroke="#1b2f6b" stroke-width="3" stroke-linecap="round"/>' +
+  '<ellipse cx="42" cy="32" rx="4.2" ry="5" fill="#b8303f"/>' +
+  '<circle cx="40.8" cy="30" r="1.5" fill="#ffffff"/>' +
+  '<ellipse cx="58" cy="32" rx="4.2" ry="5" fill="#b8303f"/>' +
+  '<circle cx="56.8" cy="30" r="1.5" fill="#ffffff"/>' +
+  '<path d="M 44 42 q 6 6 12 0" fill="none" stroke="#1b2f6b" stroke-width="2.6" stroke-linecap="round"/>' +
+  '<circle cx="25" cy="57" r="9" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
+  '<circle cx="75" cy="57" r="9" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
+  '<circle cx="21" cy="59" r="6" fill="#94a3b8" stroke="#4b5563" stroke-width="2"/>' +
+  '<circle cx="21" cy="59" r="2.8" fill="#0f172a"/>' +
+  '<circle cx="79" cy="59" r="6" fill="#94a3b8" stroke="#4b5563" stroke-width="2"/>' +
+  '<circle cx="79" cy="59" r="2.8" fill="#0f172a"/>' +
+  '<ellipse cx="40" cy="85" rx="9" ry="5.5" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
+  '<ellipse cx="60" cy="85" rx="9" ry="5.5" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
+  '<ellipse cx="37" cy="88" rx="3.4" ry="2" fill="#eef2f6"/>' +
+  '<ellipse cx="44" cy="88" rx="3.4" ry="2" fill="#eef2f6"/>' +
+  '<ellipse cx="57" cy="88" rx="3.4" ry="2" fill="#eef2f6"/>' +
+  '<ellipse cx="63" cy="88" rx="3.4" ry="2" fill="#eef2f6"/>' +
+  '<ellipse cx="22" cy="15" rx="9" ry="6.5" fill="#94a3b8" stroke="#4b5563" stroke-width="2.5"/>' +
+  '<ellipse cx="22" cy="15" rx="4.5" ry="3.2" fill="#0f172a"/>' +
+  '<ellipse cx="78" cy="15" rx="9" ry="6.5" fill="#94a3b8" stroke="#4b5563" stroke-width="2.5"/>' +
+  '<ellipse cx="78" cy="15" rx="4.5" ry="3.2" fill="#0f172a"/>';
