@@ -74,7 +74,9 @@
       // damage of Squirtle's strongest move. That is 114 against a 290 HP bar, and
       // the bar is 72. At 35% the bar was 101, and the special then ended fights one
       // turn early, which made Squirtle win about 63% of his games. At 25% it lands
-      // on the same turn as a plain move.
+      // on the same turn as a plain move. The foe fires it the same way, so both sides
+      // play the same game. It cost the rest of the field: Steelix fell 51.1% -> 45.8%,
+      // because his bar is 80 against 320 HP and the special then makes 114.
       special: {
         name: 'Watermageddon',
         type: 'Water',
@@ -116,7 +118,7 @@
       // at ATK 30, where five hits of 59 are 295 against a 290 HP bar. Five hits of
       // 58 are exactly 290, so the five-hit kill is a coin toss and he fell to 46.0%.
       // ATK 24 was tried too: it drops him to 40.3%, because five hits of 57 fall
-      // short and he needs six. Psychic is now 100% accurate to put the miss back.
+      // short and he needs six. Psychic moved up in aim to put the miss back.
       // ATK 28 was tried as a small step back up (58 -> 59 DMG) and it is too far:
       // five hits of 59 are 295 against the 290 HP bar, so the five-hit kill stops
       // being a coin toss and he jumped to 57.6%. ATK stays at 27.
@@ -127,13 +129,15 @@
       // Confusion and Pound never fire, because the batch always plays Psychic: at 50%
       // accuracy Confusion changed nothing at all. So Psychic is the lever: 49 at 100%
       // left him at 47.7%, and 50 at 98% makes 59 DMG with a 2% miss, which took him
-      // to 51.3% and the spread 8.9 -> 7.1.
+      // to 51.3% and the spread 8.9 -> 7.1. The foe's special then took him to 46.3%,
+      // so the aim went one step to 99%: 49.0%. One point of aim is about 2.7 points
+      // of rate on this build.
       maxHp: 290,
       attack: 27,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.98 },
+        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.99 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -218,7 +222,8 @@
     // Iron Tail accuracy is the lever that evens the Charmander pair. He plays no other
     // move, so each point of accuracy shows up in all seven pairs. At 92% he went 47.6%
     // -> 51.1% and Charmander's pair 81.1% -> 75.0%, and the field spread fell 7.1 ->
-    // 3.8 points. 93% gives 53.5%, and 95% gives 58.9%, which is too far.
+    // 3.8 points. The foe's special then took him to 45.8%, so the aim went one step to
+    // 93%: 47.9%. 95% read 58.9% on the older build, so it stays out.
     // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
     // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
     steelix: {
@@ -231,7 +236,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.92 },
+        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.93 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     }
@@ -369,11 +374,24 @@
     });
   }
 
+  // Priority 2 beats every move in the game, so a ready special always lands. Without
+  // it, a foe that moves first can kill Squirtle on the turn the special is ready, and
+  // Pikachu's Volt Tackle (FIRST) always moved before the cannons.
+  function specialMoveOf(fighter) {
+    const sp = fighter.special;
+    return { name: sp.name, type: sp.type, special: true, priority: 2 };
+  }
+
+  // True for either side. The bar is a share of the foe's HP, so each fighter checks
+  // its own target.
+  function specialReadyFor(fighter, foe) {
+    if (!fighter || !fighter.special || fighter.mega || !foe) return false;
+    return foe.currentHp > 0 && foe.currentHp <= foe.maxHp * fighter.special.unlockBelow;
+  }
+
   function specialReady() {
-    const me = state.player;
-    const foe = state.target;
-    if (state.phase !== 'battling' || !me || !me.special || me.mega || !foe) return false;
-    return foe.currentHp > 0 && foe.currentHp <= foe.maxHp * me.special.unlockBelow;
+    if (state.phase !== 'battling') return false;
+    return specialReadyFor(state.player, state.target);
   }
 
   // 1.9x the damage of his strongest move, with the weakness bonus on top.
@@ -533,6 +551,10 @@
     const strongType = weaknessOf(me.type);
     const moves = foe.moves;
 
+    // 0. Fire the special as soon as it is ready. The batch always clicks it for the
+    // player, so the foe plays the same game. Squirtle is the only foe with one.
+    if (specialReadyFor(foe, me)) return specialMoveOf(foe);
+
     // 1. Take a knockout when one is available.
     const finishers = moves.filter(function (m) {
       return estimateDamage(foe, me, m) >= me.currentHp;
@@ -555,11 +577,7 @@
 
   function chooseSpecial() {
     if (state.busy || !specialReady()) return;
-    const sp = state.player.special;
-    // Priority 2 beats every move in the game, so a ready special always lands. Without
-    // it, a foe that moves first can kill Squirtle on the turn the special is ready, and
-    // Pikachu's Volt Tackle (FIRST) always moved before the cannons.
-    runTurn({ name: sp.name, type: sp.type, special: true, priority: 2 });
+    runTurn(specialMoveOf(state.player));
   }
 
   async function runTurn(playerMove) {
@@ -624,7 +642,7 @@
     await sleep(560);
   }
 
-  // Squirtle evolves, then the cannons and four rockets hit the foe.
+  // Squirtle evolves, then the cannons and four rockets hit the other side.
   async function performSpecial(attacker, defender) {
     const sp = attacker.special;
     const atkEl = $(attacker.role + '-sprite');

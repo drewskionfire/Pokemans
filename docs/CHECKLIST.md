@@ -115,17 +115,19 @@ screenshots/        check images, not part of the game, ignored by git
 - [x] One run of 400 was not a firm number. The same build gave Squirtle 52.5% to 59.0% in
       four runs, because the foe mix varied (Pikachu appeared in 45 to 85 of the 400 games).
       The fixed-foe batch below fixes the mix, and the drift fell to 0 to 3.5 points.
-- [ ] Mew is the most accurate Pokémon now. His best move is 49 PWR at 100%, and every
-      other strongest move is 49 to 52 PWR at 90% to 92%. Decide if 100% stays.
-- [ ] The Pikachu/Squirtle pair stays wide: Pikachu wins 86.2% of it and Squirtle 39.0%.
-      A stat cannot even it. See the probe below. Decide between two rule changes: the
-      special follows turn order again (the pair was 44/48 then, and the spread 6.8), or
-      the pair stays as it is until the ability system arrives.
+- [ ] Mew is the most accurate Pokémon now. His best move is 50 PWR at 99%, and every
+      other strongest move is 49 to 52 PWR at 90% to 95%. The 99% aim is one step above
+      the 98% that sat too low after the foe's special came in.
+- [x] The Pikachu/Squirtle pair stayed wide while only the player had the special:
+      Pikachu won 86.2% of it and Squirtle 39.0%. A stat could not even it, and the probe
+      below says why. The fix came from the foe's special, which took the pair to 71.2%
+      and 34.1%. See "Foe special" below.
 - [ ] Tried 400 base HP for all seven, to answer the size and cushion question. Squirtle
       went to 87.0% and the spread to 45 points. Not kept. HP does not even a pair, because
       it only moves the hit counts, and the hit counts are what decide a fight.
-- [ ] If the AI is allowed to use Watermageddon, compare it with the player's version.
-      For now the AI never uses it.
+- [x] The AI now uses Watermageddon. The foe fires it as soon as it is ready, from its
+      own copy of the bar, so both sides play the same game. It cost the field 2.5 points
+      of mean and broke the Pikachu pair open. See "Foe special" below.
 - [ ] The new baseline is 290 HP for all seven, 60 damage on every strongest move and a +10
       weakness bonus. The spread is 6.8 points. A small step on Squirtle (special 1.9x →
       1.85x) is the only obvious one left; a sixth Pokémon or a Dragon type may matter more.
@@ -235,19 +237,19 @@ What changed, and what did not survive:
 
 Still open:
 
-- [x] Steelix was the only low end at 47.6%. Iron Tail 90% → 92% fixed it: he wins
+- [x] Steelix was the only low end at 47.6%. Iron Tail 90% → 92% fixed it: he won
       51.1% and the field spread fell from 7.1 to 3.8 points. See "Pair pass" below.
 - [x] Charmander beat Steelix 81.1% (107/132). The same step took it to 75.0%
-      (99/132), and Steelix's own side went 33.3% → 39.4%. The pair is still wide, but
-      both ends moved toward the middle.
-- [ ] Pikachu beats Squirtle 83.3% (110/132), and Squirtle wins 34.1% (45/132). This
-      pair did not move. Hit counts and the special decide it, not a stat. See "Pair
-      pass" below for the three levers that were tested.
-- [ ] Bulbasaur is the top at 53.9% and Charmander is next at 53.8%, so neither needs a
-      change while the spread is 3.8 points.
-- [ ] Steelix beats Squirtle 84.0% (111/132), up from 80.3% before the Iron Tail step.
-      Squirtle lands no weakness hit on Steelix, so that pair follows Steelix's aim alone,
-      and it is still open. See "Pair pass" below.
+      (99/132), and Steelix's own side went 33.3% → 39.4%.
+- [x] Pikachu beat Squirtle 83.3% (110/132). The foe's special is the lever that pair
+      needed: Pikachu now wins 71.2% (94/132) and Squirtle 34.1% (45/132). See "Foe
+      special" below.
+- [ ] Charmander still beats Steelix 74.2% (98/132) against Steelix's 40.2% (53/132),
+      and Steelix still beats Mew 56.1% (74/132) against 15.9% (21/132). These are the
+      two widest pairs left, and neither has a small lever yet.
+- [ ] Squirtle is the top at 52.4% and Pikachu the low end at 47.8%. The spread is 4.6
+      points, and the order inside it is close to the batch noise, so tune pairs, not
+      names.
 
 Steelix ATK 25 was tried at the same seed and dropped. Iron Tail goes 58 → 59, so five
 of his hits are 295 against the 290 HP bar and the five-hit kill stops being a coin toss.
@@ -298,7 +300,8 @@ The step is not free: it widens Steelix's pair with Squirtle, from 80.3% (106/13
 to 84.0% (111/132) at 92%. Squirtle lands no weakness hit on Steelix, so he has no answer
 to the extra Iron Tail hits. That pair stays open. Squirtle's own rate against Steelix is
 52.3% (69/132). The Charmander pair is still the wider one, 75.0% and 39.4%, so it got
-the step first.
+the step first. The foe's special later took that pair from 84.0% and 52.3% to 48.5% and
+51.5%, which is the evenest it has been.
 
 Full field at Iron Tail 92%, seed 20261210, 132 battles per foe, 924 per Pokémon:
 
@@ -335,6 +338,50 @@ a cliff: Squirtle at 281 HP or more, where Pikachu needs five hits, or a special
 above the field, and the special rule (it always strikes first) stays. So the pair stays
 as it is: a stat step cannot land between 34% and 90%.
 
+### Foe special and two aim steps, December 2026
+
+The Pikachu/Squirtle pair had one lever that no stat could touch: only the player could
+fire Watermageddon. The foe now fires it as soon as it is ready, from its own copy of the
+bar, so both sides play the same game. Pikachu's win in the pair fell from 83.3% to 71.2%
+in one step.
+
+That step cost the rest of the field, because Squirtle is a foe for seven of the eight.
+Steelix and Mew fell hardest, so each took one aim step: Iron Tail 92% → 93% and Psychic
+98% → 99%. All three runs below are at seed 20261210, 132 battles per foe, 924 per
+Pokémon.
+
+| You pick | Player only (before) | Foe has it too | + Iron Tail 93%, Psychic 99% (kept) |
+|---|---|---|---|
+| Squirtle | 52.7% (487) | 52.7% (487) | 52.4% (484) |
+| Machop | 52.5% (485) | 51.1% (472) | 50.5% (467) |
+| Charmander | 53.8% (497) | 50.6% (468) | 50.2% (464) |
+| Bulbasaur | 53.9% (498) | 51.1% (472) | 50.1% (463) |
+| Mew | 51.1% (472) | 46.3% (428) | 49.0% (453) |
+| Tyranitar | 52.6% (486) | 49.8% (460) | 48.7% (450) |
+| Steelix | 51.1% (472) | 45.8% (423) | 47.9% (443) |
+| Pikachu | 50.1% (463) | 48.4% (447) | 47.8% (442) |
+| Spread | 3.8 | 6.9 | 4.6 |
+| Mean | 52.0% | 49.5% | 49.6% |
+
+- Squirtle's own rate barely moves when the foe gets the special: his seven foes have no
+  special, so his total can only follow theirs. He falls 0.3 points in the kept build.
+- The Pikachu pair is 71.2% (94/132) and 34.1% (45/132). Squirtle's side is unmoved,
+  because his foe in that direction is Pikachu.
+- Steelix paid the most for the special, 51.1% → 45.8%, because his bar is 25% of 320 HP
+  (80) and four Aqua Tails leave him under it. The special then makes 114. His pair with
+  Squirtle went from 84.0% and 52.3% to 48.5% and 51.5%.
+- The two aim steps lift Steelix 2.1 points and Mew 2.7 points. They cost the six others
+  0.3 to 1.1 points each, because both are foes too, and they left the Pikachu pair alone.
+- The mean falls from 52.0% to 49.6% because the foe side is stronger: seven picks now
+  face a Squirtle with its special. Read the pair and the spread, not the mean against 50%.
+- The foe's Mega Blastoise needed art for the front view, so `js/sprites.js` has
+  `megaBlastoiseFront`: the Squirtle front art, larger, on a wide shell, with two shoulder
+  cannons. I did not open the page in a browser, so that drawing is unchecked.
+
+Next levers, if any: Charmander over Steelix (74.2% and 40.2%) and Steelix over Mew
+(56.1% and 15.9%). Both are hit-count pairs: Steelix needs six hits for a 320 bar while
+Charmander needs five, and Mew needs six while Steelix needs five.
+
 ### Steelix, temporary, December 2026
 
 Steelix is in the roster to test the Steel (our `Metal`) type against Pikachu. He is
@@ -342,7 +389,7 @@ marked TEMP in `js/game.js`: in the final game he is the last step of the Onix l
 that entry moves or grows when the line exists.
 
 - Type: Metal. HP 320, the most in the roster, and ATK 26, so he is a wall, not a hitter.
-- Moves: Iron Tail (Metal 50, 92%), Crunch (Darkness 45, 95%), Slam (Colorless 40, 95%),
+- Moves: Iron Tail (Metal 50, 93%), Crunch (Darkness 45, 95%), Slam (Colorless 40, 95%),
   Bind (Colorless 25, FIRST).
 - Two chart rules came in with him, and they touch no other pair:
   - Steel takes 2× from Fire and from Fighting there. Our chain holds one weakness, so the
