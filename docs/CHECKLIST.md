@@ -461,6 +461,32 @@ second fudge in a seven-type game, with no line in the real chart behind it. Bot
 pairs, this one and Pikachu/Squirtle, are hit-count races. The 600 HP build was tried to
 give them room and is dropped; see below.
 
+### Lightning on Water at +5, tried and dropped, December 2026
+
+Pikachu against Squirtle was the widest pair left: 71.2% (94/132) and 34.1% (45/132). The
+step: a smaller Lightning hit on Water, +5 instead of +10, the same shape as the Metal/Fire
+step. Only that one pair reads it, so the other six keep their rates.
+
+| | Before | +5 (tried) |
+|---|---|---|
+| Squirtle in the pair | 34.1% (45/132) | 62.9% (83/132) |
+| Pikachu in the pair | 71.2% (94/132) | 71.2% (94/132) |
+| Squirtle's rate | 52.4% (484) | 56.5% (522) |
+| Spread | 4.6 points | 8.7 points |
+
+- Pikachu did not move. Four of his hits still kill Squirtle's 242 HP bar, and the 5 points
+  only matter when every hit rolls low, which happened in none of the 132 games.
+- Squirtle gained 38 games on the other side of the board. The foe Pikachu measures 65
+  instead of 70 for a knockout, so it picks a different move in some turns.
+- The gap between the two sides of the pair fell from 37.1 points to 8.3, so the pair did
+  come closer. But Squirtle took the top by 5.5 points and the spread nearly doubled. It is
+  dropped.
+- Why one lever cannot meet both limits: Squirtle is the top of the field and Pikachu the
+  bottom, so every point Squirtle gains in the pair lands on the spread. 132 games are 1/7
+  of his total, so a 7-point gain in the pair is a 1-point rise on his rate.
+- Next was two levers at once: this +5 and a small lift for the bottom, so the top does not
+  move.
+
 ### 600 HP, tried and dropped, December 2026
 
 The question was whether longer fights make the two wide pairs easier to tune. The step:
