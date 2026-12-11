@@ -313,26 +313,26 @@ window.POCKET_ART = {
       <ellipse cx="62" cy="90" rx="8" ry="5" fill="#9aa0a8" stroke="#4b4f57" stroke-width="2.4"/>`
 };
 
-// The foe faces the player, so its Mega Blastoise needs a front view. It is the same
-// Squirtle front art, grown, on a wide shell, with two shoulder cannons that aim at
-// the camera.
+// The foe faces the player, so its Mega Blastoise needs a front view: the Squirtle
+// front art, with a shell behind it, two shoulder cannons that aim at the camera and
+// a rocket pod on each side of the shell.
 window.POCKET_ART.megaBlastoiseFront =
-  '<ellipse cx="50" cy="62" rx="37" ry="24" fill="#9a5f2a" stroke="#5a3416" stroke-width="3"/>' +
-  '<ellipse cx="50" cy="62" rx="28" ry="17" fill="#b5763a" stroke="#5a3416" stroke-width="2"/>' +
-  '<line x1="34" y1="56" x2="21" y2="19" stroke="#5a3416" stroke-width="15" stroke-linecap="round"/>' +
-  '<line x1="34" y1="56" x2="21" y2="19" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>' +
-  '<line x1="66" y1="56" x2="79" y2="19" stroke="#5a3416" stroke-width="15" stroke-linecap="round"/>' +
-  '<line x1="66" y1="56" x2="79" y2="19" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>' +
-  '<g transform="translate(-4 -6) scale(1.08)">' + window.POCKET_ART.squirtleFront + '</g>' +
-  '<ellipse cx="20" cy="16" rx="8" ry="5" fill="#475569" stroke="#15618f" stroke-width="2.5"/>' +
-  '<ellipse cx="20" cy="16" rx="3.4" ry="2" fill="#0f172a"/>' +
-  '<ellipse cx="80" cy="16" rx="8" ry="5" fill="#475569" stroke="#15618f" stroke-width="2.5"/>' +
-  '<ellipse cx="80" cy="16" rx="3.4" ry="2" fill="#0f172a"/>' +
-  '<g transform="translate(14 64) rotate(-18)">' +
-    '<rect x="-5" y="-8" width="10" height="18" rx="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>' +
-    '<path d="M -5 10 L 0 20 L 5 10 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>' +
+  '<ellipse cx="50" cy="62" rx="40" ry="22" fill="#9a5f2a" stroke="#5a3416" stroke-width="3"/>' +
+  '<ellipse cx="50" cy="62" rx="31" ry="15" fill="#b5763a" stroke="#5a3416" stroke-width="2"/>' +
+  '<line x1="34" y1="58" x2="16" y2="18" stroke="#5a3416" stroke-width="17" stroke-linecap="round"/>' +
+  '<line x1="34" y1="58" x2="16" y2="18" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/>' +
+  '<line x1="66" y1="58" x2="84" y2="18" stroke="#5a3416" stroke-width="17" stroke-linecap="round"/>' +
+  '<line x1="66" y1="58" x2="84" y2="18" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/>' +
+  '<g transform="translate(-2 -3) scale(1.05)">' + window.POCKET_ART.squirtleFront + '</g>' +
+  '<ellipse cx="16" cy="16" rx="9" ry="6" fill="#475569" stroke="#15618f" stroke-width="2.5"/>' +
+  '<ellipse cx="16" cy="16" rx="4" ry="2.4" fill="#0f172a"/>' +
+  '<ellipse cx="84" cy="16" rx="9" ry="6" fill="#475569" stroke="#15618f" stroke-width="2.5"/>' +
+  '<ellipse cx="84" cy="16" rx="4" ry="2.4" fill="#0f172a"/>' +
+  '<g transform="translate(20 68) rotate(-22)">' +
+    '<rect x="-4.5" y="-7" width="9" height="15" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>' +
+    '<path d="M -4.5 8 L 0 17 L 4.5 8 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>' +
   '</g>' +
-  '<g transform="translate(86 64) rotate(18)">' +
-    '<rect x="-5" y="-8" width="10" height="18" rx="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>' +
-    '<path d="M -5 10 L 0 20 L 5 10 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>' +
+  '<g transform="translate(80 68) rotate(22)">' +
+    '<rect x="-4.5" y="-7" width="9" height="15" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>' +
+    '<path d="M -4.5 8 L 0 17 L 4.5 8 Z" fill="#ef4444" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>' +
   '</g>';
