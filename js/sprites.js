@@ -314,40 +314,59 @@ window.POCKET_ART = {
 };
 
 // The foe faces the player, so its Mega Blastoise needs a front view. It follows the
-// real look: a dark blue body, a brown shell with a pale rim, a big grey cannon over
-// each shoulder, and a cannon muzzle on each arm. Inline SVG, like the rest of the art.
+// real look, in the same colours and outline as the back view: a blue body, a brown shell
+// with a pale rim on its own right, one big grey cannon over that shoulder, and a cannon
+// muzzle on each arm. Inline SVG, like the rest of the art.
 window.POCKET_ART.megaBlastoiseFront =
-  '<ellipse cx="50" cy="62" rx="41" ry="25" fill="#dfe4ea" stroke="#7c4a22" stroke-width="3"/>' +
-  '<ellipse cx="50" cy="62" rx="35" ry="19" fill="#7c4a22" stroke="#4a2a12" stroke-width="2"/>' +
-  '<path d="M 22 56 q 28 -13 56 0" fill="none" stroke="#9a6a3c" stroke-width="2.2" opacity="0.9"/>' +
-  '<line x1="35" y1="56" x2="22" y2="20" stroke="#5b6577" stroke-width="19" stroke-linecap="round"/>' +
-  '<line x1="35" y1="56" x2="22" y2="20" stroke="#dfe4ea" stroke-width="12" stroke-linecap="round"/>' +
-  '<line x1="65" y1="56" x2="78" y2="20" stroke="#5b6577" stroke-width="19" stroke-linecap="round"/>' +
-  '<line x1="65" y1="56" x2="78" y2="20" stroke="#dfe4ea" stroke-width="12" stroke-linecap="round"/>' +
-  '<path d="M 30 82 q -16 4 -22 -4 q 9 -7 20 -3 Z" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3" stroke-linejoin="round"/>' +
-  '<ellipse cx="50" cy="68" rx="19" ry="17" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
-  '<ellipse cx="50" cy="70" rx="12" ry="12" fill="#e9cb93" stroke="#c19a5f" stroke-width="2"/>' +
-  '<path d="M 42 66 q 8 -5 16 0 M 40 74 q 10 6 20 0" fill="none" stroke="#c19a5f" stroke-width="1.8" opacity="0.8"/>' +
-  '<circle cx="50" cy="33" r="21" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
-  '<path d="M 34 22 q 16 -8 32 0" fill="none" stroke="#1b2f6b" stroke-width="3" stroke-linecap="round"/>' +
-  '<ellipse cx="42" cy="32" rx="4.2" ry="5" fill="#b8303f"/>' +
-  '<circle cx="40.8" cy="30" r="1.5" fill="#ffffff"/>' +
-  '<ellipse cx="58" cy="32" rx="4.2" ry="5" fill="#b8303f"/>' +
-  '<circle cx="56.8" cy="30" r="1.5" fill="#ffffff"/>' +
-  '<path d="M 44 42 q 6 6 12 0" fill="none" stroke="#1b2f6b" stroke-width="2.6" stroke-linecap="round"/>' +
-  '<circle cx="25" cy="57" r="9" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
-  '<circle cx="75" cy="57" r="9" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
-  '<circle cx="21" cy="59" r="6" fill="#94a3b8" stroke="#4b5563" stroke-width="2"/>' +
-  '<circle cx="21" cy="59" r="2.8" fill="#0f172a"/>' +
-  '<circle cx="79" cy="59" r="6" fill="#94a3b8" stroke="#4b5563" stroke-width="2"/>' +
-  '<circle cx="79" cy="59" r="2.8" fill="#0f172a"/>' +
-  '<ellipse cx="40" cy="85" rx="9" ry="5.5" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
-  '<ellipse cx="60" cy="85" rx="9" ry="5.5" fill="#2f4fa8" stroke="#1b2f6b" stroke-width="3"/>' +
-  '<ellipse cx="37" cy="88" rx="3.4" ry="2" fill="#eef2f6"/>' +
-  '<ellipse cx="44" cy="88" rx="3.4" ry="2" fill="#eef2f6"/>' +
-  '<ellipse cx="57" cy="88" rx="3.4" ry="2" fill="#eef2f6"/>' +
-  '<ellipse cx="63" cy="88" rx="3.4" ry="2" fill="#eef2f6"/>' +
-  '<ellipse cx="22" cy="15" rx="9" ry="6.5" fill="#94a3b8" stroke="#4b5563" stroke-width="2.5"/>' +
-  '<ellipse cx="22" cy="15" rx="4.5" ry="3.2" fill="#0f172a"/>' +
-  '<ellipse cx="78" cy="15" rx="9" ry="6.5" fill="#94a3b8" stroke="#4b5563" stroke-width="2.5"/>' +
-  '<ellipse cx="78" cy="15" rx="4.5" ry="3.2" fill="#0f172a"/>';
+  // The tail, low on his right.
+  '<path d="M 78 74 q 14 4 15 -8 q -9 0 -13 5 Z" fill="#4ec3f0" stroke="#15618f" stroke-width="3" stroke-linejoin="round"/>' +
+  // The shell sits behind him on his right, brown with a pale rim, as on the back view.
+  '<ellipse cx="67" cy="54" rx="27" ry="23" transform="rotate(-18 67 54)" fill="#dfe4ea" stroke="#5a3416" stroke-width="3"/>' +
+  '<ellipse cx="67" cy="54" rx="21" ry="17" transform="rotate(-18 67 54)" fill="#9a5f2a" stroke="#5a3416" stroke-width="2.4"/>' +
+  '<ellipse cx="67" cy="54" rx="14" ry="11" transform="rotate(-18 67 54)" fill="#b5763a" stroke="#5a3416" stroke-width="2" opacity="0.9"/>' +
+  '<path d="M 56 42 q 15 -6 25 5" fill="none" stroke="#5a3416" stroke-width="2.2" opacity="0.6"/>' +
+  // The big cannon over his right shoulder, aimed up and away from the player.
+  '<g transform="translate(66 48) rotate(-41)">' +
+    '<rect x="-10" y="-8" width="20" height="16" rx="5" fill="#9a5f2a" stroke="#5a3416" stroke-width="2.2"/>' +
+    '<rect x="-9.5" y="-44" width="19" height="46" rx="9" fill="#5a3416" stroke="#5a3416" stroke-width="2.2"/>' +
+    '<rect x="-5" y="-44" width="10" height="46" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="2"/>' +
+    '<ellipse cx="0" cy="-44" rx="9.5" ry="7" fill="#475569" stroke="#15618f" stroke-width="2.4"/>' +
+    '<ellipse cx="0" cy="-44" rx="4.6" ry="3.4" fill="#0f172a"/>' +
+  '</g>' +
+  // Back arm, on his left, with its cannon toward the player.
+  '<g transform="translate(28 66) rotate(-90)">' +
+    '<rect x="-7.5" y="-22" width="15" height="22" rx="7" fill="#5a3416" stroke="#5a3416" stroke-width="2"/>' +
+    '<rect x="-5" y="-22" width="10" height="22" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="2"/>' +
+    '<ellipse cx="0" cy="-22" rx="6" ry="5.2" fill="#475569" stroke="#15618f" stroke-width="1.8"/>' +
+    '<ellipse cx="0" cy="-22" rx="3" ry="2.6" fill="#0f172a"/>' +
+  '</g>' +
+  '<ellipse cx="28" cy="66" rx="11" ry="10" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>' +
+  // Feet, with white claws.
+  '<ellipse cx="36" cy="88" rx="11" ry="6.5" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>' +
+  '<ellipse cx="66" cy="88" rx="11" ry="6.5" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>' +
+  '<ellipse cx="32" cy="91" rx="3.6" ry="2.1" fill="#eef2f6"/>' +
+  '<ellipse cx="39" cy="91" rx="3.6" ry="2.1" fill="#eef2f6"/>' +
+  '<ellipse cx="62" cy="91" rx="3.6" ry="2.1" fill="#eef2f6"/>' +
+  '<ellipse cx="69" cy="91" rx="3.6" ry="2.1" fill="#eef2f6"/>' +
+  // Body and the tan belly plates, in the Squirtle colours.
+  '<ellipse cx="48" cy="64" rx="22" ry="22" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>' +
+  '<ellipse cx="46" cy="66" rx="14" ry="14" fill="#fbe7a6" stroke="#dfb264" stroke-width="2.2"/>' +
+  '<path d="M 35 62 q 11 -5 22 0 M 33 70 q 13 6 26 0" fill="none" stroke="#dfb264" stroke-width="1.8" opacity="0.9"/>' +
+  // Front arm, on his right, cannon toward the player.
+  '<g transform="translate(72 62) rotate(90)">' +
+    '<rect x="-7.5" y="-24" width="15" height="24" rx="7" fill="#5a3416" stroke="#5a3416" stroke-width="2"/>' +
+    '<rect x="-5" y="-24" width="10" height="24" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="2"/>' +
+    '<ellipse cx="0" cy="-24" rx="6" ry="5.2" fill="#475569" stroke="#15618f" stroke-width="1.8"/>' +
+    '<ellipse cx="0" cy="-24" rx="3" ry="2.6" fill="#0f172a"/>' +
+  '</g>' +
+  '<ellipse cx="72" cy="62" rx="11" ry="10" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>' +
+  // Head: brow, red eyes, a snout and an open mouth with a red tongue.
+  '<circle cx="42" cy="34" r="16" fill="#4ec3f0" stroke="#15618f" stroke-width="3"/>' +
+  '<path d="M 29 27 q 13 -8 26 0" fill="none" stroke="#15618f" stroke-width="3.2" stroke-linecap="round"/>' +
+  '<ellipse cx="35" cy="33" rx="4" ry="4.8" fill="#a5271b"/>' +
+  '<circle cx="33.7" cy="31.2" r="1.5" fill="#ffffff"/>' +
+  '<ellipse cx="50" cy="33" rx="4" ry="4.8" fill="#a5271b"/>' +
+  '<circle cx="48.7" cy="31.2" r="1.5" fill="#ffffff"/>' +
+  '<path d="M 30 40 q 12 -5 24 0" fill="none" stroke="#15618f" stroke-width="2.4" stroke-linecap="round"/>' +
+  '<path d="M 33 44 q 9 -3 18 0 q -3 10 -9 10 q -6 0 -9 -10 Z" fill="#7a1f28" stroke="#15618f" stroke-width="2.2" stroke-linejoin="round"/>' +
+  '<path d="M 38 50 q 4 3 8 0 q -4 6 -8 0 Z" fill="#e0526a"/>';
