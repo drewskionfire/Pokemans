@@ -484,8 +484,55 @@ step. Only that one pair reads it, so the other six keep their rates.
 - Why one lever cannot meet both limits: Squirtle is the top of the field and Pikachu the
   bottom, so every point Squirtle gains in the pair lands on the spread. 132 games are 1/7
   of his total, so a 7-point gain in the pair is a 1-point rise on his rate.
-- Next was two levers at once: this +5 and a small lift for the bottom, so the top does not
-  move.
+- Next was two levers at once: this +5 and a small lift for the bottom, so that the top
+  would not move. See "Two levers" below.
+
+### Two levers: Lightning +5 with a lift for the bottom, December 2026
+
+The +5 alone lifted Squirtle and spoiled the spread. The second step was a small lift for the
+two at the bottom: Charmander's Flame Burst aim 95% → 98% and Pikachu's Thunderbolt aim 90%
+→ 93%. The plan was for the bottom to rise with Squirtle, so that the top would not move.
+
+| You pick | Two-step | Now |
+|---|---|---|
+| Squirtle | 56.0% (517) | 52.4% (484) |
+| Pikachu | 53.1% (491) | 47.8% (442) |
+| Charmander | 52.9% (489) | 47.8% (442) |
+| Machop | 49.7% (459) | 50.5% (467) |
+| Steelix | 49.2% (455) | 51.0% (471) |
+| Bulbasaur | 49.2% (455) | 50.1% (463) |
+| Mew | 48.2% (445) | 49.0% (453) |
+| Tyranitar | 47.7% (441) | 48.7% (450) |
+
+- The pair: Squirtle 62.9% (83/132) and Pikachu 76.5% (101/132), against 34.1% and 71.2%.
+  The gap between the two sides fell from 37.1 points to 13.6, so the pair came much closer
+  to even.
+- Squirtle's rate is 56.0% (517/924), up 3.6 points.
+- The spread is 8.3 points, from Squirtle's 56.0 down to Tyranitar's 47.7, against 4.6. So the
+  pair improved and the spread did not hold.
+- The top did move. Squirtle is still first, 2.9 points above Pikachu (53.1) and Charmander
+  (52.9). Their better aim also cost the others: Mew 453 → 445 wins, Steelix 471 → 455, and
+  Tyranitar went to the bottom at 47.7.
+- To hold 4.6 points with Squirtle at 56.0, the bottom has to reach about 51.4. That is a lift
+  of 3.7 points for six Pokémon, not one small step.
+- Not committed. The field stays at 4.6 with the pair at 71.2% and 34.1% until you choose.
+
+#### How to read a pair from one batch
+
+Each batch plays one Pokémon as the player against seven fixed foes. So the two sides of a
+pair come from two separate runs, with their own rolls and foe seats, and the two percentages
+do not add to 100. Under the +5 the sides read 71.2 + 62.9, which is 134 points together. That
+is the sign that they are different samples of the same match.
+
+- Read a pair from one batch by giving the rest of the cell to the other side. Pikachu's run
+  under the two-step reads 101/132 against Squirtle, so Pikachu won 76.5% and Squirtle won
+  23.5% of those same 132 games.
+- Compare a pair with itself the same way every time: use one side's batch, or the average of
+  the two. The two-step sides give (101 + 49) / 264 = 56.8% for Pikachu, where the two runs
+  alone read 76.5% and 37.1%.
+- Never add the two percentages, and do not treat the gap between them as noise alone. The
+  player follows the harness rule (highest PWR, special when ready) and the foe uses its own
+  AI, so the same pair can read differently from each side.
 
 ### 600 HP, tried and dropped, December 2026
 
