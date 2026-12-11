@@ -28,7 +28,7 @@
   //   pooled) and the mean spread is 4.8 (4.7 / 4.0 / 5.7). A cut of 4.8 points on the
   //   pooled pair cost Squirtle about 0.4 points of field rate, so this lever moves the
   //   pair and almost leaves the top of the field where it was. With Squirtle's Aqua
-  //   Tail at 90% the pair pools at 53.9% and the mean spread is 4.5.
+  //   Tail at 90.5% the pair pools at 53.2% and the mean spread is 4.3.
   // - Darkness on Psychic: Mew is the only Psychic, and Steelix carries a Darkness move
   //   (Crunch), so 10 there cost him nearly every Steelix game. At 5 his Steelix cell
   //   went 19 -> 45 wins of 132 and his Tyranitar cell 66 -> 88.
@@ -93,7 +93,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.9 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.905 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and deals 1.9x the
@@ -112,9 +112,11 @@
       // That pair read 45.8% at seed 20261210 while seed 987654 held the widest field at
       // 5.7 points, and Squirtle was its top. One lever moves both: a miss on Squirtle is
       // a Pikachu win, so a cut raises the pair, and it also lowers his own rate. So Aqua
-      // Tail went 91% -> 90%. He reads 53.0, 47.0 and 53.2 and the mean spread is 4.5
-      // (4.0 / 5.2 / 4.3); the pair pools at 53.9%, from 52.4%, and seed 424242 moved to
-      // 59.8%, which is 0.2 under the limit.
+      // Tail went 91% -> 90%, then back half a point to 90.5%: at 90% seed 424242 still
+      // sat 0.2 under the pair limit with its spread at 5.2. At 90.5% he reads 54.1, 47.8
+      // and 54.2, the mean spread is 4.3 (4.2 / 4.1 / 4.5) and the pair pools at 53.2%,
+      // with seed 424242 at 58.7%. Half a point is not a whole percent, so the move
+      // buttons print it through accuracyText and the screen says 90.5%.
       special: {
         name: 'Watermageddon',
         type: 'Water',
@@ -398,6 +400,12 @@
   function resistNames(type) {
     const list = RESIST_FROM[type] || [];
     return list.length ? list.join(', ') : '—';
+  }
+
+  // Accuracy as a percentage, with one decimal only when the aim is not a whole
+  // number of percent. Aqua Tail sits at 90.5%, and the screen must say so.
+  function accuracyText(accuracy) {
+    return String(Math.round(accuracy * 1000) / 10);
   }
 
   function resolveDamage(attacker, defender, move) {
@@ -908,14 +916,14 @@
           '<span class="move-type-tag type-' + move.type.toLowerCase() + '">' + move.type + '</span>' +
         '</span>' +
         '<span class="move-sub">PWR ' + move.power +
-          (move.accuracy < 1 ? ' · ' + Math.round(move.accuracy * 100) + '% ACC' : '') +
+          (move.accuracy < 1 ? ' · ' + accuracyText(move.accuracy) + '% ACC' : '') +
           (move.priority ? ' · FIRST' : '') +
           (isStrong ? ' <span class="move-weak-hint">+' + bonus + '</span>' : '') +
         '</span>';
       btn.setAttribute(
         'aria-label',
         'Use ' + move.name + ', ' + move.type + ' type, ' + move.power + ' power' +
-          (move.accuracy < 1 ? ', ' + Math.round(move.accuracy * 100) + ' percent accuracy' : '') +
+          (move.accuracy < 1 ? ', ' + accuracyText(move.accuracy) + ' percent accuracy' : '') +
           (move.priority ? ', always strikes first' : '') +
           (isStrong ? ', hits the weakness for ' + bonus + ' extra damage' : '')
       );

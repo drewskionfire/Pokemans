@@ -669,6 +669,47 @@ Fix tools/roster.cjs so the keys, the names and the order match the picker in js
   fails it, so it never prints a spread from a partial field.
 - Fix the list, then run again. Do not read the message as a failed page load.
 
+### Aqua Tail at 90.5%, December 2026
+
+The 90% step fixed seed 20261210 and seed 987654, but it left seed 424242 0.2 points
+under the pair limit, with its spread at 5.2 points. So the aim went back by half a point:
+Aqua Tail 90% → 90.5%. The Lightning-on-Water bonus stays at 2.
+
+Half a point is enough here because both numbers follow it. The pair falls at every seed,
+because a Squirtle miss is a Pikachu win, and his own rate rises, which closes the widest
+spread.
+
+Three seeds, 132 battles per foe, 924 per Pokémon:
+
+| You pick | 20261210 | 424242 | 987654 | Mean |
+|---|---|---|---|---|
+| Mew | 53.8% | 50.2% | 53.1% | 52.4% |
+| Squirtle | 54.1% | 47.8% | 54.2% | 52.0% |
+| Steelix | 50.4% | 50.3% | 53.8% | 51.5% |
+| Tyranitar | 51.4% | 51.2% | 50.6% | 51.1% |
+| Charmander | 50.6% | 51.7% | 50.2% | 50.8% |
+| Bulbasaur | 50.5% | 51.9% | 49.7% | 50.7% |
+| Machop | 49.9% | 47.8% | 53.2% | 50.3% |
+| Pikachu | 50.0% | 48.7% | 51.8% | 50.2% |
+| Spread | 4.2 | 4.1 | 4.5 | 4.3 |
+
+- The mean spread is 4.3 points, against 4.5, and under the 5.0 limit. The widest seed is
+  987654 at 4.5 points, against 5.2 at the 90% step.
+- The pair, both sides pooled, 264 games per seed: 47.0% (124), 58.7% (155) and 53.8%
+  (142). Pooled over the three seeds, 792 games: 53.2% (421), against 53.9%.
+- No seed is over the 60% pair limit. The highest is 424242 at 58.7%, which is 1.3 under
+  it, against 0.2 at the 90% step.
+- Seed 424242, the reason for the step, improved on both counts: pair 59.8% → 58.7% and
+  spread 5.2 → 4.1 points.
+- The other two seeds held: seed 20261210's pair stays at 47.0% with its spread 4.0 → 4.2
+  points, and seed 987654's spread went 4.3 → 4.5 points.
+- Squirtle reads 54.1 / 47.8 / 54.2, against 53.0 / 47.0 / 53.2.
+- Half a point is not a whole percent. The move buttons and the screen reader label used to
+  round the aim, so 90.5% would have read as 91%. A new `accuracyText` helper prints
+  "90.5%" instead.
+- In `js/game.js`: Aqua Tail at 90.5%, `Water: { Lightning: 2 }`, and `game.js?v=25` in
+  `index.html`.
+
 ### Aqua Tail at 90%, December 2026
 
 The bonus of 2 held the pair, but seed 20261210 read 45.8% from the Pikachu side, and
