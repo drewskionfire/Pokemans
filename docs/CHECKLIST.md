@@ -553,6 +553,66 @@ steps and added five more, so the bottom of the field could rise to meet Squirtl
 - All seven steps are in `js/game.js`, with the comments beside each Pokémon updated, and
   `game.js?v=18` in `index.html`.
 
+#### The same field at three seeds
+
+| You pick | 20261210 | 424242 | 987654 | Mean |
+|---|---|---|---|---|
+| Squirtle | 54.4% | 48.8% | 54.9% | 52.7% |
+| Steelix | 50.3% | 50.0% | 53.2% | 51.2% |
+| Pikachu | 51.3% | 49.2% | 52.9% | 51.1% |
+| Mew | 53.5% | 49.7% | 52.6% | 51.9% |
+| Charmander | 50.5% | 51.4% | 50.1% | 50.7% |
+| Tyranitar | 51.1% | 50.6% | 49.9% | 50.5% |
+| Bulbasaur | 50.2% | 51.5% | 48.9% | 50.2% |
+| Machop | 49.8% | 47.5% | 53.0% | 50.1% |
+| Spread | 4.6 | 4.0 | 6.0 | 4.9 |
+
+- The spread holds: 4.6, 4.0 and 6.0 points, an average of 4.9. On the three-seed averages
+  the field runs 52.7% down to 50.1%, a 2.6-point spread. The pass is not fitted to one seed.
+- The pair is narrower, but less than one seed showed. Pooled over both sides and all three
+  seeds, 792 games: Pikachu 62.8% (497/792) and Squirtle 37.2% (295/792), against 68.6% and
+  31.4% for the old build.
+- Per seed, pooled over both sides, Pikachu reads 56.8%, 66.3% and 65.2%. So the standing
+  seed's read of 56.8% was about 6 points optimistic.
+- The old build was first measured at seed 20261210 only. Every "Before" number in this
+  file, including the 4.6-point spread and the 68.6% pair, came from that one seed.
+- It has since been run at all three seeds too, so the comparison is like for like. Its old
+  spreads were 4.6, 5.6 and 7.6 (mean 5.9) and its pooled pair was 70.8% Pikachu and 29.2%
+  Squirtle over 792 games. So the seven steps moved the mean spread 5.9 → 4.9 and the pooled
+  pair 70.8% → 62.8%.
+- One cell carries about 4 points of noise at 132 games per foe, so the order inside a tight
+  field, and one Pokémon's place in it, is not firm. Read the three-seed mean, not one run.
+
+#### The old build at the same three seeds
+
+| You pick | 20261210 | 424242 | 987654 | Mean |
+|---|---|---|---|---|
+| Squirtle | 52.4% | 48.8% | 54.3% | 51.8% |
+| Steelix | 51.0% | 51.1% | 52.4% | 51.5% |
+| Machop | 50.5% | 48.5% | 54.5% | 51.2% |
+| Bulbasaur | 50.1% | 49.8% | 49.6% | 49.8% |
+| Pikachu | 47.8% | 46.8% | 50.3% | 48.3% |
+| Tyranitar | 48.7% | 47.3% | 48.3% | 48.1% |
+| Charmander | 47.8% | 47.6% | 46.9% | 47.4% |
+| Mew | 49.0% | 45.5% | 47.7% | 47.4% |
+| Spread | 4.6 | 5.6 | 7.6 | 5.9 |
+
+| Seed | Old spread | New spread | Old pair, Pikachu | New pair, Pikachu |
+|---|---|---|---|---|
+| 20261210 | 4.6 | 4.6 | 68.6% | 56.8% |
+| 424242 | 5.6 | 4.0 | 72.7% | 66.3% |
+| 987654 | 7.6 | 6.0 | 71.2% | 65.2% |
+| Pooled, 792 games | — | — | 70.8% (561/792) | 62.8% (497/792) |
+
+- The spread gain is real but small: 5.9 → 4.9 points per seed, and 4.1 → 2.6 points on the
+  three-seed averages.
+- The pair gain is larger: 70.8% → 62.8% pooled, which is 8 points off Pikachu's share.
+- The old pair was steadily wide: 68.6%, 72.7% and 71.2% per seed, a 4.1-point range. The new
+  pair is lower but less steady: 56.8%, 66.3% and 65.2%, a 9.5-point range. So the new pair
+  is better on average and one seed can still read it 5 points low.
+- The old build's 4.6-point spread was also a one-seed number. At three seeds it reads 5.9, so
+  every spread quoted from one run in this file is the best of three, not the middle.
+
 #### How to read a pair from one batch
 
 Each batch plays one Pokémon as the player against seven fixed foes. So the two sides of a
