@@ -244,12 +244,15 @@ Still open:
 - [x] Pikachu beat Squirtle 83.3% (110/132). The foe's special is the lever that pair
       needed: Pikachu now wins 71.2% (94/132) and Squirtle 34.1% (45/132). See "Foe
       special" below.
-- [ ] Charmander still beats Steelix 74.2% (98/132) against Steelix's 40.2% (53/132),
-      and Steelix still beats Mew 56.1% (74/132) against 15.9% (21/132). These are the
-      two widest pairs left, and neither has a small lever yet.
-- [ ] Squirtle is the top at 52.4% and Pikachu the low end at 47.8%. The spread is 4.6
-      points, and the order inside it is close to the batch noise, so tune pairs, not
-      names.
+- [x] Charmander beat Steelix 74.2% (98/132) against Steelix's 40.2% (53/132). A
+      smaller Fire hit on Metal (+5) took the pair to 57.6% and 61.4%. See "Smaller Fire
+      hit" below.
+- [ ] Steelix beats Mew 56.1% (74/132) against 15.9% (21/132). It is the widest pair
+      left: five Iron Tails at 58 are 290 against Mew's 290 bar, so that kill is a coin
+      toss, while Mew needs six hits for the 320 bar.
+- [ ] Squirtle is the top at 52.4%, and Charmander and Pikachu tie at the bottom on
+      47.8%. The spread is 4.6 points, and the order inside it is close to the batch
+      noise, so tune pairs, not names.
 
 Steelix ATK 25 was tried at the same seed and dropped. Iron Tail goes 58 → 59, so five
 of his hits are 295 against the 290 HP bar and the five-hit kill stops being a coin toss.
@@ -381,6 +384,44 @@ Pokémon.
 Next levers, if any: Charmander over Steelix (74.2% and 40.2%) and Steelix over Mew
 (56.1% and 15.9%). Both are hit-count pairs: Steelix needs six hits for a 320 bar while
 Charmander needs five, and Mew needs six while Steelix needs five.
+
+### Smaller Fire hit on Metal, December 2026
+
+Charmander's pair with Steelix was the widest left at 74.2% (98/132) and 40.2% (53/132),
+and it is a hill, not a slope. Five Flame Bursts at 69 kill the 320 HP bar outright,
+while five Iron Tails at 58 are 290 against Charmander's 290 HP, so only his good rolls
+kill. Every value from +6 to +10 leaves Charmander's five-hit kill certain, so the aim,
+the HP and the ATK all step past the pair. The first value that lands on it is a smaller
+Fire hit on Metal: at +5 the Flame Burst makes 64, and five of those are exactly 320,
+which is the same coin toss Steelix already lives on.
+
+Seed 20261210, 132 battles per foe, 924 per Pokémon:
+
+| You pick | Fire hit +5 (tried) | Fire hit +10 (before) |
+|---|---|---|
+| Squirtle | 52.4% (484) | 52.4% (484) |
+| Steelix | 51.0% (471) | 47.9% (443) |
+| Machop | 50.5% (467) | 50.5% (467) |
+| Bulbasaur | 50.1% (463) | 50.1% (463) |
+| Mew | 49.0% (453) | 49.0% (453) |
+| Tyranitar | 48.7% (450) | 48.7% (450) |
+| Charmander | 47.8% (442) | 50.2% (464) |
+| Pikachu | 47.8% (442) | 47.8% (442) |
+
+- The pair flips: Charmander 57.6% (76/132) and Steelix 61.4% (81/132). The gap falls
+  from 34.0 points to 3.8, but the two rates add to 119, up from 114.
+- Nothing else moves. Charmander lost 22 games in that cell and 26 in total, Steelix
+  gained 28 and 28, and the other six read the same numbers, game for game. The step is
+  as narrow as a type rule can be.
+- The spread holds at 4.6 points, 52.4% to 47.8%, and the mean at 49.6%. The cost is the
+  order: Charmander drops from 50.2% to the bottom tie with Pikachu, and Steelix rises
+  from 47.9% to 51.0%.
+- The screen now reads the real bonus. One function, `weaknessValue`, feeds the picker
+  card, the two HUD lines, the move button hint and the battle log, so this hit says +5
+  where the rest say +10. The line on the select screen no longer states a number.
+- Open: keep it or not. It is right for the pair, because the gap is what a lopsided pair
+  costs, and wrong for the sum, which rose 5 points. A wider HP bar would let the bonus
+  be a smooth number instead of a value that lands on a cliff.
 
 ### Steelix, temporary, December 2026
 

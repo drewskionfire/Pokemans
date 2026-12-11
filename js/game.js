@@ -15,6 +15,13 @@
   const RESIST_CUT = 10;
   const RESIST_FROM = { Lightning: ['Metal'] };
 
+  // One pair sits on a cliff: five Flame Bursts at 69 kill Steelix's 320 bar outright,
+  // while five Iron Tails (290) kill Charmander only on good rolls. A smaller Fire hit
+  // on Metal, 5 instead of 10, makes Charmander's five-hit kill a coin toss too. Only
+  // that one pair reads this table. The card, the HUD, the button and the log all take
+  // their number from it, so the screen never says +10 for a +5 hit.
+  const WEAK_BONUS_FOR = { Metal: { Fire: 5 } };
+
   // A second weakness where the real chart has one and our single chain cannot hold it.
   // Steel takes 2× from Fire and from Fighting, so Steelix takes both weakness hits.
   const EXTRA_WEAK_TO = { Metal: ['Fighting'] };
@@ -320,15 +327,30 @@
   /* =========================================================
      DAMAGE MATH
      ========================================================= */
+  // The weakness names with their real bonus, so the card and the HUD match the damage.
   function weakNames(type) {
-    const extra = EXTRA_WEAK_TO[type] || [];
-    return [weaknessOf(type) || '—'].concat(extra).join(', ');
+    const list = [];
+    const chain = weaknessOf(type);
+    if (chain) list.push(chain + ' +' + weaknessValue(type, chain));
+    (EXTRA_WEAK_TO[type] || []).forEach(function (t) {
+      if (t !== chain) list.push(t + ' +' + weaknessValue(type, t));
+    });
+    return list.length ? list.join(', ') : '—';
+  }
+
+  // The one place that decides a weakness bonus: the chain first, then the extra list,
+  // with the tuned value from WEAK_BONUS_FOR where a pair has one.
+  function weaknessValue(defenderType, moveType) {
+    if (weaknessOf(defenderType) !== moveType) {
+      const extra = EXTRA_WEAK_TO[defenderType] || [];
+      return extra.indexOf(moveType) !== -1 ? WEAKNESS_BONUS : 0;
+    }
+    const tuned = (WEAK_BONUS_FOR[defenderType] || {})[moveType];
+    return tuned === undefined ? WEAKNESS_BONUS : tuned;
   }
 
   function weaknessBonus(defender, move) {
-    if (weaknessOf(defender.type) === move.type) return WEAKNESS_BONUS;
-    const extra = EXTRA_WEAK_TO[defender.type] || [];
-    return extra.indexOf(move.type) !== -1 ? WEAKNESS_BONUS : 0;
+    return weaknessValue(defender.type, move.type);
   }
 
   function resistCut(defender, move) {
@@ -349,6 +371,7 @@
     return {
       total: Math.max(1, scaled + bonus - cut),
       scaled: scaled,
+      bonus: bonus,
       weaknessHit: bonus > 0,
       resistHit: cut > 0
     };
@@ -630,7 +653,7 @@
 
     const lines = [{ text: attacker.name + ' used ' + move.name + ' — ' + dmg.total + ' DMG', kind: 'hit' }];
     if (dmg.weaknessHit) {
-      lines.push({ text: 'Weakness hit! +' + WEAKNESS_BONUS + ' (' + dmg.scaled + ' → ' + dmg.total + ')', kind: 'weak' });
+      lines.push({ text: 'Weakness hit! +' + dmg.bonus + ' (' + dmg.scaled + ' → ' + dmg.total + ')', kind: 'weak' });
     }
     if (dmg.resistHit) {
       lines.push({ text: 'Resisted! −' + RESIST_CUT + ' (' + dmg.scaled + ' → ' + dmg.total + ')', kind: 'weak' });
@@ -838,7 +861,8 @@
     const strongType = weaknessOf(state.target.type);
 
     state.player.moves.forEach(function (move, index) {
-      const isStrong = Boolean(strongType && move.type === strongType);
+      const bonus = weaknessValue(state.target.type, move.type);
+      const isStrong = bonus > 0;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'move-btn';
@@ -850,14 +874,14 @@
         '<span class="move-sub">PWR ' + move.power +
           (move.accuracy < 1 ? ' · ' + Math.round(move.accuracy * 100) + '% ACC' : '') +
           (move.priority ? ' · FIRST' : '') +
-          (isStrong ? ' <span class="move-weak-hint">+' + WEAKNESS_BONUS + '</span>' : '') +
+          (isStrong ? ' <span class="move-weak-hint">+' + bonus + '</span>' : '') +
         '</span>';
       btn.setAttribute(
         'aria-label',
         'Use ' + move.name + ', ' + move.type + ' type, ' + move.power + ' power' +
           (move.accuracy < 1 ? ', ' + Math.round(move.accuracy * 100) + ' percent accuracy' : '') +
           (move.priority ? ', always strikes first' : '') +
-          (isStrong ? ', hits the weakness for ' + WEAKNESS_BONUS + ' extra damage' : '')
+          (isStrong ? ', hits the weakness for ' + bonus + ' extra damage' : '')
       );
       btn.addEventListener('click', function () { chooseMove(index); });
       dom.panel.appendChild(btn);
