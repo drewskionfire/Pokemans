@@ -247,9 +247,9 @@ Still open:
 - [x] Charmander beat Steelix 74.2% (98/132) against Steelix's 40.2% (53/132). A
       smaller Fire hit on Metal (+5) took the pair to 57.6% and 61.4%. See "Smaller Fire
       hit" below.
-- [ ] Steelix beats Mew 56.1% (74/132) against 15.9% (21/132). It is the widest pair
-      left: five Iron Tails at 58 are 290 against Mew's 290 bar, so that kill is a coin
-      toss, while Mew needs six hits for the 320 bar.
+- [x] Steelix beats Mew 56.1% (74/132) against 15.9% (21/132). Mew HP 296 was tried and
+      dropped, and the pair stays: the HP moved only Steelix's side. See "Mew HP 296"
+      below.
 - [ ] Squirtle is the top at 52.4%, and Charmander and Pikachu tie at the bottom on
       47.8%. The spread is 4.6 points, and the order inside it is close to the batch
       noise, so tune pairs, not names.
@@ -422,6 +422,45 @@ Seed 20261210, 132 battles per foe, 924 per Pokémon:
 - Open: keep it or not. It is right for the pair, because the gap is what a lopsided pair
   costs, and wrong for the sum, which rose 5 points. A wider HP bar would let the bonus
   be a smooth number instead of a value that lands on a cliff.
+
+### Mew HP 296, tried and dropped, December 2026
+
+Steelix over Mew was the widest pair left: 56.1% (74/132) and 15.9% (21/132). The cause is
+a race. Steelix's five Iron Tails at 58 add to 290, which is Mew's HP exactly, so his
+five-hit kill waits on the rolls. Mew's five hits at 59 are 295 against Steelix's 320 bar,
+so Mew always needs a sixth turn.
+
+The step: Mew 290 HP → 296, one point past the 295 that five 59-damage hits add up to.
+Five Iron Tails at 58 now fall short of the bar, so Steelix needs six hits too.
+
+| You pick | Mew 296 (tried) | Mew 290 (kept) |
+|---|---|---|
+| Mew | 54.8% (506) | 49.0% (453) |
+| Squirtle | 52.4% (484) | 52.4% (484) |
+| Machop | 50.3% (465) | 50.5% (467) |
+| Bulbasaur | 49.0% (453) | 50.1% (463) |
+| Tyranitar | 48.2% (445) | 48.7% (450) |
+| Steelix | 48.1% (444) | 51.0% (471) |
+| Pikachu | 47.2% (436) | 47.8% (442) |
+| Charmander | 46.6% (431) | 47.8% (442) |
+
+- The pair reads 35.6% (47/132) and 15.9% (21/132). Steelix's side fell 20.5 points, and
+  Mew's side won the same 21 games as before.
+- Why: Mew still needs six hits. When he moves second, the sixth hit never lands, so the
+  extra HP does not turn into a win. The step buys Steelix a turn, not Mew.
+- The extra HP did lift Mew in five other cells. His own wins went 77 → 100 against
+  Charmander, 64 → 72 against Bulbasaur, 61 → 69 against Tyranitar, 82 → 92 against
+  Pikachu and 92 → 96 against Machop. He took the top, and Charmander fell to the bottom.
+- The spread went from 4.6 to 8.2 points, so the step is dropped and HP is back at 290. No
+  game file changed.
+
+Decision: the pair stays. A Metal cut on Psychic (Iron Tail 53 against Mew) would give
+Steelix six hits too, which should move Mew's side at last, but the same arithmetic lifts
+Mew to about 53%, above Squirtle, and the spread to about 5 points. It would also be the
+second fudge in a seven-type game, with no line in the real chart behind it. Both wide
+pairs, this one and Pikachu/Squirtle, are hit-count races, so they belong with the wider
+HP bar: at 600 HP and 60 damage a hit, a 5- or 10-point cut is a slice of a fight instead
+of a whole turn.
 
 ### Steelix, temporary, December 2026
 
