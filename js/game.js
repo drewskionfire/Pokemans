@@ -21,7 +21,9 @@
   //   five-hit kill a coin toss too.
   // - Lightning on Water: at 10 Pikachu kills Squirtle's 242 bar in four hits. At 5 a
   //   low roll on every hit leaves Squirtle alive, and the two sides of the pair sit
-  //   much closer: 71.2% and 62.9% against 71.2% and 34.1%.
+  //   much closer: 71.2% and 62.9% against 71.2% and 34.1%. At 3 the pair reads 55.3%
+  //   pooled over three seeds, against 62.8% at 5, but the field spread rises from
+  //   4.9 to 6.0 points.
   // - Darkness on Psychic: Mew is the only Psychic, and Steelix carries a Darkness move
   //   (Crunch), so 10 there cost him nearly every Steelix game. At 5 his Steelix cell
   //   went 19 -> 45 wins of 132 and his Tyranitar cell 66 -> 88.
@@ -29,7 +31,7 @@
   // the screen never says +10 for a +5 hit.
   const WEAK_BONUS_FOR = {
     Metal: { Fire: 5 },
-    Water: { Lightning: 5 },
+    Water: { Lightning: 3 },
     Psychic: { Darkness: 5 }
   };
 
