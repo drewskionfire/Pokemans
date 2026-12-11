@@ -489,10 +489,9 @@
       btn.innerHTML =
         '<span class="pick-portrait" style="background:' + mon.portraitBg + '">' + spriteSvg(mon.id, 'front') + '</span>' +
         '<span class="pick-name">' + mon.name + '</span>' +
-        '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>' +
-        '<span class="weak-tag">Weak to ' + weak + ' · resists ' + res + '</span>' +
-        '<span class="pick-stats">HP ' + mon.maxHp + ' · ATK ' + mon.attack + '</span>' +
-        '<span class="pick-moves">' + mon.moves.map(function (m) { return m.name; }).join(' · ') + '</span>';
+        '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>';
+      // The card shows the name and the type only, so more cards fit. The rest of
+      // the detail stays in the aria-label below.
       btn.setAttribute('aria-label', 'Choose ' + mon.name + ', ' + mon.type + ' type, ' + mon.maxHp + ' HP, weak to ' + weak + ', takes less damage from ' + res);
       btn.addEventListener('click', function () { startBattle(mon.id); });
       dom.grid.appendChild(btn);

@@ -141,15 +141,10 @@ button {
   font-size: 0.88rem;
 }
 
-.pick-grid-tight .type-pill,
-.pick-grid-tight .weak-tag {
+.pick-grid-tight .type-pill {
   font-size: 0.6rem;
   padding: 2px 5px;
   white-space: normal;
-}
-
-.pick-grid-tight .pick-stats {
-  font-size: 0.66rem;
 }
 
 /* Seven cards need two rows of four to fit one screen, so the tracks double
@@ -188,24 +183,9 @@ button {
   font-size: 0.7rem;
 }
 
-.pick-grid-seven .type-pill,
-.pick-grid-seven .weak-tag {
+.pick-grid-seven .type-pill {
   font-size: 0.5rem;
   padding: 1px 4px;
-}
-
-.pick-grid-seven .pick-stats {
-  font-size: 0.5rem;
-  white-space: nowrap;
-}
-
-.pick-grid-seven .pick-moves {
-  font-size: 0.5rem;
-  line-height: 1.3;
-}
-
-.pick-grid-tight .pick-moves {
-  font-size: 0.58rem;
 }
 
 .pick-card {
@@ -320,30 +300,6 @@ button {
   background: rgba(148, 163, 184, 0.2);
   color: #e2e8f0;
   border-color: rgba(203, 213, 225, 0.35);
-}
-
-.weak-tag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #fcd34d;
-  background: rgba(245, 158, 11, 0.14);
-  border: 1px solid rgba(251, 191, 36, 0.32);
-  padding: 3px 7px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-
-.pick-stats {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  line-height: 1.35;
-}
-
-.pick-moves {
-  font-size: 0.63rem;
-  color: #7f90b8;
-  line-height: 1.4;
 }
 
 .select-footer-note {
@@ -1088,15 +1044,10 @@ button {
   font-size: 0.7rem;
 }
 
-.pick-grid-eight .type-pill,
-.pick-grid-eight .weak-tag {
+.pick-grid-eight .type-pill {
   font-size: 0.5rem;
   padding: 1px 4px;
   white-space: normal;
-}
-
-.pick-grid-eight .pick-stats {
-  font-size: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
