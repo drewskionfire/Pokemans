@@ -23,7 +23,11 @@
   //   low roll on every hit leaves Squirtle alive, and the two sides of the pair sit
   //   much closer: 71.2% and 62.9% against 71.2% and 34.1%. At 3 the pair reads 55.3%
   //   pooled over three seeds, against 62.8% at 5, but the field spread rises from
-  //   4.9 to 6.0 points.
+  //   4.9 to 6.0 points. At 91% aim the 3 sat at 57.2% pooled, and seed 424242 read
+  //   61.7% on its own. At 2 the three seeds read 45.8%, 57.6% and 53.8% (52.4%
+  //   pooled) and the mean spread is 4.8 (4.7 / 4.0 / 5.7). A cut of 4.8 points on the
+  //   pooled pair cost Squirtle about 0.4 points of field rate, so this lever moves the
+  //   pair and almost leaves the top of the field where it was.
   // - Darkness on Psychic: Mew is the only Psychic, and Steelix carries a Darkness move
   //   (Crunch), so 10 there cost him nearly every Steelix game. At 5 his Steelix cell
   //   went 19 -> 45 wins of 132 and his Tyranitar cell 66 -> 88.
@@ -31,7 +35,7 @@
   // the screen never says +10 for a +5 hit.
   const WEAK_BONUS_FOR = {
     Metal: { Fire: 5 },
-    Water: { Lightning: 3 },
+    Water: { Lightning: 2 },
     Psychic: { Darkness: 5 }
   };
 
@@ -88,7 +92,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.92 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.91 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and deals 1.9x the
@@ -98,6 +102,12 @@
       // on the same turn as a plain move. The foe fires it the same way, so both sides
       // play the same game. It cost the rest of the field: Steelix fell 51.1% -> 45.8%,
       // because his bar is 80 against 320 HP and the special then makes 114.
+      // The bonus of 3 left him on top of the field at 56.0 and 56.8, so his best move
+      // is a little less accurate: Aqua Tail 92% -> 91%. At three seeds he reads 54.2,
+      // 48.6 and 54.5 (mean 52.4) and the field spread goes 6.0 -> 4.4 points. The pair
+      // goes 55.3% -> 57.2% pooled, because every Squirtle cut is a Pikachu gain. The
+      // Lightning-on-Water bonus then went 3 -> 2 to hold the pair, and he reads 54.5,
+      // 49.1 and 55.2 (mean 52.9) with the mean spread at 4.8.
       special: {
         name: 'Watermageddon',
         type: 'Water',

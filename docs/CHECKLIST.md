@@ -669,6 +669,43 @@ Fix tools/roster.cjs so the keys, the names and the order match the picker in js
   fails it, so it never prints a spread from a partial field.
 - Fix the list, then run again. Do not read the message as a failed page load.
 
+### Lightning on Water at +2, December 2026
+
+The Aqua Tail step (92% → 91%) took the field spread from 6.0 to 4.4 points, but it also
+moved the Pikachu/Squirtle pair: seed 424242 alone read 61.7%, against 59.8% before. Every
+Squirtle cut is a Pikachu gain, so that pair needed its own lever. The Lightning-on-Water
+weakness bonus went 3 → 2 and Aqua Tail stayed at 91%.
+
+This lever is narrow. The pair is 132 of Squirtle's 924 games, so a cut of 4.8 points on the
+pooled pair moves his field rate about 0.4 points. The pair falls and the top of the field
+stays near where it was.
+
+Three seeds, 132 battles per foe, 924 per Pokémon:
+
+| You pick | 20261210 | 424242 | 987654 | Mean |
+|---|---|---|---|---|
+| Squirtle | 54.5% | 49.1% | 55.2% | 52.9% |
+| Mew | 53.5% | 50.0% | 53.0% | 52.2% |
+| Steelix | 50.3% | 50.1% | 53.8% | 51.4% |
+| Tyranitar | 51.3% | 50.9% | 50.4% | 50.9% |
+| Charmander | 50.5% | 51.7% | 50.1% | 50.8% |
+| Bulbasaur | 50.4% | 51.7% | 49.5% | 50.5% |
+| Machop | 49.9% | 47.7% | 53.2% | 50.3% |
+| Pikachu | 49.8% | 48.7% | 51.8% | 50.1% |
+| Spread | 4.7 | 4.0 | 5.7 | 4.8 |
+
+- The mean spread is 4.8 points, under the 5.0 limit. Seed 987654 alone is 5.7: Squirtle is
+  the top there at 55.2% and Bulbasaur the bottom at 49.5%.
+- The pair, both sides pooled, 264 games per seed: 45.8% (121), 57.6% (152) and 53.8% (142).
+  Pooled over the three seeds, 792 games: 52.4% (415).
+- Against the 91% aim step on its own, which read 50.4%, 61.7% and 59.5% (57.2%, 453/792).
+  So this step took seed 424242 from 1.7 points over the limit to 2.4 points under it, and
+  no seed is above 60%.
+- The cost is on the other side: at seed 20261210 the pair now reads 45.8%, so Pikachu loses
+  that matchup more often than he wins. Pooled, the pair is near even at 52.4%.
+- In `js/game.js`: `Water: { Lightning: 2 }`, Aqua Tail at 91%, and `game.js?v=22` in
+  `index.html`.
+
 ### 600 HP, tried and dropped, December 2026
 
 The question was whether longer fights make the two wide pairs easier to tune. The step:
