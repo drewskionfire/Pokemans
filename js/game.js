@@ -27,7 +27,8 @@
   //   61.7% on its own. At 2 the three seeds read 45.8%, 57.6% and 53.8% (52.4%
   //   pooled) and the mean spread is 4.8 (4.7 / 4.0 / 5.7). A cut of 4.8 points on the
   //   pooled pair cost Squirtle about 0.4 points of field rate, so this lever moves the
-  //   pair and almost leaves the top of the field where it was.
+  //   pair and almost leaves the top of the field where it was. With Squirtle's Aqua
+  //   Tail at 90% the pair pools at 53.9% and the mean spread is 4.5.
   // - Darkness on Psychic: Mew is the only Psychic, and Steelix carries a Darkness move
   //   (Crunch), so 10 there cost him nearly every Steelix game. At 5 his Steelix cell
   //   went 19 -> 45 wins of 132 and his Tyranitar cell 66 -> 88.
@@ -92,7 +93,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.91 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.9 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and deals 1.9x the
@@ -106,8 +107,14 @@
       // is a little less accurate: Aqua Tail 92% -> 91%. At three seeds he reads 54.2,
       // 48.6 and 54.5 (mean 52.4) and the field spread goes 6.0 -> 4.4 points. The pair
       // goes 55.3% -> 57.2% pooled, because every Squirtle cut is a Pikachu gain. The
-      // Lightning-on-Water bonus then went 3 -> 2 to hold the pair, and he reads 54.5,
+      // Lightning-on-Water bonus then went 3 -> 2 to hold the pair, and he read 54.5,
       // 49.1 and 55.2 (mean 52.9) with the mean spread at 4.8.
+      // That pair read 45.8% at seed 20261210 while seed 987654 held the widest field at
+      // 5.7 points, and Squirtle was its top. One lever moves both: a miss on Squirtle is
+      // a Pikachu win, so a cut raises the pair, and it also lowers his own rate. So Aqua
+      // Tail went 91% -> 90%. He reads 53.0, 47.0 and 53.2 and the mean spread is 4.5
+      // (4.0 / 5.2 / 4.3); the pair pools at 53.9%, from 52.4%, and seed 424242 moved to
+      // 59.8%, which is 0.2 under the limit.
       special: {
         name: 'Watermageddon',
         type: 'Water',

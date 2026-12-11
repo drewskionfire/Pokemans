@@ -669,6 +669,43 @@ Fix tools/roster.cjs so the keys, the names and the order match the picker in js
   fails it, so it never prints a spread from a partial field.
 - Fix the list, then run again. Do not read the message as a failed page load.
 
+### Aqua Tail at 90%, December 2026
+
+The bonus of 2 held the pair, but seed 20261210 read 45.8% from the Pikachu side, and
+seed 987654 carried the widest field at 5.7 points. Squirtle is the top at that seed, so
+his best move went one point less accurate: Aqua Tail 91% → 90%. The Lightning-on-Water
+bonus stays at 2.
+
+One lever moves both readings the same way. A miss on Squirtle is a Pikachu win, so his
+cut raises the pair, and the same cut takes his own rate down, which lowers the top of the
+field.
+
+Three seeds, 132 battles per foe, 924 per Pokémon:
+
+| You pick | 20261210 | 424242 | 987654 | Mean |
+|---|---|---|---|---|
+| Mew | 53.8% | 50.2% | 53.4% | 52.5% |
+| Steelix | 50.4% | 50.4% | 54.1% | 51.6% |
+| Tyranitar | 51.5% | 51.4% | 50.8% | 51.2% |
+| Squirtle | 53.0% | 47.0% | 53.2% | 51.1% |
+| Charmander | 50.9% | 51.7% | 50.5% | 51.0% |
+| Bulbasaur | 50.6% | 52.2% | 49.8% | 50.9% |
+| Machop | 49.8% | 47.9% | 53.4% | 50.4% |
+| Pikachu | 50.0% | 48.7% | 52.1% | 50.3% |
+| Spread | 4.0 | 5.2 | 4.3 | 4.5 |
+
+- The mean spread is 4.5 points, against 4.8, and under the 5.0 limit.
+- The pair, both sides pooled, 264 games per seed: 47.0% (124), 59.8% (158) and 54.9%
+  (145). Pooled over the three seeds, 792 games: 53.9% (427), against 52.4%.
+- No seed is over the 60% pair limit.
+- Both readings the step went for moved: seed 20261210's pair 45.8% → 47.0%, and seed
+  987654's spread 5.7 → 4.3 points.
+- The cost moved to seed 424242: its pair went 57.6% → 59.8%, which is 0.2 under the
+  limit, and its spread went 4.0 → 5.2 points. Squirtle is its bottom at 47.0%.
+- Squirtle reads 53.0 / 47.0 / 53.2 against 54.5 / 49.1 / 55.2.
+- In `js/game.js`: Aqua Tail at 90%, `Water: { Lightning: 2 }`, and `game.js?v=23` in
+  `index.html`.
+
 ### Lightning on Water at +2, December 2026
 
 The Aqua Tail step (92% → 91%) took the field spread from 6.0 to 4.4 points, but it also
