@@ -142,7 +142,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.93 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.94 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -199,11 +199,13 @@
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
         // Aims at 90%. 85% was tried to ease the Squirtle pair. It worked, but
         // Pikachu fell to 36% overall, so the aim went up one step to 92. He then
-        // won 55.5% at 92%, so the aim went back to 90. The field pass took it to 93%,
+        // won 55.5% at 92%, so the aim went back to 90. The field passes took it to 93%
+        // and then to 93.5%, which is the top of what the pair allows: at one seed he sits
+        // at 49.2 and the pair at 57.6%.
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.93 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.935 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -224,7 +226,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.97 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.98 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -249,7 +251,7 @@
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.96 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.97 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -268,7 +270,8 @@
     // -> 51.1% and Charmander's pair 81.1% -> 75.0%, and the field spread fell 7.1 ->
     // 3.8 points. The foe's special then took him to 45.8%, so the aim went one step to
     // 93%: 47.9%. 95% read 58.9% on the older build, so it stayed out; the field pass put
-    // it at 94%, which held. His Crunch is the move that lands the smaller Darkness hit
+    // it at 94%, which held. The pass with the three new Pokémon then took it to 93.5%:
+    // at 93% he read 50.2 over three seeds with one seed at 47.4, the low end of eleven. His Crunch is the move that lands the smaller Darkness hit
     // on Mew, so that pair is also softer than it looks.
     // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
     // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
@@ -282,8 +285,70 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.94 },
+        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.935 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
+      ]
+    },
+
+    // The second Fire Pokémon. Fire is weak to Water, so Squirtle and Psyduck land the
+    // weakness hit on him, and Charmander and Vulpix himself are the ones the two Grass
+    // bodies fear. The kit and the stats copy Charmander, the Fire that already sits in
+    // the middle of the field. Fire Spin aims one point over Flame Burst, which is the
+    // only difference: at 98% he read 49.3 over three seeds, which was the low end of the
+    // eleven, and 99% puts him at 51.2.
+    vulpix: {
+      id: 'vulpix',
+      name: 'Vulpix',
+      type: 'Fire',
+      portraitBg: 'linear-gradient(145deg, #fff2e4, #f2b489)',
+      maxHp: 290,
+      attack: 29,
+      moves: [
+        { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
+        { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Fire Spin', type: 'Fire', power: 49, accuracy: 0.99 },
+        { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
+      ]
+    },
+
+    // The second Grass Pokémon. Grass is weak to Fire, so Charmander and Vulpix land the
+    // weakness hit on him. The kit copies Bulbasaur, and Razor Leaf takes the same aim, so
+    // the two Grass bodies can be compared at the same numbers: he reads 50.3 over three
+    // seeds, against Bulbasaur's 50.9.
+    oddish: {
+      id: 'oddish',
+      name: 'Oddish',
+      type: 'Grass',
+      portraitBg: 'linear-gradient(145deg, #eef4ff, #a9b5e8)',
+      maxHp: 290,
+      attack: 28,
+      moves: [
+        { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
+        { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.98 },
+        { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
+      ]
+    },
+
+    // The second Water Pokémon, and the first without a special. Squirtle carries 242 HP
+    // to pay for his special, so Psyduck takes the plain 290 HP body and one point less
+    // attack than the other plain bodies. Lightning lands the smaller +2 hit on Water,
+    // so Pikachu is a little stronger against him than against any other body.
+    // Aqua Tail is his only lever: at 90% he read 41.9 over three seeds, the low end of
+    // the field, at 94% 48.3 and at 95% 49.9. Aim is worth about 2.7 points of rate per
+    // point, and the aim is what the pass used.
+    psyduck: {
+      id: 'psyduck',
+      name: 'Psyduck',
+      type: 'Water',
+      portraitBg: 'linear-gradient(145deg, #fffbe8, #f6d76a)',
+      maxHp: 290,
+      attack: 24,
+      moves: [
+        { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
+        { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.95 },
+        { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     }
   };

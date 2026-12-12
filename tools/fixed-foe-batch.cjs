@@ -1,7 +1,7 @@
 // Fixed-foe batch for 1v1 Pocket Battle. Seeded, so repeat runs match exactly.
 //
 // The batch plays the real game in a headless page. The foe is fixed for every
-// Pokémon: each of the other seven gets the same number of games, and half of them
+// Pokémon: each of the others gets the same number of games, and half of them
 // start with HEADS. The player always picks the move with the most PWR and clicks
 // the special as soon as it is ready. Damage, misses, the AI and turn order are the
 // real code; only the timers are compressed and motion is off.

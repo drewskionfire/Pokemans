@@ -310,7 +310,116 @@ window.POCKET_ART = {
       <path d="M 36 14 L 50 2 L 64 14 Z" fill="#b9c0c8" stroke="#4b4f57" stroke-width="2.6" stroke-linejoin="round"/>
       <path d="M 50 34 L 56 42 L 50 50 L 44 42 Z" fill="#8b9199" stroke="#4b4f57" stroke-width="2.2" stroke-linejoin="round"/>
       <ellipse cx="38" cy="90" rx="8" ry="5" fill="#9aa0a8" stroke="#4b4f57" stroke-width="2.4"/>
-      <ellipse cx="62" cy="90" rx="8" ry="5" fill="#9aa0a8" stroke="#4b4f57" stroke-width="2.4"/>`
+      <ellipse cx="62" cy="90" rx="8" ry="5" fill="#9aa0a8" stroke="#4b4f57" stroke-width="2.4"/>`,
+
+  // Vulpix, front view: a small fox with six curled tails, a cream face and muzzle.
+  vulpixFront: `
+      <path d="M 34 70 C 14 74 4 58 14 46 C 20 39 30 43 26 52" fill="none" stroke="#7a3a17" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 34 70 C 14 74 4 58 14 46 C 20 39 30 43 26 52" fill="none" stroke="#e8874a" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 66 70 C 86 74 96 58 86 46 C 80 39 70 43 74 52" fill="none" stroke="#7a3a17" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 66 70 C 86 74 96 58 86 46 C 80 39 70 43 74 52" fill="none" stroke="#e8874a" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 40 76 C 24 84 12 78 14 66" fill="none" stroke="#7a3a17" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 40 76 C 24 84 12 78 14 66" fill="none" stroke="#d9733c" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M 60 76 C 76 84 88 78 86 66" fill="none" stroke="#7a3a17" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 60 76 C 76 84 88 78 86 66" fill="none" stroke="#d9733c" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M 37 20 L 31 3 L 47 15 Z" fill="#d9733c" stroke="#7a3a17" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 63 20 L 69 3 L 53 15 Z" fill="#d9733c" stroke="#7a3a17" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 38 17 L 35 8 L 44 15 Z" fill="#f6dfc0"/>
+      <path d="M 62 17 L 65 8 L 56 15 Z" fill="#f6dfc0"/>
+      <ellipse cx="40" cy="85" rx="9" ry="5.5" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <ellipse cx="60" cy="85" rx="9" ry="5.5" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <ellipse cx="50" cy="67" rx="18" ry="17" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <ellipse cx="50" cy="71" rx="10" ry="11" fill="#f6dfc0" stroke="#c9a77c" stroke-width="2"/>
+      <circle cx="27" cy="62" r="7" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <circle cx="73" cy="62" r="7" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <circle cx="50" cy="33" r="20" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <path d="M 40 26 Q 50 20 60 26 Q 62 38 50 38 Q 38 38 40 26 Z" fill="#f6dfc0"/>
+      <ellipse cx="51" cy="41" rx="9" ry="6" fill="#f6dfc0" stroke="#c9a77c" stroke-width="2"/>
+      <ellipse cx="41" cy="32" rx="3.6" ry="4.8" fill="#5a2a12"/>
+      <circle cx="39.9" cy="30.2" r="1.4" fill="#ffffff"/>
+      <ellipse cx="59" cy="32" rx="3.6" ry="4.8" fill="#5a2a12"/>
+      <circle cx="57.9" cy="30.2" r="1.4" fill="#ffffff"/>
+      <circle cx="51" cy="38" r="2.2" fill="#3a2418"/>
+      <path d="M 47 45 Q 51 48 55 45" fill="none" stroke="#7a3a17" stroke-width="2.2" stroke-linecap="round"/>`,
+
+  // Vulpix, back view: the six tails fill the frame and the head shows the ears.
+  vulpixBack: `
+      <path d="M 34 66 C 12 66 4 48 16 38 C 24 32 32 40 26 48" fill="none" stroke="#7a3a17" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 34 66 C 12 66 4 48 16 38 C 24 32 32 40 26 48" fill="none" stroke="#e8874a" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 66 66 C 88 66 96 48 84 38 C 76 32 68 40 74 48" fill="none" stroke="#7a3a17" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 66 66 C 88 66 96 48 84 38 C 76 32 68 40 74 48" fill="none" stroke="#e8874a" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 30 90 C 10 90 6 74 20 68" fill="none" stroke="#7a3a17" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 30 90 C 10 90 6 74 20 68" fill="none" stroke="#d9733c" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M 70 90 C 90 90 94 74 80 68" fill="none" stroke="#7a3a17" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 70 90 C 90 90 94 74 80 68" fill="none" stroke="#d9733c" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M 37 20 L 31 3 L 47 15 Z" fill="#d9733c" stroke="#7a3a17" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 63 20 L 69 3 L 53 15 Z" fill="#d9733c" stroke="#7a3a17" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="85" rx="9" ry="5.5" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <ellipse cx="60" cy="85" rx="9" ry="5.5" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <ellipse cx="50" cy="66" rx="19" ry="18" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <circle cx="26" cy="62" r="7" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <circle cx="74" cy="62" r="7" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>
+      <circle cx="50" cy="32" r="20" fill="#d9733c" stroke="#7a3a17" stroke-width="3"/>`,
+
+  // Oddish, front view: a round blue body under a fan of green leaves.
+  oddishFront: `
+      <path d="M 50 46 C 34 44 26 30 30 16 C 38 20 46 30 50 46 Z" fill="#5aa34a" stroke="#2f6b28" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 50 46 C 66 44 74 30 70 16 C 62 20 54 30 50 46 Z" fill="#5aa34a" stroke="#2f6b28" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 50 46 C 44 32 46 16 54 4 C 60 16 58 32 50 46 Z" fill="#6cbb58" stroke="#2f6b28" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 50 46 L 50 20" fill="none" stroke="#3f8a34" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="34" cy="86" rx="10" ry="5.5" fill="#5b6fbf" stroke="#2f3d75" stroke-width="3"/>
+      <ellipse cx="66" cy="86" rx="10" ry="5.5" fill="#5b6fbf" stroke="#2f3d75" stroke-width="3"/>
+      <circle cx="50" cy="66" r="23" fill="#5b6fbf" stroke="#2f3d75" stroke-width="3"/>
+      <circle cx="39" cy="62" r="3.4" fill="#42518f"/>
+      <circle cx="61" cy="62" r="3.4" fill="#42518f"/>
+      <ellipse cx="40" cy="58" rx="4.6" ry="5.6" fill="#c8342f"/>
+      <circle cx="38.7" cy="56" r="1.5" fill="#ffffff"/>
+      <ellipse cx="60" cy="58" rx="4.6" ry="5.6" fill="#c8342f"/>
+      <circle cx="58.7" cy="56" r="1.5" fill="#ffffff"/>
+      <path d="M 45 68 Q 50 72 55 68" fill="none" stroke="#2f3d75" stroke-width="2.4" stroke-linecap="round"/>`,
+
+  // Oddish, back view: the leaves and the round back, no face.
+  oddishBack: `
+      <path d="M 50 46 C 34 44 26 30 30 16 C 38 20 46 30 50 46 Z" fill="#5aa34a" stroke="#2f6b28" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 50 46 C 66 44 74 30 70 16 C 62 20 54 30 50 46 Z" fill="#5aa34a" stroke="#2f6b28" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 50 46 C 44 32 46 16 54 4 C 60 16 58 32 50 46 Z" fill="#6cbb58" stroke="#2f6b28" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="34" cy="86" rx="10" ry="5.5" fill="#5b6fbf" stroke="#2f3d75" stroke-width="3"/>
+      <ellipse cx="66" cy="86" rx="10" ry="5.5" fill="#5b6fbf" stroke="#2f3d75" stroke-width="3"/>
+      <circle cx="50" cy="66" r="23" fill="#5b6fbf" stroke="#2f3d75" stroke-width="3"/>
+      <path d="M 39 60 Q 50 68 61 60" fill="none" stroke="#42518f" stroke-width="2.4" stroke-linecap="round"/>`,
+
+  // Psyduck, front view: a yellow duck with three hairs, a flat stare and a pale beak.
+  psyduckFront: `
+      <path d="M 42 18 Q 40 4 50 2" fill="none" stroke="#b98f18" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 50 17 Q 52 3 60 6" fill="none" stroke="#b98f18" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 44 22 Q 34 16 28 22" fill="none" stroke="#b98f18" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 30 88 l -10 8 h 20 z M 70 88 l 10 8 h -20 z" fill="#e0b83a" stroke="#b98f18" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="86" rx="11" ry="6" fill="#f4cf4a" stroke="#b98f18" stroke-width="3"/>
+      <ellipse cx="60" cy="86" rx="11" ry="6" fill="#f4cf4a" stroke="#b98f18" stroke-width="3"/>
+      <ellipse cx="50" cy="67" rx="19" ry="17" fill="#f4cf4a" stroke="#b98f18" stroke-width="3"/>
+      <ellipse cx="50" cy="71" rx="10" ry="10" fill="#fbe9a8" stroke="#d8bc60" stroke-width="2"/>
+      <ellipse cx="24" cy="55" rx="7" ry="9" fill="#f4cf4a" stroke="#b98f18" stroke-width="3" transform="rotate(-20 24 55)"/>
+      <ellipse cx="76" cy="55" rx="7" ry="9" fill="#f4cf4a" stroke="#b98f18" stroke-width="3" transform="rotate(20 76 55)"/>
+      <circle cx="50" cy="34" r="21" fill="#f4cf4a" stroke="#b98f18" stroke-width="3"/>
+      <ellipse cx="41" cy="32" rx="3.2" ry="3.4" fill="#20202a"/>
+      <ellipse cx="59" cy="32" rx="3.2" ry="3.4" fill="#20202a"/>
+      <ellipse cx="50" cy="41" rx="10" ry="5.4" fill="#efe1bb" stroke="#b9a06a" stroke-width="2"/>
+      <path d="M 41 41 Q 50 45 59 41" fill="none" stroke="#b9a06a" stroke-width="1.8" stroke-linecap="round"/>`,
+
+  // Psyduck, back view: the round yellow back, the hairs and a small tail.
+  psyduckBack: `
+      <path d="M 42 18 Q 40 4 50 2" fill="none" stroke="#b98f18" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 50 17 Q 52 3 60 6" fill="none" stroke="#b98f18" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 44 22 Q 34 16 28 22" fill="none" stroke="#b98f18" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 30 88 l -10 8 h 20 z M 70 88 l 10 8 h -20 z" fill="#e0b83a" stroke="#b98f18" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 50 78 q 14 6 8 14 q -8 2 -8 -14 Z" fill="#e0b83a" stroke="#b98f18" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="86" rx="11" ry="6" fill="#f4cf4a" stroke="#b98f18" stroke-width="3"/>
+      <ellipse cx="60" cy="86" rx="11" ry="6" fill="#f4cf4a" stroke="#b98f18" stroke-width="3"/>
+      <ellipse cx="50" cy="67" rx="19" ry="17" fill="#f4cf4a" stroke="#b98f18" stroke-width="3"/>
+      <ellipse cx="24" cy="55" rx="7" ry="9" fill="#f4cf4a" stroke="#b98f18" stroke-width="3" transform="rotate(-20 24 55)"/>
+      <ellipse cx="76" cy="55" rx="7" ry="9" fill="#f4cf4a" stroke="#b98f18" stroke-width="3" transform="rotate(20 76 55)"/>
+      <circle cx="50" cy="34" r="21" fill="#f4cf4a" stroke="#b98f18" stroke-width="3"/>
+      <path d="M 43 44 q 7 5 14 0" fill="none" stroke="#d8bc60" stroke-width="2.2" stroke-linecap="round"/>`
 };
 
 // The foe faces the player, so its Mega Blastoise needs a front view. It follows the
