@@ -1050,6 +1050,59 @@ button {
   white-space: normal;
 }
 
+/* Eleven cards: four rows of three, and the last row of two sits in the middle
+   track. The cards are smaller so the heading and the type chain stay in view. */
+.pick-grid-eleven {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.pick-grid-eleven .pick-card {
+  grid-column: span 2;
+  padding: 8px 5px;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.pick-grid-eleven .pick-card:nth-child(10) {
+  grid-column: 2 / span 2;
+}
+
+.pick-grid-eleven .pick-card:nth-child(11) {
+  grid-column: 4 / span 2;
+}
+
+.pick-grid-eleven .pick-portrait {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+}
+
+.pick-grid-eleven .pick-name {
+  font-size: 0.76rem;
+}
+
+.pick-grid-eleven .type-pill {
+  font-size: 0.52rem;
+  padding: 1px 4px;
+  white-space: normal;
+}
+
+/* Short screens: the eleven-card grid takes four rows, so the heading line is
+   smaller and the tip text is off. The chain line stays. */
+@media (max-height: 720px) {
+  #select-screen.select-eleven { gap: 8px; padding: 10px 12px; }
+  #select-screen.select-eleven .select-header { padding-bottom: 6px; }
+  #select-screen.select-eleven .select-header h1 { font-size: 0.8rem; margin-bottom: 4px; }
+  #select-screen.select-eleven .select-header p { display: none; }
+  .pick-grid-eleven { gap: 6px; }
+  .pick-grid-eleven .pick-card { padding: 5px 4px; gap: 3px; }
+  .pick-grid-eleven .pick-portrait { width: 40px; height: 40px; border-radius: 10px; }
+  .pick-grid-eleven .pick-name { font-size: 0.64rem; }
+  .pick-grid-eleven .type-pill { font-size: 0.46rem; padding: 1px 3px; }
+  #select-screen.select-eleven .select-footer-note { font-size: 0.58rem; line-height: 1.3; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
