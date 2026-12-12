@@ -563,8 +563,9 @@
     dom.battle.classList.remove('hidden');
   }
 
-  function renderPicker() {
-    dom.grid.innerHTML = '';
+  // The card sizes live in one place in the CSS. These classes choose them, and
+  // the resize listener runs this again when the window changes height.
+  function applyGridClasses() {
     const list = Object.values(ROSTER);
     // Five or six cards sit three to a row with smaller cards. With five, the
     // last two are centered in the second row.
@@ -572,10 +573,24 @@
     dom.grid.classList.toggle('pick-grid-five', list.length === 5);
     dom.grid.classList.toggle('pick-grid-seven', list.length === 7);
     dom.grid.classList.toggle('pick-grid-eight', list.length === 8);
-    // Eleven or more cards take four rows of three, with smaller cards. Eleven
-    // leaves a last row of two, and the rule centers that row.
-    dom.grid.classList.toggle('pick-grid-compact', list.length >= 11);
-    dom.select.classList.toggle('select-compact', list.length >= 11);
+    // Eleven or more cards take rows of three, with smaller cards. A short last
+    // row is centered.
+    const compact = list.length >= 11;
+    const rows = Math.ceil(list.length / 3);
+    // A short window, or five or more rows, needs the small cards as well.
+    const dense = compact && (rows >= 5 || window.innerHeight <= 720);
+    dom.grid.classList.toggle('pick-grid-compact', compact);
+    dom.select.classList.toggle('select-compact', compact);
+    dom.grid.classList.toggle('pick-grid-dense', dense);
+    dom.select.classList.toggle('select-dense', dense);
+  }
+
+  window.addEventListener('resize', applyGridClasses);
+
+  function renderPicker() {
+    dom.grid.innerHTML = '';
+    const list = Object.values(ROSTER);
+    applyGridClasses();
     list.forEach(function (mon) {
       const weak = weakNames(mon.type);
       const res = resistNames(mon.type);

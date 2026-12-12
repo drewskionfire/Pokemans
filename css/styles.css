@@ -1083,20 +1083,19 @@ button {
   white-space: normal;
 }
 
-/* Short screens: the compact grid takes four or more rows, so the heading line
-   is smaller and the tip text is off. The chain line stays. */
-@media (max-height: 720px) {
-  #select-screen.select-compact { gap: 8px; padding: 10px 12px; }
-  #select-screen.select-compact .select-header { padding-bottom: 6px; }
-  #select-screen.select-compact .select-header h1 { font-size: 0.8rem; margin-bottom: 4px; }
-  #select-screen.select-compact .select-header p { display: none; }
-  .pick-grid-compact { gap: 6px; }
-  .pick-grid-compact .pick-card { flex-basis: calc((100% - 12px) / 3); padding: 5px 4px; gap: 3px; }
-  .pick-grid-compact .pick-portrait { width: 40px; height: 40px; border-radius: 10px; }
-  .pick-grid-compact .pick-name { font-size: 0.64rem; }
-  .pick-grid-compact .type-pill { font-size: 0.46rem; padding: 1px 3px; }
-  #select-screen.select-compact .select-footer-note { font-size: 0.58rem; line-height: 1.3; }
-}
+/* Short windows, or five or more rows, need smaller cards so the heading and
+   the type chain line stay in view. game.js adds these classes for a window of
+   720 px or less, and for thirteen or more cards at any height. */
+#select-screen.select-dense { gap: 8px; padding: 10px 12px; }
+#select-screen.select-dense .select-header { padding-bottom: 6px; }
+#select-screen.select-dense .select-header h1 { font-size: 0.8rem; margin-bottom: 4px; }
+#select-screen.select-dense .select-header p { display: none; }
+.pick-grid-dense { gap: 6px; }
+.pick-grid-dense .pick-card { flex-basis: calc((100% - 12px) / 3); padding: 5px 4px; gap: 3px; }
+.pick-grid-dense .pick-portrait { width: 40px; height: 40px; border-radius: 10px; }
+.pick-grid-dense .pick-name { font-size: 0.64rem; }
+.pick-grid-dense .type-pill { font-size: 0.46rem; padding: 1px 3px; white-space: normal; }
+#select-screen.select-dense .select-footer-note { font-size: 0.58rem; line-height: 1.3; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
