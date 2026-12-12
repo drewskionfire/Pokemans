@@ -572,9 +572,10 @@
     dom.grid.classList.toggle('pick-grid-five', list.length === 5);
     dom.grid.classList.toggle('pick-grid-seven', list.length === 7);
     dom.grid.classList.toggle('pick-grid-eight', list.length === 8);
-    // Eleven cards take four rows of three, and the last row of two is centered.
-    dom.grid.classList.toggle('pick-grid-eleven', list.length === 11);
-    dom.select.classList.toggle('select-eleven', list.length === 11);
+    // Eleven or more cards take four rows of three, with smaller cards. Eleven
+    // leaves a last row of two, and the rule centers that row.
+    dom.grid.classList.toggle('pick-grid-compact', list.length >= 11);
+    dom.select.classList.toggle('select-compact', list.length >= 11);
     list.forEach(function (mon) {
       const weak = weakNames(mon.type);
       const res = resistNames(mon.type);
