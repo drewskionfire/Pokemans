@@ -1,6 +1,7 @@
 'use strict';
 
-/* Character art. Each entry is the inner markup of a 100x100 SVG. */
+/* Character art. Each entry is the inner markup of a 100x100 SVG, and the
+   viewBox for each one is in POCKET_ART_BOX at the end of this file. */
 window.POCKET_ART = {
   charmanderFront: `
       <path d="M 37 76 Q 18 78 10 64 Q 26 57 38 63 Z" fill="#e8722a" stroke="#8d3f12" stroke-width="3" stroke-linejoin="round"/>
@@ -479,3 +480,34 @@ window.POCKET_ART.megaBlastoiseFront =
   '<path d="M 30 40 q 12 -5 24 0" fill="none" stroke="#15618f" stroke-width="2.4" stroke-linecap="round"/>' +
   '<path d="M 33 44 q 9 -3 18 0 q -3 10 -9 10 q -6 0 -9 -10 Z" fill="#7a1f28" stroke="#15618f" stroke-width="2.2" stroke-linejoin="round"/>' +
   '<path d="M 38 50 q 4 3 8 0 q -4 6 -8 0 Z" fill="#e0526a"/>';
+
+/* The visible body of each drawing, as a square viewBox measured from a
+   600 px render. The box holds the longest side of the body plus the same
+   one-pixel pad as the cut files, so a drawing fills its box the way a cut
+   file fills its own. */
+window.POCKET_ART_BOX = {
+  bulbasaurFront: '3.04 -0.96 93.92 93.92',
+  bulbasaurBack: '5.34 3.59 89.32 89.32',
+  charmanderFront: '2.65 8.65 83.20 83.20',
+  charmanderBack: '19.90 8.65 83.20 83.20',
+  squirtleFront: '2.07 8.65 83.20 83.20',
+  squirtleBack: '19.48 8.65 83.20 83.20',
+  megaBlastoiseFront: '-1.04 -0.38 102.08 102.08',
+  megaBlastoiseBack: '-1.04 2.21 102.08 102.08',
+  machopFront: '8.40 8.65 83.20 83.20',
+  machopBack: '8.40 8.65 83.20 83.20',
+  mewFront: '9.08 2.91 90.51 90.51',
+  mewBack: '0.41 2.91 90.51 90.51',
+  pikachuFront: '11.55 -0.95 92.90 92.90',
+  pikachuBack: '-4.45 -0.95 92.90 92.90',
+  tyranitarFront: '4.83 3.58 90.34 90.34',
+  tyranitarBack: '4.83 3.58 90.34 90.34',
+  steelixFront: '-0.34 -0.34 98.68 98.68',
+  steelixBack: '2.66 -0.34 98.68 98.68',
+  vulpixFront: '3.81 0.56 92.39 92.39',
+  vulpixBack: '2.53 0.53 94.94 94.94',
+  oddishFront: '3.81 1.56 92.39 92.39',
+  oddishBack: '3.81 1.56 92.39 92.39',
+  psyduckFront: '0.32 -1.01 99.36 99.36',
+  psyduckBack: '0.32 -1.01 99.36 99.36',
+};

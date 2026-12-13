@@ -371,11 +371,16 @@
      SPRITE ART (cut PNGs, and inline SVG as the fallback)
      ========================================================= */
   const ART = window.POCKET_ART;
+  // Each drawing carries a viewBox trimmed to its visible body, so the body
+  // fills the box the way a cut file fills its own.
+  const ART_BOX = window.POCKET_ART_BOX || {};
 
   function spriteSvg(id, perspective, extraClass) {
-    const art = ART[id + (perspective === 'back' ? 'Back' : 'Front')];
+    const key = id + (perspective === 'back' ? 'Back' : 'Front');
+    const art = ART[key];
+    const box = ART_BOX[key] || '0 0 100 100';
     const cls = extraClass ? ' class="' + extraClass + '"' : '';
-    return '<svg' + cls + ' viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + art + '</svg>';
+    return '<svg' + cls + ' viewBox="' + box + '" aria-hidden="true" focusable="false">' + art + '</svg>';
   }
 
   /* =========================================================
