@@ -55,9 +55,13 @@ The priority marks are my reading, not a promise.
 ## Abilities and items
 
 - **One ability per Pokémon.** Data: `docs/reference/abilities.md`. Why: your note that
-  abilities give more chances to balance. Start with the "easy fits" table. Priority: high.
+  abilities give more chances to balance. Start with the "easy fits" table. Priority: done,
+  one per Pokémon in `js/game.js` (`ABILITIES`). The field needs another tuning pass; see
+  the abilities section of `docs/CHECKLIST.md`.
 - **One held item per Pokémon** (Leftovers heals, Focus Band survives one hit, Choice Band
-  adds damage but locks the move). Why: same reason as abilities. Priority: high.
+  adds damage but locks the move). Why: same reason as abilities. Priority: partly done:
+  Leftovers and Sitrus Berry are in `js/game.js` (`ITEMS`); the one-use saves were measured
+  and taken out, and Choice Band is still open.
 - **Buff and debuff moves that work like items** (+ATK for the battle). Priority: medium.
 
 ## Flow and feel

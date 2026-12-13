@@ -2274,3 +2274,30 @@ Damage, AI choice and turn order are the real code.
       who can land a weakness hit on Squirtle.
 - [x] Picker made to take five cards: three in the first row, two in the middle of the
       second row.
+
+## Abilities and held items
+
+- [x] One ability and one held item per Pokémon. The card shows the ability name, the
+      battle HUD shows the ability and the item, and the log names every effect that fires.
+      The rules that stayed: Blaze, Torrent and Overgrow add 10 to their own type under 30%
+      HP; Flash Fire adds 10 to Fire moves after the holder takes a Fire hit; Heatproof
+      takes 10 off an incoming Fire hit; Analytic adds 5 when the attack goes second;
+      Leftovers heals 5 at the end of each turn; Sitrus Berry heals 25 once, under half HP.
+      Kits: Charmander Blaze/Berry, Squirtle Torrent/Leftovers, Machop Analytic/Berry, Mew
+      Analytic/Leftovers, Pikachu Analytic/Berry, Bulbasaur Overgrow/Berry, Tyranitar
+      Heatproof/Leftovers, Steelix Heatproof/Leftovers, Vulpix Flash Fire/Berry, Oddish
+      Overgrow/Berry, Psyduck Torrent/Leftovers.
+- [x] The first field run tried the one-use saves too (Sturdy, Focus Band: survive the
+      knockout hit on 1 HP), Sitrus Berry at 50, and No Guard on Machop. Seed 20261210 read
+      31.7% (Oddish) to 68.1% (Steelix): a spread of 36.4 points, against about 4 before the
+      kits. One more turn on a five-hit body decides a pair on its own, and a 94% move that
+      always lands is a whole hit over four turns, which is the warning at the end of
+      `docs/reference/abilities.md`. All four are out.
+- [ ] After the cut the same seed reads 40.8% (Vulpix) to 56.5% (Mew), a spread of 15.7
+      points. That is better than 36.4 but still far from the 4.3 the field held before the
+      kits, so the field needs another pass: the low three are Vulpix, Tyranitar and
+      Steelix and the high three are Mew, Psyduck and Machop.
+- [ ] Three abilities stand in for a real one that needs a system we do not have: Mew,
+      Pikachu and Machop carry Analytic (Synchronize, Static and Guts need status), and
+      Tyranitar and Steelix carry Heatproof (Sand Stream and Sturdy need weather or a
+      one-use save that is too strong here).

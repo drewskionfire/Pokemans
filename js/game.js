@@ -44,6 +44,39 @@
   // Steel takes 2× from Fire and from Fighting, so Steelix takes both weakness hits.
   const EXTRA_WEAK_TO = { Metal: ['Fighting'] };
 
+  /* =========================================================
+     ABILITIES AND HELD ITEMS
+     ========================================================= */
+  // One ability and one held item per Pokémon, from the easy half of the table in
+  // docs/reference/abilities.md. Every effect is one number, so it lands near the
+  // size of the +10 weakness bonus: about one hit in a five-hit fight. Three
+  // abilities stand in for a real one that needs a system we do not have (status,
+  // weather, stat stages), and the log names what fired, so the screen never hides
+  // a rule.
+  //
+  // The one-use saves (Sturdy, Focus Band) are NOT here. The first field run put
+  // them in and the spread went from about 4 points to 36: one more turn on a
+  // five-hit body decides a pair on its own, which is the warning at the end of
+  // docs/reference/abilities.md. No Guard went for the same reason, because a 94%
+  // move that always lands is a whole hit over four turns.
+  const ABILITIES = {
+    blaze: { name: 'Blaze', text: 'Fire moves +10 under 30% HP', boost: { type: 'Fire', amount: 10, lowHp: true } },
+    torrent: { name: 'Torrent', text: 'Water moves +10 under 30% HP', boost: { type: 'Water', amount: 10, lowHp: true } },
+    overgrow: { name: 'Overgrow', text: 'Grass moves +10 under 30% HP', boost: { type: 'Grass', amount: 10, lowHp: true } },
+    flashFire: { name: 'Flash Fire', text: 'Fire moves +10 after a Fire hit', boost: { type: 'Fire', amount: 10, afterFire: true } },
+    heatproof: { name: 'Heatproof', text: 'Takes 10 less from Fire', cut: { type: 'Fire', amount: 10 } },
+    analytic: { name: 'Analytic', text: '+5 DMG when it moves second', second: 5 }
+  };
+
+  // Leftovers heals every turn. The berry fires once, under half HP.
+  const ITEMS = {
+    leftovers: { name: 'Leftovers', text: 'Heals 5 HP each turn', heal: 5 },
+    sitrus: { name: 'Sitrus Berry', text: 'Heals 25 HP once, under half HP', heal: 25, below: 0.5 }
+  };
+
+  // The "in a pinch" trio and Flash Fire check this share of the bar.
+  const LOW_HP = 0.3;
+
   // Each type is weak to the next one in the Pocket type chain.
   const WEAKNESS_TO = {
     Grass: 'Fire',
@@ -64,6 +97,8 @@
       dex: 4,
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff4e6, #ffd3a1)',
+      ability: 'blaze',
+      item: 'sitrus',
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
       // stat change cannot flip a pair by one hit.
       // ATK 30 -> 29 makes his best move 59, so five hits are 295 against a 290 HP
@@ -87,6 +122,8 @@
       artMargin: true,
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
+      ability: 'torrent',
+      item: 'leftovers',
       // HP 242, not the 290 of the other six. The special always strikes first, so it
       // always wins the turn that decides a five-hit race: at 290 HP he won 75.3% of his
       // games, at 245 HP 59.5%, at 240 HP 46.0%. 242 is the midpoint. HP is a steep lever
@@ -134,6 +171,10 @@
       dex: 66,
       type: 'Fighting',
       portraitBg: 'linear-gradient(145deg, #eef2f8, #b3bfd3)',
+      // A stand-in for Guts, which needs a status condition. No Guard was tried first
+      // and it is far too strong here: see the note on ABILITIES.
+      ability: 'analytic',
+      item: 'sitrus',
       // Has no Psychic move, so he can never land a weakness hit. He has
       // good bulk, but no more than the starters, or he wins by stats alone.
       // ATK 28 and ATK 29 both give +10 DMG, so ATK 28 -> 30 is the next real step:
@@ -156,6 +197,9 @@
       dex: 151,
       type: 'Psychic',
       portraitBg: 'linear-gradient(145deg, #fff0f6, #f4b6d0)',
+      // Analytic is a stand-in: Mew's real Synchronize needs status conditions.
+      ability: 'analytic',
+      item: 'leftovers',
       // The only one who can hit Machop's weakness. He had the lowest win
       // rate, so Psychic is a little more accurate (88% -> 95%).
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
@@ -194,6 +238,9 @@
       dex: 25,
       type: 'Lightning',
       portraitBg: 'linear-gradient(145deg, #fffbe6, #ffe083)',
+      // Analytic is a stand-in: Static needs paralysis, which we do not have yet.
+      ability: 'analytic',
+      item: 'sitrus',
       // The first Lightning Pokémon. He gets the weakness hit on Water, so Squirtle
       // takes one at last. Machop gets the weakness hit on him.
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
@@ -222,6 +269,8 @@
       artMargin: true,
       type: 'Grass',
       portraitBg: 'linear-gradient(145deg, #effaf1, #a9e3c4)',
+      ability: 'overgrow',
+      item: 'sitrus',
       // The first Grass Pokémon. Grass is weak to Fire, so Charmander lands the
       // weakness hit on him. No Pokémon is weak to Grass yet (Darkness is next in the
       // chain), so he lands no weakness hit, like Machop.
@@ -244,6 +293,10 @@
       dex: 248,
       type: 'Darkness',
       portraitBg: 'linear-gradient(145deg, #eef7ee, #9ec9a4)',
+      // Heatproof is a stand-in: his real Sand Stream needs weather. It also fits
+      // the body, because Fire is the type that hurts him most.
+      ability: 'heatproof',
+      item: 'leftovers',
       // The first Darkness Pokémon. Darkness is weak to Grass, so Bulbasaur lands
       // the weakness hit on him. His own Darkness moves land it on Mew, the only
       // Psychic Pokémon.
@@ -291,6 +344,11 @@
       artMargin: true,
       type: 'Metal',
       portraitBg: 'linear-gradient(145deg, #eef1f4, #9aa3ad)',
+      // Sturdy was tried first and it is too strong on a 320 HP wall: the extra turn
+      // took him to 68.1%. Heatproof is the smaller lever, and a Steel body that
+      // shrugs off Fire fits the type.
+      ability: 'heatproof',
+      item: 'leftovers',
       maxHp: 320,
       attack: 24,
       moves: [
@@ -313,6 +371,8 @@
       dex: 37,
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff2e4, #f2b489)',
+      ability: 'flashFire',
+      item: 'sitrus',
       maxHp: 290,
       attack: 29,
       moves: [
@@ -333,6 +393,8 @@
       dex: 43,
       type: 'Grass',
       portraitBg: 'linear-gradient(145deg, #eef4ff, #a9b5e8)',
+      ability: 'overgrow',
+      item: 'sitrus',
       maxHp: 290,
       attack: 28,
       moves: [
@@ -356,6 +418,8 @@
       dex: 54,
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #fffbe8, #f6d76a)',
+      ability: 'torrent',
+      item: 'leftovers',
       maxHp: 290,
       attack: 24,
       moves: [
@@ -441,7 +505,69 @@
   }
 
   function makeFighter(base, role) {
-    return Object.assign({}, base, { currentHp: base.maxHp, role: role });
+    return Object.assign({}, base, {
+      currentHp: base.maxHp,
+      role: role,
+      // The berry flag and the Flash Fire charge start fresh every battle.
+      itemUsed: false,
+      flashFire: false
+    });
+  }
+
+  function abilityOf(fighter) {
+    return fighter && fighter.ability ? ABILITIES[fighter.ability] || null : null;
+  }
+
+  function itemOf(fighter) {
+    return fighter && fighter.item ? ITEMS[fighter.item] || null : null;
+  }
+
+  // The kit line the HUD and the log show: the ability, then the held item.
+  function kitText(fighter) {
+    const ab = abilityOf(fighter);
+    const it = itemOf(fighter);
+    return (ab ? ab.name : '—') + ' · ' + (it ? it.name : '—');
+  }
+
+  // A damage bonus from the attacker's ability: the "in a pinch" trio at low HP,
+  // Flash Fire after a Fire hit, and Analytic when the attack goes second.
+  function abilityBoost(attacker, move, second) {
+    const ab = abilityOf(attacker);
+    if (!ab) return 0;
+    const b = ab.boost;
+    if (b && b.type === move.type) {
+      if (b.lowHp && attacker.currentHp <= attacker.maxHp * LOW_HP) return b.amount;
+      if (b.afterFire && attacker.flashFire) return b.amount;
+    }
+    if (ab.second && second) return ab.second;
+    return 0;
+  }
+
+  function abilityCut(defender, move) {
+    const ab = abilityOf(defender);
+    return ab && ab.cut && ab.cut.type === move.type ? ab.cut.amount : 0;
+  }
+
+  // No Guard on either side makes every move land, so the aim check is skipped
+  // for both sides, the way the real ability works.
+  function effectiveAccuracy(attacker, defender, move) {
+    const a = abilityOf(attacker);
+    const d = abilityOf(defender);
+    if ((a && a.noGuard) || (d && d.noGuard)) return 1;
+    return move.accuracy;
+  }
+
+  // The Sitrus Berry: one heal, once the holder drops to half its bar.
+  function berryCheck(defender, lines) {
+    const it = itemOf(defender);
+    if (!it || !it.heal || !it.below || defender.itemUsed) return;
+    if (defender.currentHp <= 0 || defender.currentHp > defender.maxHp * it.below) return;
+
+    defender.itemUsed = true;
+    const heal = Math.min(it.heal, defender.maxHp - defender.currentHp);
+    defender.currentHp += heal;
+    renderHP(defender.role);
+    lines.push({ text: it.name + '! ' + defender.name + ' restores ' + heal + ' HP.', kind: 'item' });
   }
 
   function firstMover() {
@@ -493,23 +619,29 @@
     return String(Math.round(accuracy * 1000) / 10);
   }
 
-  function resolveDamage(attacker, defender, move) {
+  function resolveDamage(attacker, defender, move, second) {
     const bonus = weaknessBonus(defender, move);
     const cut = resistCut(defender, move);
+    const boost = abilityBoost(attacker, move, second);
+    const guard = abilityCut(defender, move);
     const base = move.power + Math.round(attacker.attack * 0.35);
     const scaled = Math.round(base * (0.92 + Math.random() * 0.16));
     return {
-      total: Math.max(1, scaled + bonus - cut),
+      total: Math.max(1, scaled + bonus + boost - cut - guard),
       scaled: scaled,
       bonus: bonus,
+      boost: boost,
+      guard: guard,
       weaknessHit: bonus > 0,
       resistHit: cut > 0
     };
   }
 
-  // Average damage, used by the AI to spot a knockout.
+  // Average damage, used by the AI to spot a knockout. The abilities that depend
+  // on the turn order are left out: the AI reads the body, not the luck.
   function estimateDamage(attacker, defender, move) {
-    const raw = move.power + attacker.attack * 0.35 + weaknessBonus(defender, move) - resistCut(defender, move);
+    const raw = move.power + attacker.attack * 0.35 + weaknessBonus(defender, move) -
+      resistCut(defender, move) + abilityBoost(attacker, move, false) - abilityCut(defender, move);
     return Math.round(Math.max(1, raw));
   }
 
@@ -630,11 +762,17 @@
           '<img class="pick-art' + margin + '" data-side="F" src="' + artPath(mon) + '" alt="" width="48" height="48" />' +
         '</span>' +
         '<span class="pick-name">' + mon.name + '</span>' +
-        '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>';
-      // The card shows the name and the type only, so more cards fit. The rest of
-      // the detail stays in the aria-label below.
+        '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>' +
+        '<span class="pick-kit">' + (abilityOf(mon) ? abilityOf(mon).name : '—') + '</span>';
+      // The card shows the name, the type and the ability name only, so more cards
+      // fit. The rest of the detail stays in the aria-label below.
       artFallback(btn, mon);
-      btn.setAttribute('aria-label', 'Choose ' + mon.name + ', ' + mon.type + ' type, ' + mon.maxHp + ' HP, weak to ' + weak + ', takes less damage from ' + res);
+      const ab = abilityOf(mon);
+      const it = itemOf(mon);
+      btn.setAttribute('aria-label', 'Choose ' + mon.name + ', ' + mon.type + ' type, ' + mon.maxHp +
+        ' HP, weak to ' + weak + ', takes less damage from ' + res +
+        (ab ? ', ability ' + ab.name + ': ' + ab.text : '') +
+        (it ? ', holds ' + it.name + ': ' + it.text : ''));
       btn.addEventListener('click', function () { startBattle(mon.id); });
       dom.grid.appendChild(btn);
     });
@@ -660,6 +798,10 @@
     renderMoves();
     setMovesDisabled(true);
     addLog([{ text: state.player.name + ' faces ' + state.target.name + '.', kind: 'hit' }]);
+    addLog([
+      { text: state.player.name + ': ' + kitText(state.player) + '.', kind: 'ability' },
+      { text: state.target.name + ': ' + kitText(state.target) + '.', kind: 'ability' }
+    ]);
 
     openCoinFlip();
   }
@@ -767,19 +909,24 @@
     setMovesDisabled(true);
 
     const sequence = orderMoves(playerMove, pickTargetMove());
+    let stepIndex = 0;
 
     for (const step of sequence) {
       const attacker = state[step.role];
       const defender = state[otherRole(step.role)];
+      const second = stepIndex === 1;
+      stepIndex += 1;
 
       if (step.move.special) await performSpecial(attacker, defender);
-      else await performAttack(attacker, defender, step.move);
+      else await performAttack(attacker, defender, step.move, second);
 
       if (defender.currentHp <= 0) {
         endBattle(attacker, defender);
         return;
       }
     }
+
+    await endOfTurnItems();
 
     state.turn += 1;
     state.busy = false;
@@ -789,7 +936,29 @@
     addLog([{ text: '— Turn ' + state.turn + ' —', kind: 'turn' }]);
   }
 
-  async function performAttack(attacker, defender, move) {
+  // Leftovers works on both sides, once per turn, after the two moves. It fires
+  // only on a bar that is not full, so a healthy fighter gains nothing.
+  async function endOfTurnItems() {
+    const lines = [];
+
+    ['player', 'target'].forEach(function (role) {
+      const mon = state[role];
+      const it = itemOf(mon);
+      if (!mon || !it || !it.heal || it.below || mon.itemUsed) return;
+      if (mon.currentHp <= 0 || mon.currentHp >= mon.maxHp) return;
+
+      const heal = Math.min(it.heal, mon.maxHp - mon.currentHp);
+      mon.currentHp += heal;
+      renderHP(role);
+      lines.push({ text: it.name + ': ' + mon.name + ' restores ' + heal + ' HP.', kind: 'item' });
+    });
+
+    if (lines.length === 0) return;
+    addLog(lines);
+    await sleep(420);
+  }
+
+  async function performAttack(attacker, defender, move, second) {
     const atkEl = $(attacker.role + '-sprite');
     const defEl = $(defender.role + '-sprite');
     const lunge = attacker.role === 'player' ? 'lunge-player' : 'lunge-target';
@@ -799,14 +968,14 @@
     atkEl.classList.remove('lunge-player', 'lunge-target');
     await sleep(40);
 
-    const hit = Math.random() <= move.accuracy;
+    const hit = Math.random() <= effectiveAccuracy(attacker, defender, move);
     if (!hit) {
       addLog([{ text: attacker.name + ' used ' + move.name + ' — it missed!', kind: 'miss' }]);
       await sleep(650);
       return;
     }
 
-    const dmg = resolveDamage(attacker, defender, move);
+    const dmg = resolveDamage(attacker, defender, move, second);
     applyDamage(defender, dmg.total);
     defEl.classList.add('hit-flash');
 
@@ -817,6 +986,23 @@
     if (dmg.resistHit) {
       lines.push({ text: 'Resisted! −' + RESIST_CUT + ' (' + dmg.scaled + ' → ' + dmg.total + ')', kind: 'weak' });
     }
+    if (dmg.boost) {
+      const ab = abilityOf(attacker);
+      lines.push({ text: ab.name + '! +' + dmg.boost + ' DMG', kind: 'ability' });
+    }
+    if (dmg.guard) {
+      const ab = abilityOf(defender);
+      lines.push({ text: ab.name + '! −' + dmg.guard + ' DMG', kind: 'ability' });
+    }
+    // A Fire hit charges Flash Fire for the rest of the battle.
+    if (move.type === 'Fire' && defender.currentHp > 0) {
+      const dab = abilityOf(defender);
+      if (dab && dab.boost && dab.boost.afterFire && !defender.flashFire) {
+        defender.flashFire = true;
+        lines.push({ text: dab.name + '! ' + defender.name + ' powers up its Fire moves.', kind: 'ability' });
+      }
+    }
+    berryCheck(defender, lines);
     addLog(lines);
 
     await sleep(380);
@@ -993,6 +1179,7 @@
       typeEl.textContent = mon.type;
       typeEl.className = 'type-pill type-' + mon.type.toLowerCase();
       $(role + '-weakness').textContent = 'Weak: ' + weakNames(mon.type) + ' · Resists: ' + resistNames(mon.type);
+      $(role + '-kit').textContent = kitText(mon);
       orderEl.textContent = goesFirst ? '1ST' : '2ND';
       orderEl.className = goesFirst ? 'order-badge first-badge' : 'order-badge';
 

@@ -196,6 +196,20 @@ button {
   letter-spacing: 0.2px;
 }
 
+/* One line under the type pill, so the ability reads on the card. The full
+text of the ability and the held item stays in the card's label. */
+.pick-kit {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #9fb2e8;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .type-pill {
   font-size: 0.56rem;
   font-weight: 700;
@@ -321,6 +335,18 @@ button {
   font-size: 0.66rem;
   color: var(--text-muted);
   margin-bottom: 5px;
+}
+
+/* The ability and the held item, in one short line under the weakness line. */
+.hud-kit {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #9fb2e8;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .order-badge {
@@ -503,6 +529,8 @@ button {
 .log-turn { color: #8fa4e0; font-weight: 800; letter-spacing: 0.3px; margin-top: 5px; }
 .log-faint { color: #fca5a5; font-weight: 800; }
 .log-result { color: #ffffff; font-weight: 800; }
+.log-ability { color: #c4b5fd; font-weight: 700; }
+.log-item { color: #86efac; font-weight: 700; }
 
 /* =========================================================
    COMMANDS
