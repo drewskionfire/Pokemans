@@ -56,8 +56,10 @@ The priority marks are my reading, not a promise.
 
 - **One ability per Pokémon.** Data: `docs/reference/abilities.md`. Why: your note that
   abilities give more chances to balance. Start with the "easy fits" table. Priority: done,
-  one per Pokémon in `js/game.js` (`ABILITIES`). The field needs another tuning pass; see
-  the abilities section of `docs/CHECKLIST.md`.
+  one per Pokémon in `js/game.js` (`ABILITIES`). The field was tuned after the kits and
+  reads 47.6% to 52.0%, a spread of 4.4 points; see the abilities section of
+  `docs/CHECKLIST.md`. Flash Fire is in the table with no holder, because Vulpix moved to
+  Blaze.
 - **One held item per Pokémon** (Leftovers heals, Focus Band survives one hit, Choice Band
   adds damage but locks the move). Why: same reason as abilities. Priority: partly done:
   Leftovers and Sitrus Berry are in `js/game.js` (`ITEMS`); the one-use saves were measured

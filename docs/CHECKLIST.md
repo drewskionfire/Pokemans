@@ -2281,22 +2281,47 @@ Damage, AI choice and turn order are the real code.
       battle HUD shows the ability and the item, and the log names every effect that fires.
       The rules that stayed: Blaze, Torrent and Overgrow add 10 to their own type under 30%
       HP; Flash Fire adds 10 to Fire moves after the holder takes a Fire hit; Heatproof
-      takes 10 off an incoming Fire hit; Analytic adds 5 when the attack goes second;
+      takes 10 off an incoming Fire hit; Analytic adds 4 when the attack goes second;
       Leftovers heals 5 at the end of each turn; Sitrus Berry heals 25 once, under half HP.
       Kits: Charmander Blaze/Berry, Squirtle Torrent/Leftovers, Machop Analytic/Berry, Mew
-      Analytic/Leftovers, Pikachu Analytic/Berry, Bulbasaur Overgrow/Berry, Tyranitar
-      Heatproof/Leftovers, Steelix Heatproof/Leftovers, Vulpix Flash Fire/Berry, Oddish
-      Overgrow/Berry, Psyduck Torrent/Leftovers.
+      Analytic/Berry, Pikachu Analytic/Berry, Bulbasaur Overgrow/Berry, Tyranitar
+      Heatproof/Leftovers, Steelix Heatproof/Leftovers, Vulpix Blaze/Berry, Oddish
+      Overgrow/Berry, Psyduck Torrent/Leftovers. Flash Fire is still in the table but no
+      Pokémon carries it now.
 - [x] The first field run tried the one-use saves too (Sturdy, Focus Band: survive the
       knockout hit on 1 HP), Sitrus Berry at 50, and No Guard on Machop. Seed 20261210 read
       31.7% (Oddish) to 68.1% (Steelix): a spread of 36.4 points, against about 4 before the
       kits. One more turn on a five-hit body decides a pair on its own, and a 94% move that
       always lands is a whole hit over four turns, which is the warning at the end of
       `docs/reference/abilities.md`. All four are out.
-- [ ] After the cut the same seed reads 40.8% (Vulpix) to 56.5% (Mew), a spread of 15.7
+- [x] After the cut the same seed read 40.8% (Vulpix) to 56.5% (Mew), a spread of 15.7
       points. That is better than 36.4 but still far from the 4.3 the field held before the
-      kits, so the field needs another pass: the low three are Vulpix, Tyranitar and
-      Steelix and the high three are Mew, Psyduck and Machop.
+      kits: the low three were Vulpix, Tyranitar and Steelix and the high three were Mew,
+      Psyduck and Machop. Each lever below was run alone, at seed 20261210, 132 battles
+      against each foe, and the whole field was measured every time.
+- [x] Analytic 5 -> 4. At 5 the three holders sat at the top. At 3 Mew fell 56.5 -> 42.4
+      and the spread held at 15.6, so 4 it is: Mew 50.1, Machop 54.5, Pikachu 52.1. Two
+      points of damage is about one hit over a fight, so this is not a small lever.
+- [x] Vulpix Flash Fire -> Blaze. Flash Fire needs the holder to take a Fire hit, and only
+      Charmander deals Fire damage to him, so nine of his ten pairs got nothing. Blaze took
+      him 42.0 -> 49.4, the best single lift in the pass.
+- [x] Tyranitar HP 290 -> 300. His kit pays in two pairs only, and the two Grass bodies
+      outlast him because their Berry beats his Leftovers. HP 300 took him 39.8 -> 50.8.
+      Both his other numbers (Crunch 50, HP 300) were rejected on the older field; 300 was
+      tried again here because the field had moved.
+- [x] Steelix Iron Tail 93.5% -> 95%: 43.9 -> 47.3. Aim is the smooth lever on him, because
+      he plays one move and every point shows up in all ten pairs.
+- [x] Mew, twice. HP 295 took him 44.6 -> 54.8 and a Berry took him 44.6 -> 54.4: both
+      cross the same five-hit cliff on a 290 HP bar, so both are out. Psychic went 100% ->
+      98.5% instead and he reads 51.7.
+- [x] Vulpix Fire Spin 99% -> 100%: 45.9 -> 47.6.
+- [x] Bulbasaur Razor Leaf 98% -> 96.5%: 52.3 -> 49.5.
+- [x] The field now reads 47.6% (Vulpix) to 52.0% (Psyduck), a spread of 4.4 points, against
+      the 4.3 the field held before the kits. All eleven sit between 47.6 and 52.0:
+      Vulpix 47.6, Charmander 47.7, Steelix 48.5, Pikachu 48.9, Bulbasaur 49.5, Squirtle
+      49.6, Tyranitar 50.6, Oddish 50.8, Machop 51.0, Mew 51.7, Psyduck 52.0.
+- [x] Psyduck (56.4) and Machop (55.9) came down without a change of their own: every cut
+      above is a pair they lose, and they ended at 52.0 and 51.0.
 - [ ] Three abilities stand in for a real one that needs a system we do not have: Mew,
       Pikachu and Machop carry Analytic (Synchronize, Static and Guts need status), and
       Tyranitar and Steelix carry Heatproof (Sand Stream and Sturdy need weather or a

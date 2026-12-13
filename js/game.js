@@ -54,6 +54,11 @@
   // weather, stat stages), and the log names what fired, so the screen never hides
   // a rule.
   //
+  // Flash Fire is still in the table but no Pokémon carries it now: the field pass
+  // moved Vulpix to Blaze, because only Charmander deals Fire damage to him, so nine
+  // of his ten pairs got nothing from the charge. Analytic was 5 when the kits landed
+  // and that read high on its three holders, so it is 4.
+  //
   // The one-use saves (Sturdy, Focus Band) are NOT here. The first field run put
   // them in and the spread went from about 4 points to 36: one more turn on a
   // five-hit body decides a pair on its own, which is the warning at the end of
@@ -65,7 +70,7 @@
     overgrow: { name: 'Overgrow', text: 'Grass moves +10 under 30% HP', boost: { type: 'Grass', amount: 10, lowHp: true } },
     flashFire: { name: 'Flash Fire', text: 'Fire moves +10 after a Fire hit', boost: { type: 'Fire', amount: 10, afterFire: true } },
     heatproof: { name: 'Heatproof', text: 'Takes 10 less from Fire', cut: { type: 'Fire', amount: 10 } },
-    analytic: { name: 'Analytic', text: '+5 DMG when it moves second', second: 5 }
+    analytic: { name: 'Analytic', text: '+4 DMG when it moves second', second: 4 }
   };
 
   // Leftovers heals every turn. The berry fires once, under half HP.
@@ -199,7 +204,7 @@
       portraitBg: 'linear-gradient(145deg, #fff0f6, #f4b6d0)',
       // Analytic is a stand-in: Mew's real Synchronize needs status conditions.
       ability: 'analytic',
-      item: 'leftovers',
+      item: 'sitrus',
       // The only one who can hit Machop's weakness. He had the lowest win
       // rate, so Psychic is a little more accurate (88% -> 95%).
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
@@ -212,10 +217,16 @@
       // ATK 28 was tried as a small step back up (58 -> 59 DMG) and it is too far:
       // five hits of 59 are 295 against the 290 HP bar, so the five-hit kill stops
       // being a coin toss and he jumped to 57.6%. ATK stays at 27.
-      // HP 295 was tried and dropped: five 58-damage hits are 290, so 295 turns that
-      // kill from a coin toss into six hits for the foes who sit at 58. Mew went
-      // 47.6% -> 53.1%, but he is a foe for the rest and Steelix fell 47.4% -> 45.2%.
-      // The spread went 8.9 -> 9.5, so HP stays at 290.
+      // HP 295 was tried and dropped on the old field: five 58-damage hits are 290, so
+      // 295 turns that kill from a coin toss into six hits for the foes who sit at 58.
+      // Mew went 47.6% -> 53.1%, but he is a foe for the rest and Steelix fell 47.4% ->
+      // 45.2%, and the spread went 8.9 -> 9.5. The kits put Mew at 44.6%, the bottom of the
+      // eleven, so HP 295 was tried again on the new field: he went to 54.8%, which is the
+      // same one-hit cliff, and it is the top of the field. HP stays at 290. His body is on
+      // that cliff on every side, so the smaller lever is his held item: the Berry took him
+      // to 54.4% too, because 25 HP at half a bar is another hit of body.
+      // Psychic is the aim lever that can be spent the other way: at 100% it was the top
+      // of the field, so it comes back to 98.5%.
       // Confusion and Pound never fire, because the batch always plays Psychic: at 50%
       // accuracy Confusion changed nothing at all. So Psychic is the lever: 49 at 100%
       // left him at 47.7%, and 50 at 98% makes 59 DMG with a 2% miss, which took him
@@ -223,12 +234,15 @@
       // so the aim went one step to 99%: 49.0%. One point of aim is about 2.7 points
       // of rate on this build, so the field pass put Psychic at 100% and spent the rest
       // of his lift on a smaller Darkness hit: see WEAK_BONUS_FOR. He reached 53.5%.
+      // The kits then put him at 44.6%, the bottom of the eleven, and a Berry took him to
+      // 54.4% at 100%, which is the top. The aim is the lever that works in both
+      // directions, so Psychic is 98.5% and he reads 51.7%.
       maxHp: 290,
       attack: 27,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 1 },
+        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.985 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -277,13 +291,15 @@
       // HP 300 was tried and it is far too much: he went from 47.4% to 61.5%,
       // because five plain hits no longer kill him outright. HP stays at 290 and
       // Razor Leaf is a little more accurate instead (92% -> 95%), which is the
-      // small step his 47.4% needed. The field pass took the aim to 97%.
+      // small step his 47.4% needed. The field pass took the aim to 97%, and the kit
+      // pass made him the top of the field at 52.3%, so the aim came half a step back to
+      // 96.5% and he reads 49.5%.
       maxHp: 290,
       attack: 28,
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.98 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.965 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -304,11 +320,15 @@
       // stat change cannot flip a pair by one hit.
       // Crunch 49 -> 50 was tried and it is too sharp a lever: 61 DMG kills Squirtle's
       // 242 HP bar in four hits where 60 leaves him on 240, so Tyranitar swung from
-      // 46.1% to 56.3%. HP 300 went to 56.7% too. Both are back. Crunch accuracy is
-      // the lever that lifts his low 47.0%: 92% -> 95% ran hot at 56.9%, so it sat at
-      // 93%, between the miss he could not afford and the hot run. The field pass put it
-      // at 96%, which lifted him from 47.6% to 51.1% without spoiling the spread.
-      maxHp: 290,
+      // 46.1% to 56.3%. HP 300 went to 56.7% too, so both were taken back. Crunch
+      // accuracy is the lever that lifted his low 47.0%: 92% -> 95% ran hot at 56.9%,
+      // so it sat at 93%, between the miss he could not afford and the hot run. The
+      // field pass put it at 96%, which lifted him from 47.6% to 51.1%.
+      // The kits then put him at 39.8%, the bottom of the eleven, because Heatproof only
+      // pays in the two Fire pairs and the Grass bodies outlast him: their Berry is worth
+      // more than his Leftovers in a five-hit race. Both numbers were tried on the old
+      // field, where they ran hot; on this field HP 300 is the smaller lift.
+      maxHp: 300,
       attack: 30,
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
@@ -333,7 +353,9 @@
     // 3.8 points. The foe's special then took him to 45.8%, so the aim went one step to
     // 93%: 47.9%. 95% read 58.9% on the older build, so it stayed out; the field pass put
     // it at 94%, which held. The pass with the three new Pokémon then took it to 93.5%:
-    // at 93% he read 50.2 over three seeds with one seed at 47.4, the low end of eleven. His Crunch is the move that lands the smaller Darkness hit
+    // at 93% he read 50.2 over three seeds with one seed at 47.4, the low end of eleven.
+    // The kits then put him at 43.9%, the bottom of the field, so Iron Tail went to 95%
+    // and he reads 48.5%. His Crunch is the move that lands the smaller Darkness hit
     // on Mew, so that pair is also softer than it looks.
     // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
     // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
@@ -354,7 +376,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.935 },
+        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.95 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -362,23 +384,26 @@
     // The second Fire Pokémon. Fire is weak to Water, so Squirtle and Psyduck land the
     // weakness hit on him, and Charmander and Vulpix himself are the ones the two Grass
     // bodies fear. The kit and the stats copy Charmander, the Fire that already sits in
-    // the middle of the field. Fire Spin aims one point over Flame Burst, which is the
-    // only difference: at 98% he read 49.3 over three seeds, which was the low end of the
-    // eleven, and 99% puts him at 51.2.
+    // the middle of the field. Fire Spin aims one point over Flame Burst.
+    // Vulpix first carried Flash Fire, and that was the wrong ability here: it needs the
+    // holder to take a Fire hit, and only Charmander deals Fire damage to him, so nine of
+    // his ten pairs got nothing from it. The field pass put him at 42.0%, the bottom of
+    // the eleven, and Blaze is the same ability Charmander carries: he went to 49.4%.
+    // Fire Spin then went 99% -> 100%, which put him at 47.6% with the field around him.
     vulpix: {
       id: 'vulpix',
       name: 'Vulpix',
       dex: 37,
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff2e4, #f2b489)',
-      ability: 'flashFire',
+      ability: 'blaze',
       item: 'sitrus',
       maxHp: 290,
       attack: 29,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 49, accuracy: 0.99 },
+        { name: 'Fire Spin', type: 'Fire', power: 49, accuracy: 1 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
