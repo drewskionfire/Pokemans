@@ -1020,12 +1020,13 @@ text of the ability and the held item stays in the card's label. */
 
 /* A narrow screen has no room for the full mega zoom beside the player card: at
    360 px the back art reached 14 px under the card and about 20 px at the top
-   of the pop. The fighter and its platform move 18 px left and the mega zoom
-   drops from 1.2 to 1.12, so the art clears the card at rest and at the pop.
-   The cut art and the width it draws at (96% of the box) do not change. */
+   of the pop. The fighter and its platform move 27 px left and the mega zoom
+   drops from 1.2 to 1.12, so the art clears the card at rest and at the pop,
+   with the pop peaking at 1.248. The cut art and the width it draws at (96% of
+   the box) do not change. */
 @media (max-width: 400px) {
-  #player-sprite { left: calc(12% - 18px); }
-  #platform-player { left: calc(8% - 18px); }
+  #player-sprite { left: calc(12% - 27px); }
+  #platform-player { left: calc(8% - 27px); }
   #player-sprite.mega { transform: scale(1.12); }
   #player-sprite.mega-pop { animation-name: megaPopNarrow; }
 }

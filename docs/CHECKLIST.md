@@ -2355,6 +2355,9 @@ Damage, AI choice and turn order are the real code.
       eleven.
 - [x] Phone width. At 360 px the mega back reached 14 px under the player card, and about
       20 px at the top of the pop. At 400 px and below the fighter and its platform move
-      18 px left and the mega zoom is 1.12 (pop top 1.22): the art now clears the card with
-      a gap in both states. The art and the 96% width it draws at do not change, and wider
-      screens keep the 1.2 zoom.
+      27 px left and the mega zoom is 1.12, with the pop keyframe at 1.22 (the easing
+      overshoots to about 1.248). Measured at 360 x 701 the art box ends 9 px before the
+      card at rest and 2 px before it at the pop top; at 360 x 640 the gaps are 16 px and
+      9 px. The art and the 96% width it draws at do not change, and wider screens keep the
+      1.2 zoom. The cost is the platform: its left edge now sits on the arena edge at
+      360 x 701 and 2 px from the screen edge at 360 x 640.
