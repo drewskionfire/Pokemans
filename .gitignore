@@ -1,5 +1,7 @@
 # Screenshot checks. Not part of the game.
 screenshots/
 shots/
+# Scratch files: check images and one-off scripts.
+tmp/
 node_modules/
 __pycache__/
