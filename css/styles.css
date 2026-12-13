@@ -174,18 +174,19 @@ button {
 }
 
 /* Art cut from the sprite files. It fills the tile, and pixels stay sharp when
-   it scales. A sprite with little ink for its box reads small next to a solid
-   one, so a thin one takes the whole tile. 100% is the cap, so no sprite gets
-   wider than its tile, and none gets smaller. */
+   it scales. A cut file keeps a one-pixel edge, and six sprites of eleven carry
+   enough ink to fill the tile. The other three read too tight at full width, so
+   they keep a small margin: Squirtle, Steelix and Bulbasaur. Nothing gets wider
+   than its tile, and nothing gets smaller. */
 .pick-art {
-  width: 92%;
+  width: 100%;
   height: auto;
   display: block;
   image-rendering: pixelated;
 }
 
-.pick-art.is-lifted {
-  width: 100%;
+.pick-art.keeps-margin {
+  width: 92%;
 }
 
 .pick-name {
@@ -411,15 +412,15 @@ button {
 }
 
 .fighter-sprite img {
-  width: 88%;
+  width: 96%;
   height: auto;
   display: block;
   image-rendering: pixelated;
 }
 
-/* The same lift as on the pick tile: 96% of the battle box. */
-.fighter-sprite img.is-lifted {
-  width: 96%;
+/* The same margin as on the pick tile: 88% of the battle box. */
+.fighter-sprite img.keeps-margin {
+  width: 88%;
 }
 
 #target-sprite {

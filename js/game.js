@@ -62,7 +62,6 @@
       id: 'charmander',
       name: 'Charmander',
       dex: 4,
-      artLift: true,
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff4e6, #ffd3a1)',
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
@@ -85,6 +84,7 @@
       id: 'squirtle',
       name: 'Squirtle',
       dex: 7,
+      artMargin: true,
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
       // HP 242, not the 290 of the other six. The special always strikes first, so it
@@ -132,7 +132,6 @@
       id: 'machop',
       name: 'Machop',
       dex: 66,
-      artLift: true,
       type: 'Fighting',
       portraitBg: 'linear-gradient(145deg, #eef2f8, #b3bfd3)',
       // Has no Psychic move, so he can never land a weakness hit. He has
@@ -155,7 +154,6 @@
       id: 'mew',
       name: 'Mew',
       dex: 151,
-      artLift: true,
       type: 'Psychic',
       portraitBg: 'linear-gradient(145deg, #fff0f6, #f4b6d0)',
       // The only one who can hit Machop's weakness. He had the lowest win
@@ -194,7 +192,6 @@
       id: 'pikachu',
       name: 'Pikachu',
       dex: 25,
-      artLift: true,
       type: 'Lightning',
       portraitBg: 'linear-gradient(145deg, #fffbe6, #ffe083)',
       // The first Lightning Pokémon. He gets the weakness hit on Water, so Squirtle
@@ -222,6 +219,7 @@
       id: 'bulbasaur',
       name: 'Bulbasaur',
       dex: 1,
+      artMargin: true,
       type: 'Grass',
       portraitBg: 'linear-gradient(145deg, #effaf1, #a9e3c4)',
       // The first Grass Pokémon. Grass is weak to Fire, so Charmander lands the
@@ -244,7 +242,6 @@
       id: 'tyranitar',
       name: 'Tyranitar',
       dex: 248,
-      artLift: true,
       type: 'Darkness',
       portraitBg: 'linear-gradient(145deg, #eef7ee, #9ec9a4)',
       // The first Darkness Pokémon. Darkness is weak to Grass, so Bulbasaur lands
@@ -291,6 +288,7 @@
       id: 'steelix',
       name: 'Steelix',
       dex: 208,
+      artMargin: true,
       type: 'Metal',
       portraitBg: 'linear-gradient(145deg, #eef1f4, #9aa3ad)',
       maxHp: 320,
@@ -313,7 +311,6 @@
       id: 'vulpix',
       name: 'Vulpix',
       dex: 37,
-      artLift: true,
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff2e4, #f2b489)',
       maxHp: 290,
@@ -334,7 +331,6 @@
       id: 'oddish',
       name: 'Oddish',
       dex: 43,
-      artLift: true,
       type: 'Grass',
       portraitBg: 'linear-gradient(145deg, #eef4ff, #a9b5e8)',
       maxHp: 290,
@@ -358,7 +354,6 @@
       id: 'psyduck',
       name: 'Psyduck',
       dex: 54,
-      artLift: true,
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #fffbe8, #f6d76a)',
       maxHp: 290,
@@ -587,9 +582,11 @@
   // cut files MegaBlastoise009B.png and MegaBlastoise009F.png.
   const MEGA_BLASTOISE = { id: 'megaBlastoise', name: 'MegaBlastoise', dex: 9 };
 
-  // A sprite with little ink for its box reads small next to a solid one, so
-  // artLift gives it a class that takes the whole box. The widths and the cap
-  // live in the stylesheet, in one place, for the tile and for the battle.
+  // Cut art fills its box by default, because most cut sprites carry little ink
+  // for the box and read small at a smaller width. Three fill the box so well
+  // that they look tight, so artMargin gives them a small margin instead:
+  // Squirtle, Steelix and Bulbasaur. The widths live in the stylesheet, in one
+  // place, for the tile and for the battle.
 
   // The cut sprite for a Pokemon: Name<dex>F.png for the front view, or
   // Name<dex>B.png for the back view.
@@ -619,10 +616,10 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pick-card';
-      const lift = mon.artLift ? ' is-lifted' : '';
+      const margin = mon.artMargin ? ' keeps-margin' : '';
       btn.innerHTML =
         '<span class="pick-portrait" style="background:' + mon.portraitBg + '">' +
-          '<img class="pick-art' + lift + '" data-side="F" src="' + artPath(mon) + '" alt="" width="48" height="48" />' +
+          '<img class="pick-art' + margin + '" data-side="F" src="' + artPath(mon) + '" alt="" width="48" height="48" />' +
         '</span>' +
         '<span class="pick-name">' + mon.name + '</span>' +
         '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>';
@@ -997,8 +994,8 @@
       const artBox = $(role + '-art');
       const side = isPlayer ? 'B' : 'F';
       const art = mon.mega ? MEGA_BLASTOISE : mon;
-      const lift = art.artLift ? ' class="is-lifted"' : '';
-      artBox.innerHTML = '<img' + lift + ' data-side="' + side + '" src="' +
+      const margin = art.artMargin ? ' class="keeps-margin"' : '';
+      artBox.innerHTML = '<img' + margin + ' data-side="' + side + '" src="' +
         artPath(art, side) + '" alt="" />';
       artFallback(artBox, art);
       const spriteEl = $(role + '-sprite');
