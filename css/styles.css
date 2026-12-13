@@ -173,20 +173,19 @@ button {
   display: block;
 }
 
-/* Art cut from the built-in sheet. It fills the tile, and pixels stay sharp
-   when it scales. A sprite with little ink for its box reads small next to a
-   solid one, so a thin one takes the whole tile: 92% x 1.087 is 100%. That is
-   the cap, so no sprite gets wider than its tile, and none gets smaller. */
+/* Art cut from the sprite files. It fills the tile, and pixels stay sharp when
+   it scales. A sprite with little ink for its box reads small next to a solid
+   one, so a thin one takes the whole tile. 100% is the cap, so no sprite gets
+   wider than its tile, and none gets smaller. */
 .pick-art {
-  --art-base: 92%;
-  width: calc(var(--art-base) * var(--art-lift, 1));
+  width: 92%;
   height: auto;
   display: block;
   image-rendering: pixelated;
 }
 
 .pick-art.is-lifted {
-  --art-lift: 1.087;
+  width: 100%;
 }
 
 .pick-name {
@@ -412,16 +411,15 @@ button {
 }
 
 .fighter-sprite img {
-  --art-base: 88%;
-  width: calc(var(--art-base) * var(--art-lift, 1));
+  width: 88%;
   height: auto;
   display: block;
   image-rendering: pixelated;
 }
 
-/* The same cap here: 88% x 1.091 is 96%. */
+/* The same lift as on the pick tile: 96% of the battle box. */
 .fighter-sprite img.is-lifted {
-  --art-lift: 1.091;
+  width: 96%;
 }
 
 #target-sprite {

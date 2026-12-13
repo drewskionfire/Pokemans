@@ -62,6 +62,7 @@
       id: 'charmander',
       name: 'Charmander',
       dex: 4,
+      artLift: true,
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff4e6, #ffd3a1)',
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
@@ -193,6 +194,7 @@
       id: 'pikachu',
       name: 'Pikachu',
       dex: 25,
+      artLift: true,
       type: 'Lightning',
       portraitBg: 'linear-gradient(145deg, #fffbe6, #ffe083)',
       // The first Lightning Pokémon. He gets the weakness hit on Water, so Squirtle
@@ -242,6 +244,7 @@
       id: 'tyranitar',
       name: 'Tyranitar',
       dex: 248,
+      artLift: true,
       type: 'Darkness',
       portraitBg: 'linear-gradient(145deg, #eef7ee, #9ec9a4)',
       // The first Darkness Pokémon. Darkness is weak to Grass, so Bulbasaur lands
