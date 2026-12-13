@@ -2194,8 +2194,9 @@ Damage, AI choice and turn order are the real code.
 - [ ] The AI's weakness step picks any move of that type, so the AI Squirtle sometimes uses
       Aqua Jet (25 PWR) instead of Aqua Tail (45). Fixing this makes the AI Squirtle stronger,
       so do it together with the balance pass.
-- [ ] The AI never evolves. The front and back cut art is ready now
-      (`sprites/MegaBlastoise009F.png` and `009B.png`), so only the rule is missing.
+- [x] The AI does evolve. On the live site the foe Squirtle fired Watermageddon at turn 6
+      and its front cut art (`sprites/MegaBlastoise009F.png`) took the stage, so the old
+      note that the AI never evolves was wrong.
 
 ## Other
 
