@@ -2194,7 +2194,8 @@ Damage, AI choice and turn order are the real code.
 - [ ] The AI's weakness step picks any move of that type, so the AI Squirtle sometimes uses
       Aqua Jet (25 PWR) instead of Aqua Tail (45). Fixing this makes the AI Squirtle stronger,
       so do it together with the balance pass.
-- [ ] The AI never evolves. A front-view Mega Blastoise sprite is needed before it can.
+- [ ] The AI never evolves. The front and back cut art is ready now
+      (`sprites/MegaBlastoise009F.png` and `009B.png`), so only the rule is missing.
 
 ## Other
 
@@ -2326,3 +2327,22 @@ Damage, AI choice and turn order are the real code.
       Pikachu and Machop carry Analytic (Synchronize, Static and Guts need status), and
       Tyranitar and Steelix carry Heatproof (Sand Stream and Sturdy need weather or a
       one-use save that is too strong here).
+
+## Mega Blastoise cut art
+
+- [x] The delivered front art is a 256 x 256 file on a 2 px pixel grid, with a hot pink
+      key line (234, 0, 86) around the silhouette. The key line is not part of the body, so
+      it went first; the art then halved to its native 102 x 92. The back art is a 2x copy
+      at 120 x 112, so it halved to 60 x 56. Both are kept as
+      `assets/front-sprites/mega-blastoise.png` and `assets/back-sprites/mega-blastoise.png`
+      (source: https://files.catbox.moe/q2b07o.png and https://files.catbox.moe/jo7zew.png).
+- [x] `tools/cut-sprites.py forms` cuts them: no white-paper steps, because the art is
+      already transparent, then the same one-pixel pad and square box as the roster. Output
+      is `sprites/MegaBlastoise009F.png` (104 x 104) and `sprites/MegaBlastoise009B.png`
+      (51 x 51). `js/game.js` already asked for those two names, so no game code changed.
+- [x] Browser check: with the foe forced to Squirtle and the special bar at 90% on a test
+      build, the foe swapped to `MegaBlastoise009F.png` at the mega step and the player
+      side swapped to `009B.png`. The test build is reverted; the real bar is 25%.
+- [ ] Size check: the cut front is 104 px and the back 51 px against 34 to 83 px for the
+      eleven. The front therefore reads a little finer than the rest and the back a little
+      coarser. Play a full battle and look before tuning this.
