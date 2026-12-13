@@ -583,6 +583,11 @@
     dom.select.classList.toggle('select-compact', compact);
     dom.grid.classList.toggle('pick-grid-dense', dense);
     dom.select.classList.toggle('select-dense', dense);
+    // Seven rows, so nineteen or more cards, need the smallest cards to keep
+    // the heading and the type chain line in view on a short window.
+    const tall = dense && rows >= 7;
+    dom.grid.classList.toggle('pick-grid-tall', tall);
+    dom.select.classList.toggle('select-tall', tall);
   }
 
   window.addEventListener('resize', applyGridClasses);
