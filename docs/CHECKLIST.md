@@ -2353,3 +2353,8 @@ Damage, AI choice and turn order are the real code.
 - [x] Looked at both in the real boxes next to Mew and Machop. The two forms now carry the
       same pixel size as the roster pair, and the front no longer looks finer than the
       eleven.
+- [x] Phone width. At 360 px the mega back reached 14 px under the player card, and about
+      20 px at the top of the pop. At 400 px and below the fighter and its platform move
+      18 px left and the mega zoom is 1.12 (pop top 1.22): the art now clears the card with
+      a gap in both states. The art and the 96% width it draws at do not change, and wider
+      screens keep the 1.2 zoom.
