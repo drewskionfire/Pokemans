@@ -1037,6 +1037,24 @@ text of the ability and the held item stays in the card's label. */
   100% { transform: scale(1.12); }
 }
 
+/* At 320 and 340 px the arena is too narrow for the 400 px rule: its 27 px shift
+   put the platform over the arena edge and the pop art under the card. Here the
+   platform gets a fixed spot 2 px inside the arena and the mega art drops to
+   0.95, with the pop peaking at 1.04. Measured at 320: the art box ends 8 px
+   before the card at rest and 2 px before it at the pop top. */
+@media (max-width: 360px) {
+  #player-sprite { left: calc(12% - 30px); }
+  #platform-player { left: 2px; }
+  #player-sprite.mega { transform: scale(0.95); }
+  #player-sprite.mega-pop { animation-name: megaPopTiny; }
+}
+
+@keyframes megaPopTiny {
+  0% { transform: scale(0.58); }
+  62% { transform: scale(1.04); }
+  100% { transform: scale(0.95); }
+}
+
 .type-metal {
   background: rgba(148, 163, 184, 0.28);
   color: #e2e8f0;

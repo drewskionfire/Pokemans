@@ -2361,3 +2361,9 @@ Damage, AI choice and turn order are the real code.
       9 px. The art and the 96% width it draws at do not change, and wider screens keep the
       1.2 zoom. The cost is the platform: its left edge now sits on the arena edge at
       360 x 701 and 2 px from the screen edge at 360 x 640.
+- [x] Very narrow width. At 320 and 340 px the 27 px shift pushed the platform over the
+      arena edge and the pop art under the card, so a 360 px and below rule takes over:
+      the platform sits 2 px inside the arena and the mega zoom is 0.95, with the pop
+      keyframe at 1.04. At 320 x 700 the art box ends 8 px before the card at rest and
+      2 px before it at the pop top (16 px and 9 px at 340). The sprite keeps its place on
+      the platform because both use the same anchor.
