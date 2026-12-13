@@ -2367,3 +2367,7 @@ Damage, AI choice and turn order are the real code.
       keyframe at 1.04. At 320 x 700 the art box ends 8 px before the card at rest and
       2 px before it at the pop top (16 px and 9 px at 340). The sprite keeps its place on
       the platform because both use the same anchor.
+- [x] Title at 320. "Mega Blastoise" plus the WATER pill did not fit the 167 px card at
+      0.84rem and wrapped. Below 350 px the player name is 0.72rem and stays on one line:
+      87 px of text plus 54 px of pill and gap in 143 px. The card keeps its width and the
+      sprite and platform rules do not change.

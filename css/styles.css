@@ -1055,6 +1055,16 @@ text of the ability and the held item stays in the card's label. */
   100% { transform: scale(0.95); }
 }
 
+/* Below 350 px the player card is too narrow for "Mega Blastoise" and the WATER
+   pill at 0.84rem, so the name wrapped onto two lines. A smaller name, kept on
+   one line, fits inside the same card: 87 px of text plus 54 px of pill and gap
+   in 143 px. The card does not grow, and the sprite and platform rules above do
+   not change. */
+@media (max-width: 350px) {
+  .hud-player .hud-top { font-size: 0.72rem; }
+  #player-name { white-space: nowrap; }
+}
+
 .type-metal {
   background: rgba(148, 163, 184, 0.28);
   color: #e2e8f0;
