@@ -173,6 +173,15 @@ button {
   display: block;
 }
 
+/* Art cut from the built-in sheet. It fills the tile, and pixels stay sharp
+   when it scales. */
+.pick-art {
+  width: 92%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+}
+
 .pick-name {
   font-weight: 800;
   font-size: 0.82rem;
@@ -385,6 +394,21 @@ button {
   width: 88%;
   height: auto;
   display: block;
+}
+
+/* Cut art in the battle, so a Pokemon looks the same as on its pick card. The
+   wrapper takes the full box, so the image and the SVG share one size. */
+.fighter-sprite > div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.fighter-sprite img {
+  width: 88%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
 }
 
 #target-sprite {

@@ -61,6 +61,7 @@
     charmander: {
       id: 'charmander',
       name: 'Charmander',
+      dex: 4,
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff4e6, #ffd3a1)',
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
@@ -82,6 +83,7 @@
     squirtle: {
       id: 'squirtle',
       name: 'Squirtle',
+      dex: 7,
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #eaf8ff, #b6e4fb)',
       // HP 242, not the 290 of the other six. The special always strikes first, so it
@@ -128,6 +130,7 @@
     machop: {
       id: 'machop',
       name: 'Machop',
+      dex: 66,
       type: 'Fighting',
       portraitBg: 'linear-gradient(145deg, #eef2f8, #b3bfd3)',
       // Has no Psychic move, so he can never land a weakness hit. He has
@@ -149,6 +152,7 @@
     mew: {
       id: 'mew',
       name: 'Mew',
+      dex: 151,
       type: 'Psychic',
       portraitBg: 'linear-gradient(145deg, #fff0f6, #f4b6d0)',
       // The only one who can hit Machop's weakness. He had the lowest win
@@ -186,6 +190,7 @@
     pikachu: {
       id: 'pikachu',
       name: 'Pikachu',
+      dex: 25,
       type: 'Lightning',
       portraitBg: 'linear-gradient(145deg, #fffbe6, #ffe083)',
       // The first Lightning Pokémon. He gets the weakness hit on Water, so Squirtle
@@ -212,6 +217,7 @@
     bulbasaur: {
       id: 'bulbasaur',
       name: 'Bulbasaur',
+      dex: 1,
       type: 'Grass',
       portraitBg: 'linear-gradient(145deg, #effaf1, #a9e3c4)',
       // The first Grass Pokémon. Grass is weak to Fire, so Charmander lands the
@@ -233,6 +239,7 @@
     tyranitar: {
       id: 'tyranitar',
       name: 'Tyranitar',
+      dex: 248,
       type: 'Darkness',
       portraitBg: 'linear-gradient(145deg, #eef7ee, #9ec9a4)',
       // The first Darkness Pokémon. Darkness is weak to Grass, so Bulbasaur lands
@@ -278,6 +285,7 @@
     steelix: {
       id: 'steelix',
       name: 'Steelix',
+      dex: 208,
       type: 'Metal',
       portraitBg: 'linear-gradient(145deg, #eef1f4, #9aa3ad)',
       maxHp: 320,
@@ -299,6 +307,7 @@
     vulpix: {
       id: 'vulpix',
       name: 'Vulpix',
+      dex: 37,
       type: 'Fire',
       portraitBg: 'linear-gradient(145deg, #fff2e4, #f2b489)',
       maxHp: 290,
@@ -318,6 +327,7 @@
     oddish: {
       id: 'oddish',
       name: 'Oddish',
+      dex: 43,
       type: 'Grass',
       portraitBg: 'linear-gradient(145deg, #eef4ff, #a9b5e8)',
       maxHp: 290,
@@ -340,6 +350,7 @@
     psyduck: {
       id: 'psyduck',
       name: 'Psyduck',
+      dex: 54,
       type: 'Water',
       portraitBg: 'linear-gradient(145deg, #fffbe8, #f6d76a)',
       maxHp: 290,
@@ -354,7 +365,7 @@
   };
 
   /* =========================================================
-     SPRITE ART (inline SVG, back view for you, front for the foe)
+     SPRITE ART (cut PNGs, and inline SVG as the fallback)
      ========================================================= */
   const ART = window.POCKET_ART;
 
@@ -563,6 +574,30 @@
     dom.battle.classList.remove('hidden');
   }
 
+  // Mega Blastoise is a form, not a dex row, so it has no dex number of its
+  // own. It borrows Blastoise's 9 and the name the game shows, which makes its
+  // cut files MegaBlastoise009B.png and MegaBlastoise009F.png.
+  const MEGA_BLASTOISE = { id: 'megaBlastoise', name: 'MegaBlastoise', dex: 9 };
+
+  // The cut sprite for a Pokemon: Name<dex>F.png for the front view, or
+  // Name<dex>B.png for the back view.
+  function artPath(mon, side) {
+    return 'sprites/' + mon.name + String(mon.dex).padStart(3, '0') + (side || 'F') + '.png';
+  }
+
+  // If a cut sprite file is missing, the built-in drawing takes its place, so
+  // a card or a fighter never shows a broken image. The markup marks each cut
+  // image with data-side, which picks the front or the back drawing.
+  function artFallback(box, mon) {
+    const img = box.querySelector('img[data-side]');
+    if (!img) return;
+    const swap = function () {
+      img.outerHTML = spriteSvg(mon.id, img.dataset.side === 'B' ? 'back' : 'front');
+    };
+    img.addEventListener('error', swap);
+    if (img.complete && img.naturalWidth === 0) swap();
+  }
+
   function renderPicker() {
     dom.grid.innerHTML = '';
     const list = Object.values(ROSTER);
@@ -573,11 +608,14 @@
       btn.type = 'button';
       btn.className = 'pick-card';
       btn.innerHTML =
-        '<span class="pick-portrait" style="background:' + mon.portraitBg + '">' + spriteSvg(mon.id, 'front') + '</span>' +
+        '<span class="pick-portrait" style="background:' + mon.portraitBg + '">' +
+          '<img class="pick-art" data-side="F" src="' + artPath(mon) + '" alt="" width="48" height="48" />' +
+        '</span>' +
         '<span class="pick-name">' + mon.name + '</span>' +
         '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>';
       // The card shows the name and the type only, so more cards fit. The rest of
       // the detail stays in the aria-label below.
+      artFallback(btn, mon);
       btn.setAttribute('aria-label', 'Choose ' + mon.name + ', ' + mon.type + ' type, ' + mon.maxHp + ' HP, weak to ' + weak + ', takes less damage from ' + res);
       btn.addEventListener('click', function () { startBattle(mon.id); });
       dom.grid.appendChild(btn);
@@ -775,13 +813,17 @@
     const defEl = $(defender.role + '-sprite');
 
     addLog([{ text: attacker.name + ' is wrapped in a blinding light…', kind: 'special' }]);
-    atkEl.classList.add('evolving');
-    await sleep(640);
-    atkEl.classList.remove('evolving');
 
+    // The mega form takes the stage under cover of the light, before the glow
+    // starts. The whole animation then shows one drawing, instead of swapping
+    // the picture halfway through it.
     attacker.mega = true;
     attacker.name = sp.megaName;
     renderHUD();
+
+    atkEl.classList.add('evolving');
+    await sleep(640);
+    atkEl.classList.remove('evolving');
     atkEl.classList.add('mega', 'mega-pop');
     await sleep(480);
     atkEl.classList.remove('mega-pop');
@@ -936,7 +978,14 @@
       orderEl.textContent = goesFirst ? '1ST' : '2ND';
       orderEl.className = goesFirst ? 'order-badge first-badge' : 'order-badge';
 
-      $(role + '-art').innerHTML = spriteSvg(mon.mega ? 'megaBlastoise' : mon.id, isPlayer ? 'back' : 'front');
+      // Cut art covers both views: back for you, front for the foe, and the
+      // same rule for the mega form. If a file is missing, the fallback keeps
+      // the built-in drawing in its place.
+      const artBox = $(role + '-art');
+      const side = isPlayer ? 'B' : 'F';
+      const art = mon.mega ? MEGA_BLASTOISE : mon;
+      artBox.innerHTML = '<img data-side="' + side + '" src="' + artPath(art, side) + '" alt="" />';
+      artFallback(artBox, art);
       const spriteEl = $(role + '-sprite');
       spriteEl.classList.remove('fainted');
       spriteEl.classList.toggle('mega', Boolean(mon.mega));
