@@ -372,9 +372,10 @@
      ========================================================= */
   const ART = window.POCKET_ART;
 
-  function spriteSvg(id, perspective) {
+  function spriteSvg(id, perspective, extraClass) {
     const art = ART[id + (perspective === 'back' ? 'Back' : 'Front')];
-    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + art + '</svg>';
+    const cls = extraClass ? ' class="' + extraClass + '"' : '';
+    return '<svg' + cls + ' viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + art + '</svg>';
   }
 
   /* =========================================================
@@ -601,7 +602,9 @@
     const img = box.querySelector('img[data-side]');
     if (!img) return;
     const swap = function () {
-      img.outerHTML = spriteSvg(mon.id, img.dataset.side === 'B' ? 'back' : 'front');
+      // The drawing keeps the image classes, so it draws at the width the cut
+      // art would have used, margin included.
+      img.outerHTML = spriteSvg(mon.id, img.dataset.side === 'B' ? 'back' : 'front', img.className);
     };
     img.addEventListener('error', swap);
     if (img.complete && img.naturalWidth === 0) swap();
