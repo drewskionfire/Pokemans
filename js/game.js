@@ -584,20 +584,9 @@
   // cut files MegaBlastoise009B.png and MegaBlastoise009F.png.
   const MEGA_BLASTOISE = { id: 'megaBlastoise', name: 'MegaBlastoise', dex: 9 };
 
-  // The CSS gives a cut sprite 92% of its pick tile, or 88% in battle. A
-  // sprite with little ink for its box reads small next to a solid one, so a
-  // thin one takes the whole box instead: 92 x 1.087 is 100. That is the cap,
-  // so no sprite gets wider than its box, and none gets smaller.
-  const ART_WIDTH = { pick: 92, battle: 88 };
-  const ART_LIFT = 100 / ART_WIDTH.pick;
-
-  // The inline width for a thin sprite, or '' to keep the width its CSS rule
-  // already gives it. `where` is 'pick' or 'battle'.
-  function artWidth(mon, where) {
-    return mon.artLift
-      ? ' style="width:' + Math.round(ART_WIDTH[where] * ART_LIFT) + '%"'
-      : '';
-  }
+  // A sprite with little ink for its box reads small next to a solid one, so
+  // artLift gives it a class that takes the whole box. The widths and the cap
+  // live in the stylesheet, in one place, for the tile and for the battle.
 
   // The cut sprite for a Pokemon: Name<dex>F.png for the front view, or
   // Name<dex>B.png for the back view.
@@ -627,10 +616,10 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pick-card';
-      const lift = artWidth(mon, 'pick');
+      const lift = mon.artLift ? ' is-lifted' : '';
       btn.innerHTML =
         '<span class="pick-portrait" style="background:' + mon.portraitBg + '">' +
-          '<img class="pick-art"' + lift + ' data-side="F" src="' + artPath(mon) + '" alt="" width="48" height="48" />' +
+          '<img class="pick-art' + lift + '" data-side="F" src="' + artPath(mon) + '" alt="" width="48" height="48" />' +
         '</span>' +
         '<span class="pick-name">' + mon.name + '</span>' +
         '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>';
@@ -1005,7 +994,7 @@
       const artBox = $(role + '-art');
       const side = isPlayer ? 'B' : 'F';
       const art = mon.mega ? MEGA_BLASTOISE : mon;
-      const lift = artWidth(art, 'battle');
+      const lift = art.artLift ? ' class="is-lifted"' : '';
       artBox.innerHTML = '<img' + lift + ' data-side="' + side + '" src="' +
         artPath(art, side) + '" alt="" />';
       artFallback(artBox, art);
