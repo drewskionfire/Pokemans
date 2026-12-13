@@ -131,6 +131,7 @@
       id: 'machop',
       name: 'Machop',
       dex: 66,
+      artLift: true,
       type: 'Fighting',
       portraitBg: 'linear-gradient(145deg, #eef2f8, #b3bfd3)',
       // Has no Psychic move, so he can never land a weakness hit. He has
@@ -153,6 +154,7 @@
       id: 'mew',
       name: 'Mew',
       dex: 151,
+      artLift: true,
       type: 'Psychic',
       portraitBg: 'linear-gradient(145deg, #fff0f6, #f4b6d0)',
       // The only one who can hit Machop's weakness. He had the lowest win
@@ -328,6 +330,7 @@
       id: 'oddish',
       name: 'Oddish',
       dex: 43,
+      artLift: true,
       type: 'Grass',
       portraitBg: 'linear-gradient(145deg, #eef4ff, #a9b5e8)',
       maxHp: 290,
@@ -579,6 +582,11 @@
   // cut files MegaBlastoise009B.png and MegaBlastoise009F.png.
   const MEGA_BLASTOISE = { id: 'megaBlastoise', name: 'MegaBlastoise', dex: 9 };
 
+  // A sprite with little ink for its box reads small next to a solid one, so
+  // it takes the whole tile instead of the usual 92%. 92 x 1.087 is 100, which
+  // is the cap: no sprite can be wider than its tile, and none gets smaller.
+  const ART_LIFT = 1.087;
+
   // The cut sprite for a Pokemon: Name<dex>F.png for the front view, or
   // Name<dex>B.png for the back view.
   function artPath(mon, side) {
@@ -607,9 +615,10 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pick-card';
+      const lift = mon.artLift ? ' style="width:' + Math.round(92 * ART_LIFT) + '%"' : '';
       btn.innerHTML =
         '<span class="pick-portrait" style="background:' + mon.portraitBg + '">' +
-          '<img class="pick-art" data-side="F" src="' + artPath(mon) + '" alt="" width="48" height="48" />' +
+          '<img class="pick-art"' + lift + ' data-side="F" src="' + artPath(mon) + '" alt="" width="48" height="48" />' +
         '</span>' +
         '<span class="pick-name">' + mon.name + '</span>' +
         '<span class="type-pill type-' + mon.type.toLowerCase() + '">' + mon.type + '</span>';
@@ -984,7 +993,9 @@
       const artBox = $(role + '-art');
       const side = isPlayer ? 'B' : 'F';
       const art = mon.mega ? MEGA_BLASTOISE : mon;
-      artBox.innerHTML = '<img data-side="' + side + '" src="' + artPath(art, side) + '" alt="" />';
+      const lift = art.artLift ? ' style="width:' + Math.round(88 * ART_LIFT) + '%"' : '';
+      artBox.innerHTML = '<img' + lift + ' data-side="' + side + '" src="' +
+        artPath(art, side) + '" alt="" />';
       artFallback(artBox, art);
       const spriteEl = $(role + '-sprite');
       spriteEl.classList.remove('fainted');
