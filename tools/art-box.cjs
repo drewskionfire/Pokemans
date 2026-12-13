@@ -16,11 +16,11 @@ const path = require('path');
 const ROOT = path.dirname(__dirname);
 const SPRITES = path.join(ROOT, 'js/sprites.js');
 const PAD = 1;
-const NUM = /-?\d*\.?\d+(?:e-?\d+)?/gi;
+const NUMBER = /-?\d*\.?\d+(?:e-?\d+)?/g;
 
 /* ---------------------------------------------------------------- matrices */
 
-// a then b: the matrix a that is applied after b.
+// The matrix for a then b: b is applied first.
 function mul(a, b) {
   return [
     a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1],
@@ -36,7 +36,7 @@ function parseTransform(s) {
   const re = /(translate|rotate|scale|matrix)\s*\(([^)]*)\)/g;
   let t;
   while ((t = re.exec(s))) {
-    const n = (t[2].match(NUM) || []).map(Number);
+    const n = (t[2].match(NUMBER) || []).map(Number);
     let op;
     if (t[1] === 'translate') op = [1, 0, 0, 1, n[0] || 0, n[1] || 0];
     else if (t[1] === 'scale') op = [n[0], 0, 0, n[1] === undefined ? n[0] : n[1], 0, 0];
@@ -63,33 +63,30 @@ function grow(b, x, y) {
   if (y > b[3]) b[3] = y;
 }
 
-// Box of a chain of cubic curves, from its ends and its turning points.
-function curves(pts, out) {
-  grow(out, pts[0][0], pts[0][1]);
-  for (let i = 0; i + 3 < pts.length; i += 3) {
-    const [p0, p1, p2, p3] = [pts[i], pts[i + 1], pts[i + 2], pts[i + 3]];
-    grow(out, p3[0], p3[1]);
-    for (const ax of [0, 1]) {
-      const a = -p0[ax] + 3 * p1[ax] - 3 * p2[ax] + p3[ax];
-      const b = 2 * (p0[ax] - 2 * p1[ax] + p2[ax]);
-      const c = p1[ax] - p0[ax];
-      const roots = [];
-      if (Math.abs(a) < 1e-9) {
-        if (Math.abs(b) > 1e-9) roots.push(-c / b);
-      } else {
-        const d = b * b - 4 * a * c;
-        if (d >= 0) {
-          const s = Math.sqrt(d);
-          roots.push((-b + s) / (2 * a), (-b - s) / (2 * a));
-        }
+// Box of one cubic curve: its two ends and the points where it turns.
+function curve(p0, p1, p2, p3, out) {
+  grow(out, p0[0], p0[1]);
+  grow(out, p3[0], p3[1]);
+  for (const ax of [0, 1]) {
+    const a = -p0[ax] + 3 * p1[ax] - 3 * p2[ax] + p3[ax];
+    const b = 2 * (p0[ax] - 2 * p1[ax] + p2[ax]);
+    const c = p1[ax] - p0[ax];
+    const roots = [];
+    if (Math.abs(a) < 1e-9) {
+      if (Math.abs(b) > 1e-9) roots.push(-c / b);
+    } else {
+      const d = b * b - 4 * a * c;
+      if (d >= 0) {
+        const s = Math.sqrt(d);
+        roots.push((-b + s) / (2 * a), (-b - s) / (2 * a));
       }
-      for (const t of roots) {
-        if (!(t > 0 && t < 1)) continue;
-        const u = 1 - t;
-        grow(out,
-          u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
-          u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]);
-      }
+    }
+    for (const t of roots) {
+      if (!(t > 0 && t < 1)) continue;
+      const u = 1 - t;
+      grow(out,
+        u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+        u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]);
     }
   }
 }
@@ -101,6 +98,7 @@ function pathBox(d, m, out) {
   // Points stay in the shape's own frame; the matrix is applied at the end.
   const point = (x, y) => (cmd === cmd.toLowerCase() ? [cur[0] + x, cur[1] + y] : [x, y]);
   const put = (p) => { const q = apply(m, p); grow(out, q[0], q[1]); };
+  const curveTo = (p1, p2, end) => curve(apply(m, cur), apply(m, p1), apply(m, p2), apply(m, end), out);
   while (i < tok.length) {
     if (/[A-Za-z]/.test(tok[i])) cmd = tok[i++];
     const c = cmd.toUpperCase();
@@ -115,34 +113,27 @@ function pathBox(d, m, out) {
     if (c === 'L') { const p = point(num(), num()); put(p); cur = p; continue; }
     if (c === 'H') { const p = point(num(), cmd === 'h' ? 0 : cur[1]); put(p); cur = p; continue; }
     if (c === 'V') { const p = point(cmd === 'v' ? 0 : cur[0], num()); put(p); cur = p; continue; }
-    if (c === 'Q' || c === 'C') {
-      const pts = [];
-      for (let k = 0; k < (c === 'Q' ? 2 : 3); k++) pts.push(point(num(), num()));
-      const end = pts[pts.length - 1];
-      // A quadratic is the cubic with control points pulled in by two thirds.
-      const run = c === 'Q'
-        ? [cur,
-          [cur[0] + 2 / 3 * (pts[0][0] - cur[0]), cur[1] + 2 / 3 * (pts[0][1] - cur[1])],
-          [end[0] + 2 / 3 * (pts[0][0] - end[0]), end[1] + 2 / 3 * (pts[0][1] - end[1])],
-          end]
-        : [cur, ...pts];
-      curves(run.map((p) => apply(m, p)), out);
+    if (c === 'C') {
+      const p1 = point(num(), num()), p2 = point(num(), num()), end = point(num(), num());
+      curveTo(p1, p2, end);
       cur = end;
       continue;
     }
-    throw new Error('unsupported path command ' + cmd + ' in ' + d.slice(0, 40));
+    if (c === 'Q') {
+      const q = point(num(), num()), end = point(num(), num());
+      // A quadratic is the cubic whose control points sit two thirds along.
+      curveTo([cur[0] + 2 / 3 * (q[0] - cur[0]), cur[1] + 2 / 3 * (q[1] - cur[1])],
+        [end[0] + 2 / 3 * (q[0] - end[0]), end[1] + 2 / 3 * (q[1] - end[1])], end);
+      cur = end;
+      continue;
+    }
+    throw new Error('unsupported path command ' + c + ' in ' + d.slice(0, 40));
   }
   return out;
 }
 
-const ATTR = /([\w-]+)="([^"]*)"/g;
-function attrs(s) {
-  const o = {};
-  let m;
-  ATTR.lastIndex = 0;
-  while ((m = ATTR.exec(s))) o[m[1]] = m[2];
-  return o;
-}
+const attrs = (s) => Object.fromEntries(
+  [...s.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 const num = (a, k, d) => (a[k] === undefined ? d : parseFloat(a[k]));
 
 function shapeBox(tag, a, m) {
@@ -166,7 +157,8 @@ function shapeBox(tag, a, m) {
     return [Math.min(p[0][0], p[1][0]), Math.min(p[0][1], p[1][1]),
       Math.max(p[0][0], p[1][0]), Math.max(p[0][1], p[1][1])];
   }
-  return pathBox(a.d, m, [Infinity, Infinity, -Infinity, -Infinity]);
+  if (tag === 'path') return pathBox(a.d, m, [Infinity, Infinity, -Infinity, -Infinity]);
+  throw new Error('unsupported shape ' + tag);
 }
 
 // Box of everything the drawing puts on the screen, stroke included.
@@ -177,7 +169,6 @@ function inkBox(svg) {
   let t;
   while ((t = re.exec(svg))) {
     const [, close, tag, rest] = t;
-    if (tag === 'svg') continue;
     if (close) { stack.pop(); continue; }
     const a = attrs(rest);
     const m = a.transform ? mul(stack[stack.length - 1], parseTransform(a.transform)) : stack[stack.length - 1];
@@ -214,10 +205,12 @@ function main() {
   for (const key of Object.keys(art)) {
     table[key] = boxFor(art[key]);
     const old = live[key];
-    const gap = old ? Number(table[key].split(' ')[2]) - Number(old.split(' ')[2]) : NaN;
-    console.log('%s  %s  %s  %s',
-      key.padEnd(20), table[key].padEnd(26),
-      old ? 'was ' + old : 'new', old ? (gap >= 0 ? '+' : '') + gap.toFixed(2) : '');
+    let note = 'new';
+    if (old) {
+      const change = Number(table[key].split(' ')[2]) - Number(old.split(' ')[2]);
+      note = 'was ' + old + '  ' + (change >= 0 ? '+' : '') + change.toFixed(2);
+    }
+    console.log('%s  %s  %s', key.padEnd(20), table[key].padEnd(26), note);
   }
   if (!write) {
     console.log('\nRun with --write to put these boxes in js/sprites.js.');
@@ -228,7 +221,10 @@ function main() {
   const end = src.indexOf('};', start);
   if (start < 0 || end < 0) throw new Error('POCKET_ART_BOX table not found in js/sprites.js');
   const rows = Object.keys(table).map((k) => "  " + k + ": '" + table[k] + "',").join('\n');
-  fs.writeFileSync(SPRITES, src.slice(0, start + head.length) + '\n' + rows + '\n' + src.slice(end));
+  // Write beside the file and rename, so a failed write cannot leave it half done.
+  const next = SPRITES + '.new';
+  fs.writeFileSync(next, src.slice(0, start + head.length) + '\n' + rows + '\n' + src.slice(end));
+  fs.renameSync(next, SPRITES);
   console.log('\nWrote ' + Object.keys(table).length + ' boxes to js/sprites.js.');
 }
 
