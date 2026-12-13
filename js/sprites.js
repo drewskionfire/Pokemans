@@ -481,10 +481,10 @@ window.POCKET_ART.megaBlastoiseFront =
   '<path d="M 33 44 q 9 -3 18 0 q -3 10 -9 10 q -6 0 -9 -10 Z" fill="#7a1f28" stroke="#15618f" stroke-width="2.2" stroke-linejoin="round"/>' +
   '<path d="M 38 50 q 4 3 8 0 q -4 6 -8 0 Z" fill="#e0526a"/>';
 
-/* The visible body of each drawing, as a square viewBox measured from a
-   600 px render. The box holds the longest side of the body plus the same
-   one-pixel pad as the cut files, so a drawing fills its box the way a cut
-   file fills its own. */
+/* The visible body of each drawing, as a square viewBox. The box holds the
+   longest side of the body plus the same one-pixel pad as the cut files, so a
+   drawing fills its box the way a cut file fills its own. Rebuild it with
+   `node tools/art-box.cjs --write` after a drawing changes. */
 window.POCKET_ART_BOX = {
   bulbasaurFront: '3.04 -0.96 93.92 93.92',
   bulbasaurBack: '5.34 3.59 89.32 89.32',
