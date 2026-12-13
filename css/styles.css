@@ -74,6 +74,7 @@ button {
   flex-direction: column;
   justify-content: center;
   gap: 18px;
+  overflow: hidden;
   background: linear-gradient(180deg, rgba(79, 110, 247, 0.12) 0%, rgba(22, 29, 47, 0.96) 38%);
 }
 
@@ -99,107 +100,42 @@ button {
   margin: 0 auto;
 }
 
+/* The grid scrolls inside the panel, so the heading and the type chain line
+   stay in view at any card count. The cards keep one size, and the columns
+   fill the width. */
 .pick-grid {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  align-content: center;
-  justify-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #465a8c transparent;
+  padding: 2px 4px 8px;
 }
 
-/* Five or six Pokémon fit better in rows of three, with smaller cards.
-   game.js adds pick-grid-tight for five or six, and pick-grid-five as well for
-   five, which centers the last two cards in the second row. */
-.pick-grid-tight {
-  grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
-}
+/* A visible bar so the list reads as scrollable. */
+.pick-grid::-webkit-scrollbar { width: 10px; }
+.pick-grid::-webkit-scrollbar-track { background: transparent; }
+.pick-grid::-webkit-scrollbar-thumb { background: #465a8c; border-radius: 999px; }
 
-.pick-grid-tight .pick-card {
-  grid-column: span 2;
-  padding: 10px 6px;
-  gap: 5px;
-  overflow: hidden;
-}
 
-.pick-grid-five .pick-card:nth-child(4) {
-  grid-column: 2 / span 2;
-}
-
-.pick-grid-five .pick-card:nth-child(5) {
-  grid-column: 4 / span 2;
-}
-
-.pick-grid-tight .pick-portrait {
-  width: 64px;
-  height: 64px;
-  border-radius: 14px;
-}
-
-.pick-grid-tight .pick-name {
-  font-size: 0.88rem;
-}
-
-.pick-grid-tight .type-pill {
-  font-size: 0.6rem;
-  padding: 2px 5px;
-  white-space: normal;
-}
-
-/* Seven cards need two rows of four to fit one screen, so the tracks double
-   and each card takes two. The last row of three is shifted half a card to sit
-   in the middle. */
-.pick-grid-seven {
-  grid-template-columns: repeat(8, 1fr);
-  gap: 6px;
-}
-
-.pick-grid-seven .pick-card {
-  grid-column: span 2;
-  padding: 6px 4px;
-  gap: 3px;
-}
-
-.pick-grid-seven .pick-card:nth-child(5) {
-  grid-column: 2 / span 2;
-}
-
-.pick-grid-seven .pick-card:nth-child(6) {
-  grid-column: 4 / span 2;
-}
-
-.pick-grid-seven .pick-card:nth-child(7) {
-  grid-column: 6 / span 2;
-}
-
-.pick-grid-seven .pick-portrait {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-}
-
-.pick-grid-seven .pick-name {
-  font-size: 0.7rem;
-}
-
-.pick-grid-seven .type-pill {
-  font-size: 0.5rem;
-  padding: 1px 4px;
-}
 
 .pick-card {
   background: linear-gradient(180deg, var(--card-bg) 0%, #192236 100%);
   border: 2px solid var(--border);
   border-radius: 14px;
-  padding: 18px 10px;
+  padding: 10px 6px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   text-align: center;
-  gap: 9px;
+  gap: 6px;
   box-shadow: 0 6px 0 rgba(8, 12, 22, 0.55);
   transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
 }
@@ -221,9 +157,9 @@ button {
 }
 
 .pick-portrait {
-  width: 98px;
-  height: 98px;
-  border-radius: 18px;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
   border: 2px solid rgba(255, 255, 255, 0.24);
   display: flex;
   align-items: center;
@@ -239,14 +175,14 @@ button {
 
 .pick-name {
   font-weight: 800;
-  font-size: 1.08rem;
+  font-size: 0.82rem;
   letter-spacing: 0.2px;
 }
 
 .type-pill {
-  font-size: 0.64rem;
+  font-size: 0.56rem;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 2px 6px;
   border-radius: 999px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -1008,10 +944,6 @@ button {
   #game-shell { height: 100dvh; border-radius: 0; border-width: 0; }
   body { padding: 0; }
   #select-screen { gap: 10px; padding: 10px 12px; }
-  .pick-grid { gap: 9px; }
-  .pick-card { padding: 11px 8px; gap: 6px; }
-  .pick-portrait { width: 58px; height: 58px; }
-  .pick-name { font-size: 0.96rem; }
   .select-header p { font-size: 0.72rem; }
 }
 
@@ -1021,90 +953,6 @@ button {
   border-color: rgba(203, 213, 225, 0.55);
 }
 
-/* Eight cards: two rows of four, the same card shapes as the seven-card grid. */
-.pick-grid-eight {
-  grid-template-columns: repeat(8, 1fr);
-  gap: 6px;
-}
-
-.pick-grid-eight .pick-card {
-  grid-column: span 2;
-  padding: 6px 4px;
-  gap: 3px;
-  overflow: hidden;
-}
-
-.pick-grid-eight .pick-portrait {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-}
-
-.pick-grid-eight .pick-name {
-  font-size: 0.7rem;
-}
-
-.pick-grid-eight .type-pill {
-  font-size: 0.5rem;
-  padding: 1px 4px;
-  white-space: normal;
-}
-
-/* Eleven or more cards: three to a row, with smaller cards, so the heading and
-   the type chain stay in view. Flex centers a short last row of one or two cards
-   for any count. */
-.pick-grid-compact {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.pick-grid-compact .pick-card {
-  flex: 0 0 calc((100% - 16px) / 3);
-  padding: 8px 5px;
-  gap: 4px;
-  overflow: hidden;
-}
-
-.pick-grid-compact .pick-portrait {
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
-}
-
-.pick-grid-compact .pick-name {
-  font-size: 0.76rem;
-}
-
-.pick-grid-compact .type-pill {
-  font-size: 0.52rem;
-  padding: 1px 4px;
-  white-space: normal;
-}
-
-/* Short windows, or five or more rows, need smaller cards so the heading and
-   the type chain line stay in view. game.js adds these classes for a window of
-   720 px or less, and for thirteen or more cards at any height. */
-#select-screen.select-dense { gap: 8px; padding: 10px 12px; }
-#select-screen.select-dense .select-header { padding-bottom: 6px; }
-#select-screen.select-dense .select-header h1 { font-size: 0.8rem; margin-bottom: 4px; }
-#select-screen.select-dense .select-header p { display: none; }
-.pick-grid-dense { gap: 6px; }
-.pick-grid-dense .pick-card { flex-basis: calc((100% - 12px) / 3); padding: 5px 4px; gap: 3px; }
-.pick-grid-dense .pick-portrait { width: 40px; height: 40px; border-radius: 10px; }
-.pick-grid-dense .pick-name { font-size: 0.64rem; }
-.pick-grid-dense .type-pill { font-size: 0.46rem; padding: 1px 3px; white-space: normal; }
-#select-screen.select-dense .select-footer-note { font-size: 0.58rem; line-height: 1.3; }
-
-/* Nineteen or more cards make seven rows. The cards are smaller again, so the
-   heading and the type chain line stay in view on a short window. */
-.pick-grid-tall { gap: 4px; }
-.pick-grid-tall .pick-card { flex-basis: calc((100% - 8px) / 3); padding: 4px 3px; gap: 2px; }
-.pick-grid-tall .pick-portrait { width: 34px; height: 34px; border-radius: 9px; }
-.pick-grid-tall .pick-name { font-size: 0.58rem; }
-.pick-grid-tall .type-pill { font-size: 0.42rem; padding: 1px 2px; white-space: normal; }
-#select-screen.select-tall .select-footer-note { font-size: 0.54rem; line-height: 1.25; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
