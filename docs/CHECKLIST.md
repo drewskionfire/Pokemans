@@ -2843,3 +2843,33 @@ cliff. Gengar is not one of them and his block is unchanged.
 - [x] Next lever, if the bar is tried again: scale the weakness bonus on the ten-hit
       bar. The +10 hit is one whole hit there and makes the 264-of-264 pairs; the +5
       and +2 hits do not. HP and aim no longer touch that split.
+
+## Water on Fire at +5, December 2026
+
+The table had the pair in the wrong place: `Water: { Lightning: 2, Fire: 5 }`. `WEAK_BONUS_FOR`
+is read by the defender's type, so a Water move on a Fire body looked under `Fire`, found
+nothing, and took the full +10. The entry is now `Fire: { Water: 5 }`, so Squirtle and Psyduck
+deal 5 less to Charmander and Vulpix. No other line changes; Gengar keeps his kit and the
+five-hit field stays. `?v=72`.
+
+- [x] Cliff check: Squirtle and Psyduck now read 65 DMG (weak +5) on Charmander and Vulpix,
+      not 70. The bars do not move: Squirtle 5 hits, the other eleven 6 at 60 DMG.
+- [x] Field run, 132 battles per foe, both seeds, 24 runs, every run `done: 1452`,
+      `heads: 726`, `badFoe: 0`.
+      Seed 987654: Bulbasaur 51.5, Squirtle 50.6, Machop 50.3, Oddish 49.9, Psyduck 48.6,
+      Steelix 46.5, Gengar 46.3, Mew 46.0, Pikachu 45.6, Vulpix 45.4, Tyranitar 45.2,
+      Charmander 45.0. Spread 6.5, mean 47.6.
+      Seed 20261210: Machop 51.5, Squirtle 50.1, Oddish 50.1, Bulbasaur 49.5, Psyduck 48.1,
+      Steelix 47.6, Gengar 45.5, Pikachu 45.5, Mew 44.6, Vulpix 45.2, Tyranitar 45.1,
+      Charmander 45.0. Spread 6.9, mean 47.3.
+- [x] Against live, only the two Fire bodies move: Vulpix 45.0 -> 45.4 and Charmander
+      44.6 -> 45.0 at seed 987654; Vulpix 44.8 -> 45.2 and Charmander 44.7 -> 45.0 at seed
+      20261210. Every other rate is the same to the decimal.
+- [x] The spread is 6.5 and 6.9, against 6.9 at both seeds: one seed improves and one ties,
+      so the fixed build does not beat 6.9 at both seeds. The mean spread is 6.7 and the
+      pooled spread is 5.9, against 6.9 and 6.2 live.
+- [x] Pairs: 20 of 66 are over 20 points from even, against 21 at live by the same count.
+      The widest pairs do not change: Mew over Machop 96.6, Vulpix over Oddish 91.3,
+      Bulbasaur over Tyranitar 89.0.
+- [x] Verdict: shipped as a rules fix, not a field pass. It is the same five-hit field, the
+      bars do not move, no rate falls, and no body leaves the 44.6 to 51.5 band.

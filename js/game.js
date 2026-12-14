@@ -39,10 +39,14 @@
   //   carry Darkness (Tyranitar and Gengar) and one carries Fighting (Machop), so a whole
   //   hit here would move two cells at once. 5 is the first size to try.
   // The card, the HUD, the button and the log all take their number from this table, so
-  // the screen never says +10 for a +5 hit.
+  // the screen never says +10 for a +5 hit. The outer key is the defender's type, the
+  // inner key is the move's type: Fire is the defender, so Water on Fire sits under
+  // Fire. The entry used to sit under Water, where `weaknessValue` never reads it, so
+  // the two Fire bodies took the full +10 from Aqua Tail.
   const WEAK_BONUS_FOR = {
     Metal: { Fire: 5 },
-    Water: { Lightning: 2, Fire: 5 },
+    Fire: { Water: 5 },
+    Water: { Lightning: 2 },
     Psychic: { Darkness: 5 },
     Darkness: { Fighting: 5 }
   };
