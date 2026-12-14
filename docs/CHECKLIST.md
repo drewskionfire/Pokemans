@@ -2371,3 +2371,24 @@ Damage, AI choice and turn order are the real code.
       0.84rem and wrapped. Below 350 px the player name is 0.72rem and stays on one line:
       87 px of text plus 54 px of pill and gap in 143 px. The card keeps its width and the
       sprite and platform rules do not change.
+
+## Gengar cut art
+
+- [x] Sources: front `https://files.catbox.moe/snk04k.png` (920 x 947) and back
+      `https://files.catbox.moe/ttpq23.png` (96 x 96). Kept as
+      `assets/front-sprites/gengar.png` and `assets/back-sprites/gengar.png`.
+- [x] The front has a checkerboard drawn into the pixels, not transparency: the white
+      (255, 255, 255) and pale grey (230, 231, 231) squares add up to 401,468 pixels. Both
+      colours were filled from the border, so the white teeth and the eye highlight stayed.
+      The result has no pale fringe.
+- [x] Size. The front art was 920 px wide, so it was cut to 45 px: it reads 1.79 px per art
+      pixel, inside the roster's 0.97 to 2.31. A straight resize left white dots on the
+      silhouette, because the empty pixels still hold white, so the cut averages in
+      premultiplied alpha and then snaps each pixel to the art's 16 colours. The back is
+      native 96 x 96 with 55 x 54 of art, which reads 1.95 px per art pixel (roster 1.34 to
+      3.36).
+- [x] `tools/cut-sprites.py forms` writes `sprites/Gengar094F.png` (47 x 47) and
+      `sprites/Gengar094B.png` (57 x 57). The source art touches the frame on all four sides
+      by 1 to 17 px, which is under 1 px at game size, so nothing is cut off.
+- [ ] Gengar is not in the roster yet. He needs a type and a kit: Ghost is not one of the
+      seven chain types, and Darkness and Psychic are the two that fit the chain as it is.

@@ -46,6 +46,7 @@ ROSTER = [
 # name, dex, source slug. A form borrows the dex of the species it comes from.
 FORMS = [
     ("MegaBlastoise", 9, "mega-blastoise"),
+    ("Gengar", 94, "gengar"),
 ]
 
 
