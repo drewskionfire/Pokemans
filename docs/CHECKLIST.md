@@ -2931,3 +2931,35 @@ No code change. This records the analysis of the pair after the +5 test was drop
 - Do not try: Mew's numbers (all cliffs); a one-way Fighting resist on Mew (Mew goes to
   ~100, the pair widens, the field narrows); a 13th body for the 9.1% pair weight (it
   buys 15%); or the ten-hit bar (failed twice).
+
+## Psychic on Fighting at +5 with Cross Chop at 91.1%, December 2026
+
+The safe calibration from the analysis above: the +5 Psychic hit on Machop, paid by a
+0.4-point aim cut on Cross Chop (91.5% -> 91.1%), both seeds, full field. The test build
+read `?v=73`. Gengar's kit is unchanged.
+
+- Pair, 132 games each way per seed. Seed 987654: Mew 88.6% (117/132), Machop 6.8%
+  (9/132). Seed 20261210: Mew 90.2% (119/132), Machop 7.6% (10/132). Pooled: Mew 91.1%
+  (481/528), Machop 8.9% (47/528). The pair is the same game for game as the +5-only run:
+  no decisive hit fell in the 0.4% aim band, so 0.4 aim does not move this pair.
+- Field, 132 battles per foe. Seed 987654: Bulbasaur 51.7, Squirtle 50.8, Machop 49.9,
+  Oddish 49.9, Psyduck 48.7, Steelix 46.6, Gengar 46.4, Pikachu 45.7, Vulpix 45.5,
+  Mew 45.3, Tyranitar 45.3, Charmander 45.0. Spread 6.7, mean 47.6.
+  Seed 20261210: Machop 51.2, Oddish 50.3, Squirtle 50.1, Bulbasaur 49.6, Psyduck 48.2,
+  Steelix 47.7, Pikachu 45.6, Gengar 45.5, Vulpix 45.4, Charmander 45.2, Tyranitar 45.2,
+  Mew 44.0. Spread 7.2, mean 47.3.
+- Against the +5-only run (6.5 and 7.9) the cut bought 0.7 at seed 20261210 and cost 0.2
+  at seed 987654. It was 0.3 short of the 1.0 that pair cost at 20261210.
+- Against live (6.5 and 6.9) both seeds are wider: 6.7 and 7.2. Mew is the floor at
+  20261210 (44.0) and Bulbasaur the top at 987654 (51.7).
+- Why 987654 got wider: a Machop miss gives the win to his foe, and Bulbasaur is the top
+  there. Bulbasaur went 51.5 -> 51.7 while Mew stayed 45.3 and Charmander 45.0.
+- Machop's own rate fell 1.0 (50.9 -> 49.9) and 0.7 (51.9 -> 51.2), so 0.4 aim bought
+  1.0 and 0.7 points against the +5-only run. The other ten bodies each moved 0.0 to 0.2,
+  all in their Machop cell. Every run read done 1452, heads 726, badFoe 0.
+- Verdict: dropped. Seed 20261210 is 0.3 over the 6.9 gate and seed 987654 is 0.2 over
+  live, so the build is reverted. The live site stays at `?v=72`, and Gengar's kit is
+  unchanged.
+- Next step, reasoning only: 0.1 more aim on Cross Chop (91.1 -> ~91.0) covers the last
+  0.3 at 20261210, but it lifts Bulbasaur again at 987654. A pair of steps is needed: ~0.1
+  more on Cross Chop and ~0.1 on Razor Leaf (Bulbasaur 95.5 -> 95.4) to hold that top.
