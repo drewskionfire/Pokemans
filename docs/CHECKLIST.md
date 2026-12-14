@@ -2963,3 +2963,38 @@ read `?v=73`. Gengar's kit is unchanged.
 - Next step, reasoning only: 0.1 more aim on Cross Chop (91.1 -> ~91.0) covers the last
   0.3 at 20261210, but it lifts Bulbasaur again at 987654. A pair of steps is needed: ~0.1
   more on Cross Chop and ~0.1 on Razor Leaf (Bulbasaur 95.5 -> 95.4) to hold that top.
+
+## Psychic on Fighting at +4 with Cross Chop at 90.7%, December 2026
+
+The next calibration from the analysis: a +4 Psychic hit on Machop, paid by a 0.8-point
+aim cut on Cross Chop (91.5% -> 90.7%), plus a 0.3-point Razor Leaf cut on Bulbasaur
+(95.5% -> 95.2%) because he was the top at seed 987654. Both seeds, full field. The test
+build read `?v=73`. Gengar's kit is unchanged.
+
+- Pair, 132 games each way per seed. Seed 987654: Mew 79.5% (105/132), Machop 13.6%
+  (18/132). Seed 20261210: Mew 78.8% (104/132), Machop 15.2% (20/132). Pooled: Mew 79.2%
+  (209/264), Machop 14.4% (38/264). The +4 opened the pair 11.4 points (90.2 -> 78.8) at
+  20261210, against the +5 build.
+- Field, 132 battles per foe. Seed 987654: Bulbasaur 50.9, Squirtle 50.9, Machop 50.2,
+  Oddish 49.9, Psyduck 48.8, Steelix 46.8, Gengar 46.6, Pikachu 45.9, Tyranitar 45.5,
+  Vulpix 45.5, Charmander 45.2, Mew 44.5. Spread 6.4, mean 47.6.
+  Seed 20261210: Machop 51.2, Oddish 50.5, Squirtle 50.2, Bulbasaur 49.4, Psyduck 48.3,
+  Steelix 47.8, Gengar 45.7, Pikachu 45.7, Tyranitar 45.7, Vulpix 45.5, Charmander 45.3,
+  Mew 43.1. Spread 8.1, mean 47.4.
+- Every run read done 1452, heads 726, badFoe 0.
+- Against the +5 build (6.7 and 7.2): Mew fell 0.8 (45.3 -> 44.5) and 0.9 (44.0 -> 43.1),
+  and Machop went 49.9 -> 50.2 and 51.2 -> 51.2. His pair wins doubled (9 -> 18 and
+  10 -> 20), which paid for the 0.8 aim cut and left him where he was. So the cut paid
+  for the +4 step and no more. The other ten bodies moved within 0.5 points.
+- The Razor Leaf cut took Bulbasaur 51.7 -> 50.9 at seed 987654 and 49.6 -> 49.4 at
+  20261210: about 0.8 and 0.2 points of his field rate for 0.3 aim. Seed 987654 fell to
+  6.4, which is under live (6.5), because the cut lowered the top faster than Mew fell.
+- Verdict: dropped. Seed 20261210 is 8.1 against the 6.9 gate and 1.2 over live, because
+  Mew is the floor there (43.1) and Machop the top (51.2), so the spread is the pair gap
+  again. The live site stays at `?v=72`, and Gengar's kit is unchanged.
+- Next step, reasoning only: the +4 cannot pass at 20261210 without lifting Mew as well as
+  cutting Cross Chop. The +5 build was 0.3 short there (7.2), which is about 3 more points
+  of pair closure or about 3.3 points of Cross Chop aim (91.1 -> ~90.8). That lifts
+  Bulbasaur at 987654 by an estimated 0.2 to 0.3, and the 0.3 Razor Leaf cut measured
+  here (0.8) would cover it. That is the smallest pair of steps left: Cross Chop near
+  90.8 and Razor Leaf near 95.3, with the +5 Psychic step.
