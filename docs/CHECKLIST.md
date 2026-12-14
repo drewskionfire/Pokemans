@@ -2702,7 +2702,62 @@ The first run failed on three bodies: Squirtle 17.8/18.4, Steelix 59.3/59.7, Tyr
       sit 10 points or more from the mean. The bar needs a hit-count design, not HP
       guesses: put every body on the same number of hits and use aim to separate them. The
       build stays in `d4f6552`; the live site is back on the five-hit field at `?v=71`.
-- [ ] Next design for the bar: (1) use `tools/cliff-report.cjs` to place every body on
+- [x] Next design for the bar: (1) use `tools/cliff-report.cjs` to place every body on
       the same hit count at 60 DMG, with its item counted; (2) give Squirtle a special that
       is not a cliff, for example a fixed share of the foe's bar or a hit that always
-      leaves the foe on 1 HP; (3) then tune with aim, not HP.
+      leaves the foe on 1 HP; (3) then tune with aim, not HP. Tried: see "Third pass"
+      below.
+
+### Third pass: equal hit counts and a 1-HP special, December 2026
+
+The second pass put most bodies on 11 hits and Squirtle on 9, and the field was 20.5
+and 21.0 wide. This pass puts every body on the same ten hits at 60 DMG, with the item
+counted, and replaces the special's multiplier with a fixed result.
+
+- [x] Berry 25 -> 50, so one use keeps about its share of the longer bar. Leftovers
+      stays 5: a turn heal is paid twice as often over ten turns.
+- [x] `tools/cliff-report.cjs --place` gives the band for 10 hits at 60 DMG with the
+      item: 491-550 for a Berry body and 501-555 for a Leftovers body. Every bar sits
+      near the middle: 520 HP with the Berry and 528 with Leftovers. The report then
+      reads 10 hits for all twelve at 60 DMG. A +5 or +10 weakness hit reads 9; the
+      +2 Lightning hit on Water reads 10.
+- [x] Squirtle's special always leaves the foe on 1 HP, and finishes a foe that is
+      already on 1 HP. The unlock is still 25% of the foe's bar and the special still
+      strikes first. It cannot win a fight from a full bar, and no HP or DMG step turns
+      it into a kill. It fired 1275 of 1452 times at seed 987654 and 1267 of 1452 at
+      seed 20261210.
+- [x] Gengar keeps his kit: type, stats, moves, ability, item and art. Only his bar
+      and his aim moved with the field.
+- [x] First field run, 132 battles per foe. Seed 987654: Charmander 42.6, Squirtle
+      33.9, Machop 50.9, Mew 58.3, Pikachu 47.1, Bulbasaur 50.2, Tyranitar 45.8,
+      Steelix 31.9, Vulpix 45.8, Oddish 53.3, Psyduck 56.1, Gengar 57.6. Spread 26.4,
+      mean 47.8. Seed 20261210: Charmander 43.6, Squirtle 34.2, Machop 50.8, Mew 57.5,
+      Pikachu 46.8, Bulbasaur 50.0, Tyranitar 45.3, Steelix 32.5, Vulpix 45.1, Oddish
+      50.4, Psyduck 57.8, Gengar 56.8. Spread 25.3, mean 47.6. The low bodies were
+      Steelix and Squirtle; the top were Mew, Gengar and Psyduck.
+- [x] Aim pass, one accuracy step per body: Charmander 99 -> 100, Squirtle 90.5 -> 95,
+      Machop 91.5 -> 91, Mew 100 -> 97, Pikachu 93.5 -> 94, Bulbasaur 95.5 -> 95,
+      Tyranitar 97 -> 98, Steelix 96 -> 100, Oddish 96 -> 95, Psyduck 95 -> 92.5,
+      Gengar 98 -> 96. Vulpix stays at 100.
+- [x] Second field run, same seeds and battles. Seed 987654: Charmander 45.7, Squirtle
+      46.9, Machop 48.8, Mew 47.7, Pikachu 49.3, Bulbasaur 49.5, Tyranitar 47.6,
+      Steelix 44.6, Vulpix 44.1, Oddish 49.4, Psyduck 49.2, Gengar 50.6. Spread 6.5,
+      mean 47.8. Seed 20261210: Charmander 44.3, Squirtle 46.3, Machop 50.2, Mew 47.4,
+      Pikachu 50.7, Bulbasaur 48.6, Tyranitar 47.1, Steelix 46.1, Vulpix 43.7, Oddish
+      47.7, Psyduck 51.0, Gengar 48.5. Spread 7.3, mean 47.6. The two-seed mean spread
+      is 6.9 and the pooled spread is 6.2; the live five-hit field is 6.9 at both seeds.
+- [x] What the pass taught: at ten equal hits a 5-to-10% aim gap decides the race.
+      Squirtle's 90.5% aim lost the mirror to Psyduck's 95%, and the aim pass moved him
+      and Steelix about 13 points. The equal bars also make every weakness of +5 or
+      more a whole hit, so the type pairs are as wide as the five-hit field: 26 of 66
+      pairs are over 20 points against 24 at live. The worst is Vulpix vs Oddish
+      97.7/1.1 against Machop vs Mew 96.6/2.3 at live. The field width is at the live
+      level but does not beat it at both seeds.
+- [x] Verdict: not shipped. The live site stays on the five-hit field at `?v=71`; the
+      equal-bar build is in `b441454`. The 1-HP special and the `--place` mode are kept
+      for the next pass.
+- [ ] Next lever for the pairs: the middle of each band makes +5 and +10 the same size,
+      because both cross the 9-hit line. The top of a band (Berry 550, Leftovers 555)
+      keeps a +5 hit at 10 hits and a +10 hit at 9, but a 59-damage attacker then needs
+      11 hits. Decide which cost is smaller, or scale the weakness bonus on the ten-hit
+      bar.
