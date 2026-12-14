@@ -8,7 +8,7 @@
 // Run from the repo root:
 //   node tools/cliff-report.cjs            // the flagged pairs and a summary
 //   node tools/cliff-report.cjs --all      // all 132 ordered pairs, one line each
-//   node tools/cliff-report.cjs --place    // the HP band for 10 hits at 60 DMG, and its middle
+//   node tools/cliff-report.cjs --place    // the HP band for 10 hits at 60 DMG, its middle and its top
 //
 // The model, so the numbers can be checked:
 // - Each side uses its strongest move (the same rule the fixed-foe batch uses).
@@ -195,11 +195,14 @@ function boundary(dmg, defender, hits) {
 }
 
 // The HP band that makes a body need exactly HITS hits from a flat DMG hit, with
-// its item counted, and the middle of that band. `--place` prints it for every body.
+// its item counted, plus the middle and the top of that band. `--place` prints it
+// for every body. The top is the HP where the next hit count starts at +1, so a
+// smaller weakness hit still needs HITS hits there.
 function placeBodies() {
   const DMG = 60;
   const HITS = 10;
   console.log('Placement at ' + DMG + ' DMG: the HP band that needs exactly ' + HITS + ' hits, item counted.');
+  console.log('The top of the band keeps a +5 weakness hit on ' + HITS + ' hits and makes a +10 hit ' + (HITS - 1) + '.');
   ORDER.forEach((k) => {
     const mon = ROSTER[k];
     const hitsAt = (hp) => killAttacks(DMG, Object.assign({}, mon, { maxHp: hp }));
@@ -219,8 +222,12 @@ function placeBodies() {
       return;
     }
     const middle = Math.round((lo + hi) / 2);
+    const where = mon.maxHp === hi ? ', at the top' : mon.maxHp === middle ? ', at the middle' : '';
     console.log(mon.name + ' (' + (ITEMS[mon.item] ? ITEMS[mon.item].name : 'no item') + '): ' +
-      lo + '-' + hi + ' HP -> ' + middle + ' (now ' + mon.maxHp + ')');
+      lo + '-' + hi + ' HP -> middle ' + middle + ', top ' + hi + ' (now ' + mon.maxHp + where + ')');
+    const check = (dmg) => killAttacks(dmg, Object.assign({}, mon, { maxHp: hi }));
+    console.log('   at ' + hi + ': plain ' + check(DMG) + ' hits, +5 ' + check(DMG + 5) +
+      ' hits, +10 ' + check(DMG + 10) + ' hits.');
   });
 }
 
