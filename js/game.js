@@ -193,12 +193,14 @@
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
       // stat change cannot flip a pair by one hit. Cross Chop's aim went 92% -> 93% in
       // the field pass, which is a small lift rather than a whole DMG step.
+      // The 12-Pokémon pass put him at 51.4%, second of twelve, so his aim went one point
+      // down to 93% and he reads 49.7%.
       maxHp: 290,
       attack: 30,
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.94 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.93 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -243,12 +245,15 @@
       // The kits then put him at 44.6%, the bottom of the eleven, and a Berry took him to
       // 54.4% at 100%, which is the top. The aim is the lever that works in both
       // directions, so Psychic is 98.5% and he reads 51.7%.
+      // The twelfth body is a third Darkness foe, and it lands on his weakness: he fell to
+      // 40.2%, the bottom again. HP, ATK and the Berry are all cliffs here (see above), and
+      // Psychic had 1.5 points of aim left, so it is 100% and he reads 44.6%.
       maxHp: 290,
       attack: 27,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 0.985 },
+        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 1 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -300,12 +305,14 @@
       // small step his 47.4% needed. The field pass took the aim to 97%, and the kit
       // pass made him the top of the field at 52.3%, so the aim came half a step back to
       // 96.5% and he reads 49.5%.
+      // The 12-Pokémon field put him at 51.4%, the top of twelve, so Razor Leaf went one
+      // point down to 95.5% and he reads 49.5% again.
       maxHp: 290,
       attack: 28,
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.965 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.955 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -420,9 +427,12 @@
     },
 
     // The second Grass Pokémon. Grass is weak to Fire, so Charmander and Vulpix land the
-    // weakness hit on him. The kit copies Bulbasaur, and Razor Leaf takes the same aim, so
-    // the two Grass bodies can be compared at the same numbers: he reads 50.3 over three
-    // seeds, against Bulbasaur's 50.9.
+    // weakness hit on him. The kit copies Bulbasaur, and Razor Leaf aims with him, so the
+    // two Grass bodies can be compared at the same numbers: he read 50.3 over three seeds
+    // against Bulbasaur's 50.9.
+    // With twelve bodies he was the top of the field at 53.9%, because the two Grass
+    // bodies miss less than any other body. Razor Leaf went 98% -> 96.5% (50.9%) and then
+    // to 96% (50.1%), half a point over Bulbasaur's aim so the two are not the same card.
     oddish: {
       id: 'oddish',
       name: 'Oddish',
@@ -436,7 +446,7 @@
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.98 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.96 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },

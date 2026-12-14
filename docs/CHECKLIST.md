@@ -2465,10 +2465,20 @@ Damage, AI choice and turn order are the real code.
       the battle drew the SVG at the same sizes, 60 px and 107.5 px.
 - [x] Picker at 480: 12 cards in 4 + 4 + 4, all above the fold (grid 503 px of 503). The
       record line now counts 12: "1/12 collected" after one win.
-- [ ] The field is wider with twelve. At seed 20261210, 132 battles against each of the 11
-      foes: Mew 40.2, Charmander 43.9, Pikachu 44.5, Tyranitar 44.7, Vulpix 44.7, Steelix
+- [x] The field was wider with twelve: at seed 20261210, 132 battles against each of the
+      11 foes, Mew 40.2, Charmander 43.9, Pikachu 44.5, Tyranitar 44.7, Vulpix 44.7, Steelix
       46.8, Gengar 47.2, Psyduck 48.0, Squirtle 49.7, Bulbasaur 51.2, Machop 51.4, Oddish
-      53.9. That is a spread of 13.7 points, against 5.4 on eleven. Gengar sits on the mean
-      of the twelve, so his own fit is done. The next pass is a balance job on this field:
-      Mew is the low end (a third Darkness foe now lands on his weakness), and Oddish and
-      Machop are the top.
+      53.9. That is a spread of 13.7 points, against 5.4 on eleven.
+- [x] First pass, same seed and battles: Mew Psychic 98.5% -> 100% (40.2 -> 44.2), Machop
+      Cross Chop 94% -> 93% (51.4 -> 49.4), Oddish Razor Leaf 98% -> 96.5% (53.9 -> 50.9).
+      Spread 13.7 -> 7.3. Aim is the small step: one point is about 2.7 points of rate.
+- [x] Second pass, same seed and battles: Bulbasaur Razor Leaf 96.5% -> 95.5%, Oddish
+      Razor Leaf 96.5% -> 96%. Spread 7.3 -> 6.0, mean 47.2. Field: Oddish 50.1, Squirtle
+      50.0, Machop 49.7, Bulbasaur 49.5, Psyduck 48.0, Gengar 47.7, Steelix 47.5, Tyranitar
+      45.7, Pikachu 45.1, Vulpix 44.8, Mew 44.6, Charmander 44.1.
+- [x] Gengar's kit did not change in either pass. His rate went 47.2 -> 47.7 because the
+      field around him changed: the two Grass bodies that beat him miss a little more.
+- [x] The Pikachu/Squirtle pair reads 147 of 264 (55.7%) at seed 20261210, the same as
+      before both passes, because neither body changed.
+- [ ] These two passes were measured at one seed, 20261210. A three-seed field check is the
+      next job if a number at the edge moves again.
