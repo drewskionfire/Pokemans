@@ -2488,3 +2488,101 @@ Damage, AI choice and turn order are the real code.
       land on his weakness, and his aim is now at 100%. The next lever there is the
       Psychic-on-Darkness bonus or his held item, not accuracy. Charmander is the other
       low body at both seeds, and his aim is at 99%.
+
+## Mechanics pass: options and order, December 2026
+
+The twelve sit at a spread of 6.0 and 6.7. Almost every gap left is a hit count: five hits
+of 59 are 295 against the 290 bar, so one miss or one extra turn decides the pair. A new
+mechanic either adds a smooth lever or a new cliff. Each entry gives its size, its cost and
+its risk. Nothing here is built. Gengar is left alone.
+
+### The gate: more hits per fight
+
+- [ ] Rescale every body and every hit, for example 600 HP against 60 DMG. A fight is then
+      ten hits, and the flat +10 weakness hit is a tenth of a fight instead of a fifth. Why
+      it comes first: every smooth mechanic below is a cliff at five hits. Cost: all twelve
+      bars, the two heal numbers (5 and 25), every HUD number and every tuning note. The
+      special stays at 1.9x of his own best move, so it scales with him. Feasibility: high
+      as code (numbers only), low as tuning time (three to four full passes). Risk: the
+      fight feels slower and the log is twice as long.
+- [ ] What the gate unlocks: STAB (1.5x on own-type moves) and the real 2x / 0.5x chart.
+      Both are the right rules for a longer fight and both break this one: 2x of 59 is 118,
+      a three-hit kill. The flat +10 exists because of that.
+
+### Smooth levers, no new system
+
+- [ ] Damage roll band. Each hit now rolls 0.92 to 1.08 (+/-8%). One constant. A wider band
+      crosses cliffs more often and makes the rates noisy; a narrower band makes the game
+      more certain. Cost: one line, one full run per band. Risk: a 2-point tuning step
+      disappears inside a wider band. Try 0.88 to 1.12 and 0.95 to 1.05.
+- [ ] Type-boost held item (+5 to one type, in place of the Berry). One number, no new
+      rules, and it gives Mew and Charmander a lever that is not aim. Cost: one item, one
+      field run. Risk: small on the holder and invisible in most pairs.
+- [ ] A second ability per body, one of the two picked at battle start. Doubles the kit
+      space without a new rule. Cost: one table and one coin. Risk: it adds per-battle
+      variance, so the batch needs both variants measured, and it raises the spread before
+      it lowers it.
+- [ ] Multi-hit move (two or three hits that add up to one hit's damage). Gives a smaller,
+      repeatable damage step and smooths the roll. Rule: the weakness bonus applies once
+      per move, never per hit, or it doubles or triples. Cost: a move flag and a loop in
+      `performAttack`.
+
+### One stat more
+
+- [ ] Defence stat (one number, cuts every incoming hit). A second knob besides ATK and HP,
+      and it helps bodies whose ATK sits on a cliff (Mew at 27, Steelix at 24). At five hits
+      a flat cut is another cliff; at ten hits it is smooth. Cost: one field, one
+      subtraction, one HUD slot.
+- [ ] Speed stat and a fixed turn order. It replaces the coin flip, which is in the brief,
+      so it needs your yes first. It gives the priority moves and the natures a job. Cost:
+      a new number on every body and a new HUD line. Every rate moves, because the first
+      mover changes.
+- [ ] Stat stages (a +10% ATK move, once per battle). Costs a turn to gain a smaller hit
+      count. At five hits the turn is worth more than the buff; at ten it is a fair trade.
+      Cost: a move flag and one flag on the fighter.
+
+### New systems, later
+
+- [ ] Status: burn (5 a turn), paralysis (skip a turn), sleep (one turn). A skipped turn
+      decided a pair on its own in the kit pass, where the one-use saves took the spread to
+      36.4 points. Gate: the ten-hit bar. Cost: a status flag, a turn check, a HUD line, a
+      cure rule and an AI rule.
+- [ ] Critical hits (5% to 6%, 1.5x). Drama, not balance: it pulls every rate toward 50% by
+      adding a lucky turn. Only after the bar, and the batch must count crits, or the rate
+      cannot be read. Cost: one roll and one log line.
+- [ ] Healing move (25 HP once, or drain half the damage). The Berry shows the size: 25 HP
+      is a fifth of a bar, which turns a five-hit body into a six-hit body. Cost: a move
+      flag and a heal call.
+
+### Choices the batch cannot see
+
+- [ ] The batch always clicks the strongest move and the special. A mechanic that punishes
+      a bad choice (move lock, cooldown, guard) reads as free in the batch, and a mechanic
+      that needs a choice (status move, buff, switch) reads as unused. Each new choice needs
+      a harness rule before its rate means anything. This is the contract that keeps two
+      runs comparable.
+
+### Measurement and order
+
+- [ ] Cliff report first: a tool that prints, for each of the 132 ordered pairs, the hits
+      to knock out on both sides at the mean damage, and flags the pairs where one point or
+      one miss crosses a boundary. It changes no game file, so no `?v=` bump. It names the
+      pairs that tuning cannot fix.
+- [ ] Then one mechanic per pass, two seeds, 132 battles against each foe, the full field
+      every time. A field run costs about 11 minutes per seed on two cores.
+- [ ] Order: cliff report, then the ten-hit bar, then STAB and the real chart on that bar,
+      then crits, then status and stages. A passive number (item, defence) can go earlier
+      if a body needs a lever now.
+- [ ] Do not bring back the one-use saves, No Guard or a second flat type cut at five hits.
+      Each was measured and each breaks a pair.
+
+### Deployment
+
+- [ ] Every step is one commit: the code, the `?v=` bump, the note here, the push, then a
+      live check after 3 to 4 minutes. A doc-only step skips the bump, because no asset
+      changes.
+- [ ] The ten-hit bar is one commit of its own. It changes every number, so it must not
+      share a commit with a mechanic. Keep the old numbers in the comment, as the field
+      notes do now.
+- [ ] If a mechanic fails, revert that one commit. The `?v=` bump makes the browser take
+      the old file, so no cache rule is needed.

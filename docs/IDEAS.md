@@ -1,7 +1,9 @@
 # Ideas for later
 
 Not built yet. This is the list of things to add once the core system is set up and the
-seven Pokémon hold near even in the fixed-foe batch.
+seven Pokémon hold near even in the fixed-foe batch. The December 2026 mechanics checklist
+in `docs/CHECKLIST.md` puts the near-term items in order, with cost and risk. Read that
+list first.
 
 How to read an entry: **What** it is, **Why** it helps, **Needs** what must exist first.
 The priority marks are my reading, not a promise.
