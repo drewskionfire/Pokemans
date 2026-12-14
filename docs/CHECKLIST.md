@@ -2794,3 +2794,52 @@ and a +10 hit needs 9. The field opens wide instead.
 - [x] Verdict: not shipped. The live site stays on the five-hit field at `?v=71`. The
       top-of-band build is in `fe0ac03`. The `--place` top and the +5/+10 check stay
       for the next pass.
+
+### Fifth pass: the four slow bodies at 60 DMG, December 2026
+
+The top of every band put 68 of the 264 sides on 11 hits at 58 or 59 DMG. This pass
+raises the four slow bodies to 60 DMG on their best move, so no side sits on that
+cliff. Gengar is not one of them and his block is unchanged.
+
+- [x] Move power, one point on three bodies and two on Steelix: Charmander Flame
+      Burst 49 -> 50, Vulpix Fire Spin 49 -> 50, Mew Psychic 50 -> 51, Steelix Iron
+      Tail 50 -> 52. Type, accuracy, attack, ability, item and art stay as they were.
+      The build bumped `?v=` to 75.
+- [x] `tools/cliff-report.cjs --all` over the 264 sides: 224 read 10 hits (198 at 60
+      DMG, 14 at 61, 4 at 62, 4 at 65, 4 at 66), 30 read 9 at a +10 weakness hit
+      (70/71), and 10 read 11 to 13 at Heatproof or the Metal resist (55/50). No side
+      reads 58 or 59. The `--place` check still reads plain 10, +5 10 and +10 9 on
+      every bar.
+- [x] Field run, 132 battles per foe, both seeds, one run each, the build in
+      `669a13e`. Seed 987654: Charmander 58.4, Squirtle 58.1, Vulpix 56.8,
+      Bulbasaur 49.0, Psyduck 49.0, Oddish 48.3, Tyranitar 46.8, Steelix 46.7,
+      Mew 44.4, Machop 43.0, Pikachu 39.1, Gengar 36.6. Spread 21.8, mean 48.0.
+      Seed 20261210: Vulpix 57.4, Charmander 56.7, Squirtle 55.0, Bulbasaur 49.1,
+      Oddish 47.9, Tyranitar 46.1, Steelix 46.0, Psyduck 45.9, Mew 42.5, Machop
+      41.5, Pikachu 39.5, Gengar 34.5. Spread 22.9, mean 46.8. The two-seed mean
+      spread is 22.3 and the pooled spread is 22.0, against 6.9 at live. All 24 runs
+      read done 1452, heads 726 and badFoe 0.
+- [x] Pairs: 29 of 66 are over 20 points from even, against 34 in the fourth pass and
+      21 at live by the same count. Charmander beats Bulbasaur and Oddish 264 of 264
+      over the two seeds, and Vulpix beats Bulbasaur and Oddish 264 of 264.
+- [x] Squirtle's special fired 1407 of 1452 times at seed 987654 and 1394 of 1452 at
+      seed 20261210.
+- [x] The fix moved the two bottoms: Steelix went from 26.8/25.8 to 46.7/46.0 and Mew
+      from 35.5/35.0 to 44.4/42.5. Charmander and Vulpix fell about 2 points
+      (58.4/56.7 and 56.8/57.4 against 60.6/59.0 and 59.5/59.2). Reasoning: their own
+      step did not change their race against most of the field, while Steelix and Mew,
+      two of their foes, stopped needing 11 hits. At seed 987654 Steelix went from 66
+      to 96 wins of 132 against Charmander.
+- [x] Gengar keeps his kit. This pass changes no line in his block; he reads 36.6/34.5,
+      the bottom of the field.
+- [x] Cause of the remaining width, reasoning: on ten hits a +10 weakness hit is a
+      whole extra hit (70 against 60), so the pairs with a +10 hit sit at the top and
+      win every game against the bodies that take it. The +5 and +2 hits do not cross
+      the 10-hit line. Aim sets the rest of the order: Squirtle at 95% sits at 58 and
+      Gengar at 96% sits at 35, because the special and the type pairs carry the top.
+- [x] Verdict: not shipped. The live site stays on the five-hit field at `?v=71`. The
+      fixed top-of-band build is in `669a13e`. The spread is 22.3 against 6.9, so the
+      top-of-band design still does not pass the gate.
+- [x] Next lever, if the bar is tried again: scale the weakness bonus on the ten-hit
+      bar. The +10 hit is one whole hit there and makes the 264-of-264 pairs; the +5
+      and +2 hits do not. HP and aim no longer touch that split.
