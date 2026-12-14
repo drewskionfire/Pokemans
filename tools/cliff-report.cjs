@@ -13,7 +13,7 @@
 // - Each side uses its strongest move (the same rule the fixed-foe batch uses).
 // - Damage is the mean over the 0.92 to 1.08 roll: power + round(attack * 0.35),
 //   plus the weakness bonus, minus the resist and Heatproof.
-// - Sitrus Berry (25 under half HP) and Leftovers (5 at the end of a turn) are on.
+// - Sitrus Berry and Leftovers are on. Their heals come from ITEMS in js/game.js.
 // - The hit counts and the +1 flag use no turn-order bonus, so they describe the
 //   body pair. The race for the miss flag uses the real rule: Analytic is +4 for
 //   the side that moves second, and the coin picks the order.

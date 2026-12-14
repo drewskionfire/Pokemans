@@ -81,10 +81,14 @@
     analytic: { name: 'Analytic', text: '+4 DMG when it moves second', second: 4 }
   };
 
-  // Leftovers heals every turn. The berry fires once, under half HP.
+  // Leftovers heals every turn. The berry fires once, under half HP. At the ten-hit bar
+  // the Berry doubles to 50, because one use must hold its share of the bar. Leftovers
+  // stays at 5: it is paid every turn, and a ten-turn fight pays it twice as often as a
+  // five-turn one, so 5 holds its old share of a whole fight (50 HP of 580). At 10 the
+  // four holders would gain twice the heal they have now.
   const ITEMS = {
     leftovers: { name: 'Leftovers', text: 'Heals 5 HP each turn', heal: 5 },
-    sitrus: { name: 'Sitrus Berry', text: 'Heals 25 HP once, under half HP', heal: 25, below: 0.5 }
+    sitrus: { name: 'Sitrus Berry', text: 'Heals 50 HP once, under half HP', heal: 50, below: 0.5 }
   };
 
   // The "in a pinch" trio and Flash Fire check this share of the bar.
@@ -103,6 +107,14 @@
     Dragon: 'Colorless'
   };
 
+  // Ten-hit bar, December 2026: every bar is doubled and the damage per hit is not, so a
+  // five-hit fight is a ten-hit fight. The Berry doubles with the bar; Leftovers stays at
+  // 5 for the reason above it. The notes
+  // inside each body were written at the five-hit scale; the numbers they name are half of
+  // the bars below, and they are kept as the record of how the aim and ATK values were
+  // found. Gengar keeps his kit: same type, moves, ability, item, attack and art. Only his
+  // bar doubles with everyone else. Squirtle's special stays 1.9x, so its share of the bar
+  // halves; the first field run says whether that needs a step.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -122,7 +134,7 @@
       // The AI weakness fix then made every Water foe pick Aqua Tail, and he fell to
       // 44.5%. One more point of aim took him to 45.0%; the smaller Water hit on Fire
       // below carries the rest of the step.
-      maxHp: 290,
+      maxHp: 580,
       attack: 29,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
@@ -144,7 +156,7 @@
       // always wins the turn that decides a five-hit race: at 290 HP he won 75.3% of his
       // games, at 245 HP 59.5%, at 240 HP 46.0%. 242 is the midpoint. HP is a steep lever
       // for him because four foe hits are worth about 240. His best move makes 60 DMG.
-      maxHp: 242,
+      maxHp: 484,
       attack: 24,
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
@@ -205,7 +217,7 @@
       // 987654 and the field spread 6.7 -> 9.9. Cross Chop pays for it at 91.5%: the
       // type rule stays on the card and the field comes back. One point of aim is about
       // 2.7 points of rate, so 1.5 points is the step that fits the +5.
-      maxHp: 290,
+      maxHp: 580,
       attack: 30,
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
@@ -258,7 +270,7 @@
       // The twelfth body is a third Darkness foe, and it lands on his weakness: he fell to
       // 40.2%, the bottom again. HP, ATK and the Berry are all cliffs here (see above), and
       // Psychic had 1.5 points of aim left, so it is 100% and he reads 44.6%.
-      maxHp: 290,
+      maxHp: 580,
       attack: 27,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
@@ -280,7 +292,7 @@
       // takes one at last. Machop gets the weakness hit on him.
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
       // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
-      maxHp: 290,
+      maxHp: 580,
       attack: 28,
       moves: [
         { name: 'Thunder Shock', type: 'Lightning', power: 35, accuracy: 1 },
@@ -317,7 +329,7 @@
       // 96.5% and he reads 49.5%.
       // The 12-Pokémon field put him at 51.4%, the top of twelve, so Razor Leaf went one
       // point down to 95.5% and he reads 49.5% again.
-      maxHp: 290,
+      maxHp: 580,
       attack: 28,
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
@@ -352,7 +364,7 @@
       // pays in the two Fire pairs and the Grass bodies outlast him: their Berry is worth
       // more than his Leftovers in a five-hit race. Both numbers were tried on the old
       // field, where they ran hot; on this field HP 300 is the smaller lift.
-      maxHp: 300,
+      maxHp: 600,
       attack: 30,
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
@@ -397,7 +409,7 @@
       // shrugs off Fire fits the type.
       ability: 'heatproof',
       item: 'leftovers',
-      maxHp: 320,
+      maxHp: 640,
       attack: 24,
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
@@ -427,7 +439,7 @@
       portraitBg: 'linear-gradient(145deg, #fff2e4, #f2b489)',
       ability: 'blaze',
       item: 'sitrus',
-      maxHp: 290,
+      maxHp: 580,
       attack: 29,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
@@ -452,7 +464,7 @@
       portraitBg: 'linear-gradient(145deg, #eef4ff, #a9b5e8)',
       ability: 'overgrow',
       item: 'sitrus',
-      maxHp: 290,
+      maxHp: 580,
       attack: 28,
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
@@ -477,7 +489,7 @@
       portraitBg: 'linear-gradient(145deg, #fffbe8, #f6d76a)',
       ability: 'torrent',
       item: 'leftovers',
-      maxHp: 290,
+      maxHp: 580,
       attack: 24,
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
@@ -503,7 +515,7 @@
       portraitBg: 'linear-gradient(145deg, #f6edff, #b18be0)',
       ability: 'analytic',
       item: 'sitrus',
-      maxHp: 290,
+      maxHp: 580,
       attack: 28,
       moves: [
         { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },

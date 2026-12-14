@@ -2631,3 +2631,29 @@ put Grass over Darkness and nothing else did.
       notes do now.
 - [ ] If a mechanic fails, revert that one commit. The `?v=` bump makes the browser take
       the old file, so no cache rule is needed.
+
+## Ten-hit bar, December 2026
+
+The cliff report said the field is decided by misses, not by one point of damage. This
+pass doubles every bar and keeps the damage per hit, so a five-hit fight becomes a ten-hit
+fight. It is one commit: the bars, the heals, `?v=68` and this note.
+
+- [x] HP x2: 290 -> 580 on the nine plain bodies, Squirtle 242 -> 484, Tyranitar 300 ->
+      600, Steelix 320 -> 640.
+- [x] Damage stays. Move power and ATK do not change, so the best hits stay 58 to 70 and
+      the weakness values stay +10, +5 and +2. At 60 DMG a 580 bar is 10 hits, 600 is 10,
+      640 is 11 and Squirtle's 484 is 9.
+- [x] Berry 25 -> 50: one use can hold its share of the bar (50 of 580 is the same 8.6%
+      as 25 of 290). Leftovers stays at 5. It is paid every turn, and ten turns pay it
+      twice as often as five, so 5 holds its share of a whole fight. At 10 Charmander
+      needed 16 hits on Tyranitar against 11; at 5 it is 14 against 11. The first check
+      rejected 10 before any run.
+- [x] Squirtle's special stays 1.9x (about 114) with the unlock at 25% of the foe's bar.
+      That is 20% of a 580 bar against 39% of a 290 bar. The first field run says whether
+      he needs a step.
+- [x] Gengar keeps his kit: same type, moves, ability, item, attack and art. Only his bar
+      doubles with everyone else's.
+- [ ] Retune order, after both seeds: (1) aim steps of 0.5 to 1 point on the outliers;
+      (2) HP or ATK only where a body is two or more hits away and aim has no room;
+      (3) Squirtle's special multiplier if he is the low body; (4) never Gengar.
+- [ ] Both seeds at 132 battles per foe: FILL
