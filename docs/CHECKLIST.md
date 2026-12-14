@@ -2480,5 +2480,11 @@ Damage, AI choice and turn order are the real code.
       field around him changed: the two Grass bodies that beat him miss a little more.
 - [x] The Pikachu/Squirtle pair reads 147 of 264 (55.7%) at seed 20261210, the same as
       before both passes, because neither body changed.
-- [ ] These two passes were measured at one seed, 20261210. A three-seed field check is the
-      next job if a number at the edge moves again.
+- [x] The same twelve at seed 987654: Bulbasaur 51.0, Squirtle 50.4, Oddish 49.5, Machop
+      49.0, Gengar 48.6, Psyduck 48.2, Steelix 46.2, Tyranitar 46.0, Mew 45.9, Pikachu
+      45.1, Vulpix 44.7, Charmander 44.3. Spread 6.7, mean 47.4.
+- [ ] The twelve sit about one point wider than the eleven did: 6.0 and 6.7 against 5.4 and
+      5.7 at the same two seeds. Mew is the low end at both, because three Darkness bodies
+      land on his weakness, and his aim is now at 100%. The next lever there is the
+      Psychic-on-Darkness bonus or his held item, not accuracy. Charmander is the other
+      low body at both seeds, and his aim is at 99%.
