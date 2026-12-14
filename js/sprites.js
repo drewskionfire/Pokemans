@@ -420,7 +420,38 @@ window.POCKET_ART = {
       <ellipse cx="24" cy="55" rx="7" ry="9" fill="#f4cf4a" stroke="#b98f18" stroke-width="3" transform="rotate(-20 24 55)"/>
       <ellipse cx="76" cy="55" rx="7" ry="9" fill="#f4cf4a" stroke="#b98f18" stroke-width="3" transform="rotate(20 76 55)"/>
       <circle cx="50" cy="34" r="21" fill="#f4cf4a" stroke="#b98f18" stroke-width="3"/>
-      <path d="M 43 44 q 7 5 14 0" fill="none" stroke="#d8bc60" stroke-width="2.2" stroke-linecap="round"/>`
+      <path d="M 43 44 q 7 5 14 0" fill="none" stroke="#d8bc60" stroke-width="2.2" stroke-linecap="round"/>`,
+
+  // Gengar, front view: the wide grin, the red eyes and the big pointed ears.
+  gengarFront: `
+      <path d="M 30 44 L 16 22 L 36 30 Z" fill="#a87fb0" stroke="#4b3c90" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 70 44 L 84 22 L 64 30 Z" fill="#a87fb0" stroke="#4b3c90" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 28 64 L 18 58 L 24 70 Z M 72 64 L 82 58 L 76 70 Z" fill="#a87fb0" stroke="#4b3c90" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="88" rx="9" ry="5.5" fill="#735e89" stroke="#4b3c90" stroke-width="2.6"/>
+      <ellipse cx="62" cy="88" rx="9" ry="5.5" fill="#735e89" stroke="#4b3c90" stroke-width="2.6"/>
+      <ellipse cx="50" cy="68" rx="22" ry="21" fill="#8764ad" stroke="#4b3c90" stroke-width="3"/>
+      <path d="M 29 66 Q 14 70 16 82 Q 22 84 26 78" fill="#8764ad" stroke="#4b3c90" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M 71 66 Q 86 70 84 82 Q 78 84 74 78" fill="#8764ad" stroke="#4b3c90" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="50" cy="38" r="22" fill="#8764ad" stroke="#4b3c90" stroke-width="3"/>
+      <ellipse cx="41" cy="35" rx="4.4" ry="5.2" fill="#ec4a5b"/>
+      <ellipse cx="59" cy="35" rx="4.4" ry="5.2" fill="#ec4a5b"/>
+      <circle cx="39.6" cy="33.2" r="1.6" fill="#ffffff"/>
+      <circle cx="57.6" cy="33.2" r="1.6" fill="#ffffff"/>
+      <path d="M 29 43 Q 50 60 71 43 Q 62 60 50 60 Q 38 60 29 43 Z" fill="#3b2457" stroke="#4b3c90" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 33 46 L 39 51 L 44 47 L 50 52 L 56 47 L 61 51 L 67 46" fill="none" stroke="#efe9f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+  // Gengar, back view: the round purple back, the ears and the head spikes.
+  gengarBack: `
+      <path d="M 30 44 L 16 22 L 36 30 Z" fill="#9473b4" stroke="#3b2b66" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 70 44 L 84 22 L 64 30 Z" fill="#9473b4" stroke="#3b2b66" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 28 64 L 18 58 L 24 70 Z M 72 64 L 82 58 L 76 70 Z" fill="#9473b4" stroke="#3b2b66" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 40 18 L 44 8 L 50 16 L 56 8 L 60 18" fill="#b48bbd" stroke="#3b2b66" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="88" rx="9" ry="5.5" fill="#4a294a" stroke="#3b2b66" stroke-width="2.6"/>
+      <ellipse cx="62" cy="88" rx="9" ry="5.5" fill="#4a294a" stroke="#3b2b66" stroke-width="2.6"/>
+      <ellipse cx="50" cy="68" rx="22" ry="21" fill="#5a4a9c" stroke="#3b2b66" stroke-width="3"/>
+      <path d="M 29 66 Q 14 70 16 82 Q 22 84 26 78" fill="#5a4a9c" stroke="#3b2b66" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M 71 66 Q 86 70 84 82 Q 78 84 74 78" fill="#5a4a9c" stroke="#3b2b66" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="50" cy="38" r="22" fill="#5a4a9c" stroke="#3b2b66" stroke-width="3"/>`
 };
 
 // The foe faces the player, so its Mega Blastoise needs a front view. It follows the
@@ -509,5 +540,7 @@ window.POCKET_ART_BOX = {
   oddishBack: '3.75 1.50 92.50 92.50',
   psyduckFront: '0.35 -1.00 99.30 99.30',
   psyduckBack: '0.35 -1.00 99.30 99.30',
+  gengarFront: '8.85 13.50 82.30 82.30',
+  gengarBack: '4.95 5.70 90.10 90.10',
   megaBlastoiseFront: '-1.10 -1.39 104.20 104.20',
 };

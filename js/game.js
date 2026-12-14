@@ -464,6 +464,31 @@
         { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.95 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
+    },
+
+    // The third Darkness Pokémon, with the Gengar art that is already cut. Darkness is
+    // weak to Grass, so Bulbasaur and Oddish land the weakness hit on him, and his own
+    // Darkness moves land the smaller +5 hit on Mew, the only Psychic body. Cursed Body
+    // needs a disabled move, which we do not have, so Analytic is the stand-in, like its
+    // other three holders. His body is the plain 290 and his best move makes 60. Aim is a
+    // steep lever on a six-hit race: at 95% he read 41.1, at 100% 51.5, so Dark Pulse sits
+    // at 98%, which reads 47.2 and 47.9 at two seeds and sits him on the mean of the field.
+    gengar: {
+      id: 'gengar',
+      name: 'Gengar',
+      dex: 94,
+      type: 'Darkness',
+      portraitBg: 'linear-gradient(145deg, #f6edff, #b18be0)',
+      ability: 'analytic',
+      item: 'sitrus',
+      maxHp: 290,
+      attack: 28,
+      moves: [
+        { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },
+        { name: 'Lick', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.98 },
+        { name: 'Sucker Punch', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
+      ]
     }
   };
 

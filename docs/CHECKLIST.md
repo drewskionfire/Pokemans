@@ -7,7 +7,7 @@ Unfinished work on 1v1 Pocket Battle. Tick items as they land.
 ```
 index.html          the page and its three screens
 css/styles.css      all styles
-js/sprites.js       the SVG art of the eight sprites
+js/sprites.js       the inline fallback art for the roster
 js/game.js          the game logic and the stats of each Pokémon
 docs/CHECKLIST.md   this file
 docs/reference/     the real type chart and the notes on the big Pokédex table
@@ -2392,8 +2392,8 @@ Damage, AI choice and turn order are the real code.
 - [x] `tools/cut-sprites.py forms` writes `sprites/Gengar094F.png` (47 x 47) and
       `sprites/Gengar094B.png` (57 x 57). The source art touches the frame on all four sides
       by 1 to 17 px, which is under 1 px at game size, so nothing is cut off.
-- [ ] Gengar is not in the roster yet. He needs a type and a kit: Ghost is not one of the
-      seven chain types, and Darkness and Psychic are the two that fit the chain as it is.
+- [x] Gengar is in the roster as a Darkness Pokémon. See the section below for the kit,
+      the art check and the numbers.
 
 ## AI weakness step, streak and sound, December 2026
 
@@ -2414,7 +2414,8 @@ Damage, AI choice and turn order are the real code.
       - Water on Fire weakness 10 -> 5, a fourth tuned pair, so both Fire bodies take less
         from Squirtle and Psyduck.
       - The last run keeps Charmander 99%, Steelix 96%, Vulpix ATK 29 and Water on Fire 5.
-      The field now reads 45.5% (Vulpix) to 50.9% (Machop), a spread of 5.4 points:
+      The field now reads 45.5% (Vulpix) to 50.9% (Machop), a spread of 5.4 points on the
+      eleven (the next section adds Gengar):
       Vulpix 45.5, Charmander 46.1, Steelix 46.8, Pikachu 47.0, Squirtle 47.7, Psyduck 47.7,
       Tyranitar 48.3, Mew 48.5, Bulbasaur 49.1, Oddish 49.4, Machop 50.9. Every pick is
       within 3 points of 48. The spread is one point wider than the 4.4 before the fix.
@@ -2439,3 +2440,35 @@ Damage, AI choice and turn order are the real code.
       at 480 and 52 px at 360. SHARE showed COPIED! and returned to SHARE after 1.6 s. The
       mute switch set aria-pressed true, changed its label and saved `"muted":true`. At 320
       the switch (282 to 312) clears the target card (ends at 189) and the title.
+
+## Gengar joins, December 2026
+
+- [x] Gengar is a Darkness Pokémon (dex 94), in the 12th slot. Darkness is weak to Grass,
+      so Bulbasaur and Oddish land +10 on him, and his Darkness moves land the smaller +5
+      on Mew, the only Psychic body. The chain footer already lists Darkness -> Grass, so
+      it did not change.
+- [x] Kit: 290 HP, ATK 28, Shadow Ball (Darkness 35), Lick (Colorless 30), Dark Pulse
+      (Darkness 50 at 98%) and Sucker Punch (Darkness 25, FIRST). Analytic stands in for
+      Cursed Body, which needs a disabled move we do not have. Sitrus Berry is the held
+      item.
+- [x] Aim was the whole fit. At seed 20261210 Gengar read 41.1% with Dark Pulse at 95%: in
+      a six-hit race one miss costs a whole turn, and the two Grass bodies miss less. At
+      100% he read 51.5% (seed 987654: 42.1 -> 51.2). 98% holds the middle: 47.2% and 47.9%
+      at the same two seeds.
+- [x] The cut art from the section above is used as it is: 47 x 47 front and 57 x 57 back.
+      On the card it draws 60 px in the 64 px tile, and in the battle the back draws
+      107.5 px. At 320 the back ends at 118.1 and the player card starts at 130.8, a gap of
+      12.7 px.
+- [x] Gengar had no inline fallback, so a missing PNG would leave a broken card. `js/
+      sprites.js` now has `gengarFront` and `gengarBack`, and `node tools/art-box.cjs
+      --write` wrote their boxes (82.30 and 90.10). With both PNGs blocked, the card and
+      the battle drew the SVG at the same sizes, 60 px and 107.5 px.
+- [x] Picker at 480: 12 cards in 4 + 4 + 4, all above the fold (grid 503 px of 503). The
+      record line now counts 12: "1/12 collected" after one win.
+- [ ] The field is wider with twelve. At seed 20261210, 132 battles against each of the 11
+      foes: Mew 40.2, Charmander 43.9, Pikachu 44.5, Tyranitar 44.7, Vulpix 44.7, Steelix
+      46.8, Gengar 47.2, Psyduck 48.0, Squirtle 49.7, Bulbasaur 51.2, Machop 51.4, Oddish
+      53.9. That is a spread of 13.7 points, against 5.4 on eleven. Gengar sits on the mean
+      of the twelve, so his own fit is done. The next pass is a balance job on this field:
+      Mew is the low end (a third Darkness foe now lands on his weakness), and Oddish and
+      Machop are the top.
