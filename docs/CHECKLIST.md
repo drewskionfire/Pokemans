@@ -2596,10 +2596,23 @@ put Grass over Darkness and nothing else did.
 
 ### Measurement and order
 
-- [ ] Cliff report first: a tool that prints, for each of the 132 ordered pairs, the hits
+- [x] Cliff report first: a tool that prints, for each of the 132 ordered pairs, the hits
       to knock out on both sides at the mean damage, and flags the pairs where one point or
-      one miss crosses a boundary. It changes no game file, so no `?v=` bump. It names the
-      pairs that tuning cannot fix.
+      one miss crosses a boundary. Built as `tools/cliff-report.cjs`; it reads the data
+      blocks in `js/game.js` and changes no game file, so no `?v=` bump. Run
+      `node tools/cliff-report.cjs` (add `--all` for the 132 lines).
+      - One point of DMG crosses a hit boundary in 4 of 132 pairs: Machop vs Psyduck and
+        Pikachu vs Psyduck, both directions. Psyduck is the fragile bar: 61 is 6 hits and
+        62 is 5, with his Leftovers counted.
+      - One miss flips the winner in 128 of 132. The four that survive are the Squirtle
+        pairs where he needs 6 hits and the foe needs 5: Squirtle vs Machop and vs
+        Pikachu, both directions.
+      - Slack to the next hit boundary, over the 264 bars: 4 at 0 points, 26 at 1, 84 at 2
+        and 18 at 3 or more. The roll band moves a 60 hit by about 5 points, so most of
+        the field is inside the roll's reach.
+      - The gaps are not one-point gaps. Accuracy and the coin decide most pairs; a
+        one-point damage step almost never changes a fight. This is the case for the
+        ten-hit bar: a hit that is a fifth of a fight is a cliff at every pair.
 - [ ] Then one mechanic per pass, two seeds, 132 battles against each foe, the full field
       every time. A field run costs about 11 minutes per seed on two cores.
 - [ ] Order: cliff report, then the ten-hit bar, then STAB and the real chart on that bar,
