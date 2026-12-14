@@ -2407,12 +2407,13 @@ Damage, AI choice and turn order are the real code.
       makes every foe stronger, so most picks lost points. The bottom lost the most, because
       a Water foe now lands Aqua Tail.
 - [x] The retune, in small steps:
-      - Charmander Flame Burst 98% -> 99%: 44.5 -> 45.0.
-      - Steelix Iron Tail 95% -> 96%: 45.0 -> 45.7.
-      - Vulpix ATK 29 -> 30 was tried and taken back: with Blaze the fourth Fire Spin lands
-        exactly on a 290 HP bar, and he jumped to 54.5%. That is a cliff, not a step.
+      - The first pass changed three numbers at once: Charmander Flame Burst 98% -> 99%,
+        Steelix Iron Tail 95% -> 96% and Vulpix ATK 29 -> 30. That run read Charmander
+        45.0, Steelix 45.7 and Vulpix 54.5. The Vulpix step is a cliff, not a step: with
+        Blaze the fourth Fire Spin lands exactly on a 290 HP bar. It went back to 29.
       - Water on Fire weakness 10 -> 5, a fourth tuned pair, so both Fire bodies take less
         from Squirtle and Psyduck.
+      - The last run keeps Charmander 99%, Steelix 96%, Vulpix ATK 29 and Water on Fire 5.
       The field now reads 45.5% (Vulpix) to 50.9% (Machop), a spread of 5.4 points:
       Vulpix 45.5, Charmander 46.1, Steelix 46.8, Pikachu 47.0, Squirtle 47.7, Psyduck 47.7,
       Tyranitar 48.3, Mew 48.5, Bulbasaur 49.1, Oddish 49.4, Machop 50.9. Every pick is
