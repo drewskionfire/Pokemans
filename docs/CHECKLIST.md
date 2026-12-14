@@ -2671,3 +2671,18 @@ fight. It is one commit: the bars, the heals, `?v=68` and this note.
       640 -> 600 and Tyranitar 600 -> 580; (3) Mew's bar or his Darkness bonus; (4)
       Charmander ATK 29 -> 30. That is three or four passes at about 25 minutes each for
       both seeds.
+
+### Second pass: the special and the two tanks, December 2026
+
+The first run failed on three bodies: Squirtle 17.8/18.4, Steelix 59.3/59.7, Tyranitar
+56.3/54.2. The fixes, one commit:
+
+- [x] Squirtle's special 1.9x -> 3.5x, about 210. At 1.9x it made 114 against a 145
+      unlock, so it only wounded. 3.5x gives back the old share of a bar (210 of 580
+      against 114 of 290) and still ends a fight on the turn it fires. His HP stays 484.
+- [x] Steelix 640 -> 600. At 60 DMG a 640 bar is 11 hits against 10 for a plain 580 bar;
+      600 is the plain ten-hit bar.
+- [x] Tyranitar 600 -> 580. He was third and fourth of twelve; 20 HP is a third of a hit.
+- [x] Gengar keeps his kit: same type, moves, ability, item, attack and art. His bar is
+      580 with the others.
+- [ ] Both seeds at 132 battles per foe: FILL
