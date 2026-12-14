@@ -2685,4 +2685,24 @@ The first run failed on three bodies: Squirtle 17.8/18.4, Steelix 59.3/59.7, Tyr
 - [x] Tyranitar 600 -> 580. He was third and fourth of twelve; 20 HP is a third of a hit.
 - [x] Gengar keeps his kit: same type, moves, ability, item, attack and art. His bar is
       580 with the others.
-- [ ] Both seeds at 132 battles per foe: FILL
+- [x] Both seeds at 132 battles per foe, the build in `d4f6552`:
+      seed 987654: Squirtle 59.4, Mew 56.5, Psyduck 54.8, Gengar 53.7, Oddish 50.6,
+      Machop 48.8, Bulbasaur 48.7, Pikachu 45.0, Tyranitar 44.5, Vulpix 44.2, Charmander
+      41.8, Steelix 38.9. Spread 20.5, mean 48.9.
+      seed 20261210: Squirtle 59.0, Psyduck 57.0, Mew 55.0, Gengar 52.5, Oddish 50.0,
+      Bulbasaur 49.2, Machop 47.7, Pikachu 45.3, Vulpix 43.7, Tyranitar 43.0, Charmander
+      42.5, Steelix 38.0. Spread 21.0, mean 48.6.
+- [x] What the pass taught: the special is a cliff, not a dial. At 1.9x it makes 114,
+      under the 145 unlock, and Squirtle reads 18. At 3.5x it makes 210, over the unlock,
+      and he reads 59. Any multiplier from about 2.42 up kills from the unlock, so there is
+      little room between the two results. HP is a cliff too: Steelix 640 reads 59 and 600
+      reads 38, because the bar crosses one whole 60-DMG hit. Tyranitar 600 reads 54 and
+      580 reads 44.
+- [x] Verdict: reverted again. The spread is 20.5 and 21.0 against 6.9, and three bodies
+      sit 10 points or more from the mean. The bar needs a hit-count design, not HP
+      guesses: put every body on the same number of hits and use aim to separate them. The
+      build stays in `d4f6552`; the live site is back on the five-hit field at `?v=71`.
+- [ ] Next design for the bar: (1) use `tools/cliff-report.cjs` to place every body on
+      the same hit count at 60 DMG, with its item counted; (2) give Squirtle a special that
+      is not a cliff, for example a fixed share of the foe's bar or a hit that always
+      leaves the foe on 1 HP; (3) then tune with aim, not HP.
