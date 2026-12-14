@@ -2649,11 +2649,25 @@ fight. It is one commit: the bars, the heals, `?v=68` and this note.
       needed 16 hits on Tyranitar against 11; at 5 it is 14 against 11. The first check
       rejected 10 before any run.
 - [x] Squirtle's special stays 1.9x (about 114) with the unlock at 25% of the foe's bar.
-      That is 20% of a 580 bar against 39% of a 290 bar. The first field run says whether
-      he needs a step.
+      That is 20% of a 580 bar against 39% of a 290 bar. The first field run says he does:
+      see the verdict below.
 - [x] Gengar keeps his kit: same type, moves, ability, item, attack and art. Only his bar
       doubles with everyone else's.
-- [ ] Retune order, after both seeds: (1) aim steps of 0.5 to 1 point on the outliers;
-      (2) HP or ATK only where a body is two or more hits away and aim has no room;
-      (3) Squirtle's special multiplier if he is the low body; (4) never Gengar.
-- [ ] Both seeds at 132 battles per foe: FILL
+- [x] Both seeds at 132 battles per foe, one run each, the build in `92c6efa`:
+      seed 987654: Steelix 59.3, Mew 57.8, Tyranitar 56.3, Psyduck 54.9, Oddish 52.1,
+      Gengar 51.8, Bulbasaur 50.5, Machop 49.6, Pikachu 45.4, Vulpix 44.6, Charmander
+      42.5, Squirtle 17.8. Spread 41.5, mean 48.5.
+      seed 20261210: Steelix 59.7, Mew 56.0, Psyduck 55.7, Tyranitar 54.2, Oddish 51.7,
+      Gengar 50.8, Bulbasaur 50.6, Machop 48.6, Pikachu 45.5, Vulpix 44.7, Charmander
+      43.2, Squirtle 18.4. Spread 41.3, mean 48.3.
+- [x] Verdict: reverted. The spread is 41 points against 6.9, and Squirtle falls about 32
+      points. The bar rewards a high aim and a big HP bar, and it takes away the burst
+      Squirtle is built on: 114 is less than the 145 unlock, so the special no longer ends
+      a fight. Steelix's 640 bar is worth 11 hits against 10, and Mew's 100% aim never
+      gives a turn back. The live site is back on the five-hit field at `?v=69`; the bar
+      stays in `92c6efa` for the next attempt.
+- [ ] If the bar is tried again, fix these before the field: (1) Squirtle's special
+      1.9x -> 3.5x (about 215, the old 37% of a bar) and test his HP at 580; (2) Steelix
+      640 -> 600 and Tyranitar 600 -> 580; (3) Mew's bar or his Darkness bonus; (4)
+      Charmander ATK 29 -> 30. That is three or four passes at about 25 minutes each for
+      both seeds.
