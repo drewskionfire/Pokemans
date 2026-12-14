@@ -46,15 +46,23 @@ but no other type leads to it), and Steelix also takes the Fire and Fighting wea
 from the real chart. Lightning takes 10 less from Metal moves, and that is the only
 defence in the game.
 
+Darkness takes the real Fighting weakness hit as a second weakness. The chain still puts
+Grass over Darkness. The Fighting hit is +5, not +10, because two bodies carry Darkness
+(Tyranitar and Gengar) and one carries Fighting (Machop); a whole hit there is a cliff on
+both cells. See
+`WEAK_BONUS_FOR` in `js/game.js`.
+
 Read an arrow as "is weak to". Our chain matches the real chart on these steps:
 Water beats Fire, Lightning (electric) beats Water, Psychic beats Fighting,
 Darkness beats Psychic.
 
-Two steps do not match the real games:
+Two details do not match the real games:
 - Lightning is weak to Fighting. In the real chart electric is weak to ground.
-- Darkness is weak to Grass. In the real chart dark is weak to fighting, bug
-  and fairy. (This line used to say Fire, which was a reading mistake: in our
-  chain Grass beats Darkness, and the code and the batches agree with that.)
+- Darkness is weak to Grass in the chain. In the real chart dark is weak to
+  fighting, bug and fairy. The real Fighting relation is now a second weakness at
+  +5, so Grass and Fighting both hit Darkness. (This line used to say Fire, which
+  was a reading mistake: in our chain Grass beats Darkness, and the code and the
+  batches agree with that.)
 
 ## What this means for the next Pokémon
 

@@ -15,7 +15,7 @@
   const RESIST_CUT = 10;
   const RESIST_FROM = { Lightning: ['Metal'] };
 
-  // Four pairs sat on a cliff, so some hits read 5 instead of 10 here.
+  // Five pairs sat on a cliff, so some hits read 5 instead of 10 here.
   // - Fire on Metal: five Flame Bursts at 69 kill Steelix's 320 bar outright, while
   //   five Iron Tails (290) kill Charmander only on good rolls. 5 makes Charmander's
   //   five-hit kill a coin toss too.
@@ -35,17 +35,22 @@
   // - Water on Fire: the AI weakness fix made every Water foe pick Aqua Tail, which took
   //   Charmander to 45.0% and Vulpix to 45.8%. At 5 both Fire bodies take less from the
   //   two Water bodies, and the two Water bodies pay for it.
+  // - Fighting on Darkness: the real chart gives Dark a 2x from Fighting. Two bodies
+  //   carry Darkness (Tyranitar and Gengar) and one carries Fighting (Machop), so a whole
+  //   hit here would move two cells at once. 5 is the first size to try.
   // The card, the HUD, the button and the log all take their number from this table, so
   // the screen never says +10 for a +5 hit.
   const WEAK_BONUS_FOR = {
     Metal: { Fire: 5 },
     Water: { Lightning: 2, Fire: 5 },
-    Psychic: { Darkness: 5 }
+    Psychic: { Darkness: 5 },
+    Darkness: { Fighting: 5 }
   };
 
   // A second weakness where the real chart has one and our single chain cannot hold it.
-  // Steel takes 2× from Fire and from Fighting, so Steelix takes both weakness hits.
-  const EXTRA_WEAK_TO = { Metal: ['Fighting'] };
+  // Steel takes 2x from Fire and from Fighting, so Steelix takes both weakness hits.
+  // Dark takes 2x from Fighting, so Tyranitar and Gengar take the Fighting hit too.
+  const EXTRA_WEAK_TO = { Metal: ['Fighting'], Darkness: ['Fighting'] };
 
   /* =========================================================
      ABILITIES AND HELD ITEMS
@@ -195,12 +200,17 @@
       // the field pass, which is a small lift rather than a whole DMG step.
       // The 12-Pokémon pass put him at 51.4%, second of twelve, so his aim went one point
       // down to 93% and he reads 49.7%.
+      // The real chart then gave Darkness a +5 Fighting weakness (see WEAK_BONUS_FOR),
+      // and that is a whole hit on Tyranitar and Gengar: he went 49.0 -> 54.2 at seed
+      // 987654 and the field spread 6.7 -> 9.9. Cross Chop pays for it at 91.5%: the
+      // type rule stays on the card and the field comes back. One point of aim is about
+      // 2.7 points of rate, so 1.5 points is the step that fits the +5.
       maxHp: 290,
       attack: 30,
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.93 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.915 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -327,8 +337,9 @@
       ability: 'heatproof',
       item: 'leftovers',
       // The first Darkness Pokémon. Darkness is weak to Grass, so Bulbasaur lands
-      // the weakness hit on him. His own Darkness moves land it on Mew, the only
-      // Psychic Pokémon.
+      // the weakness hit on him, and to Fighting from the real chart, so Machop lands
+      // the smaller +5 (see WEAK_BONUS_FOR). His own Darkness moves land it on Mew,
+      // the only Psychic Pokémon.
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
       // stat change cannot flip a pair by one hit.
       // Crunch 49 -> 50 was tried and it is too sharp a lever: 61 DMG kills Squirtle's
@@ -477,8 +488,9 @@
     },
 
     // The third Darkness Pokémon, with the Gengar art that is already cut. Darkness is
-    // weak to Grass, so Bulbasaur and Oddish land the weakness hit on him, and his own
-    // Darkness moves land the smaller +5 hit on Mew, the only Psychic body. Cursed Body
+    // weak to Grass, so Bulbasaur and Oddish land the weakness hit on him, and to
+    // Fighting from the real chart, so Machop lands the smaller +5. His own Darkness
+    // moves land the smaller +5 hit on Mew, the only Psychic body. Cursed Body
     // needs a disabled move, which we do not have, so Analytic is the stand-in, like its
     // other three holders. His body is the plain 290 and his best move makes 60. Aim is a
     // steep lever on a six-hit race: at 95% he read 41.1, at 100% 51.5, so Dark Pulse sits
@@ -761,13 +773,12 @@
     return list.length ? list.join(', ') : '—';
   }
 
-  // The one place that decides a weakness bonus: the chain first, then the extra list,
-  // with the tuned value from WEAK_BONUS_FOR where a pair has one.
+  // The one place that decides a weakness bonus: the chain or the extra list first, then
+  // the tuned value from WEAK_BONUS_FOR where a pair has one.
   function weaknessValue(defenderType, moveType) {
-    if (weaknessOf(defenderType) !== moveType) {
-      const extra = EXTRA_WEAK_TO[defenderType] || [];
-      return extra.indexOf(moveType) !== -1 ? WEAKNESS_BONUS : 0;
-    }
+    const chain = weaknessOf(defenderType);
+    const extra = EXTRA_WEAK_TO[defenderType] || [];
+    if (chain !== moveType && extra.indexOf(moveType) === -1) return 0;
     const tuned = (WEAK_BONUS_FOR[defenderType] || {})[moveType];
     return tuned === undefined ? WEAKNESS_BONUS : tuned;
   }

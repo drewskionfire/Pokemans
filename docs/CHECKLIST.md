@@ -2491,10 +2491,42 @@ Damage, AI choice and turn order are the real code.
 
 ## Mechanics pass: options and order, December 2026
 
-The twelve sit at a spread of 6.0 and 6.7. Almost every gap left is a hit count: five hits
-of 59 are 295 against the 290 bar, so one miss or one extra turn decides the pair. A new
-mechanic either adds a smooth lever or a new cliff. Each entry gives its size, its cost and
-its risk. Nothing here is built. Gengar is left alone.
+The twelve sit at a spread of 6.9 at both seeds. Almost every gap left is a hit count: five
+hits of 59 are 295 against the 290 bar, so one miss or one extra turn decides the pair. A
+new mechanic either adds a smooth lever or a new cliff. Each entry gives its size, its cost and
+its risk. Only the type rule below is built. Gengar is left alone.
+
+### Type rule from the user: Darkness takes the Fighting hit, December 2026
+
+The rule: Darkness is weak to Fighting and has the advantage over Psychic. The second half
+was already in the game (Psychic takes +5 from Darkness). The first half was not: the chain
+put Grass over Darkness and nothing else did.
+
+- [x] `EXTRA_WEAK_TO` now lists Fighting for Darkness as well as Metal, and
+      `weaknessValue` reads `WEAK_BONUS_FOR` for the extra list too, so the new pair is
+      tuned like a chain pair. The card reads "Weak: Grass +10, Fighting +5".
+- [x] Size: two bodies carry Darkness (Tyranitar and Gengar) and Machop is the only
+      Fighting body, so any bonus is a whole hit on both cells. At +5 alone (Cross Chop
+      still 93%) Machop went 49.0 -> 54.2 at seed 987654, Tyranitar 46.0 -> 44.6, Gengar
+      48.6 -> 46.1, and the field spread 6.7 -> 9.9. +10 was not tried: the smaller +5
+      already crossed the cliff.
+- [x] The price is paid by the attacker: Cross Chop 93% -> 91.5%. That is 1.5 points of
+      aim, about four points of rate, and it lands Machop at 50.3, Tyranitar at 45.2 and
+      Gengar at 46.3. The field at seed 987654: Bulbasaur 51.5, Squirtle 50.6, Machop
+      50.3, Oddish 49.9, Psyduck 48.6, Steelix 46.5, Gengar 46.3, Mew 46.0, Pikachu 45.6,
+      Tyranitar 45.2, Vulpix 45.0, Charmander 44.6. Spread 6.9, mean 47.5, against 6.7
+      and 47.4 before the rule.
+- [x] Seed 20261210: Bulbasaur 49.5, Squirtle 50.1, Oddish 50.1, Machop 51.5, Psyduck
+      48.1, Steelix 47.6, Pikachu 45.5, Gengar 45.5, Tyranitar 45.1, Vulpix 44.8,
+      Charmander 44.7, Mew 44.6. Spread 6.9, mean 47.3, against 6.0 and 47.2 before the
+      rule. Machop 49.7 -> 51.5, Gengar 47.7 -> 45.5, Tyranitar 45.7 -> 45.1.
+- [x] Cost: the spread reads 6.9 at both seeds against 6.0 and 6.7, so the rule costs
+      about one point of spread and moves no body more than 2.2 points. Every body stays
+      between 44.6 and 51.5. The card reads "Weak: Grass +10, Fighting +5" in the HUD.
+- [ ] Why this is not a smooth lever: five hits of 60 are 300 against Tyranitar's 300 HP
+      bar, so one +5 a hit turns a coin-toss kill into a certain one. The same rule on the
+      ten-hit bar would be a tenth of a fight and would need no aim cut. This is the gate
+      argument in one measured pair.
 
 ### The gate: more hits per fight
 

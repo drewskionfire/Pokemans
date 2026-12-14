@@ -70,6 +70,10 @@ beats Fighting and Darkness beats Psychic. It does not agree on Lightning being 
 Fighting (real: weak to Ground) or Darkness being weak to Grass (real: weak to Fighting, Bug,
 Fairy).
 
+Darkness now takes the real Fighting hit as a second weakness, at +5, because two bodies
+carry Darkness and one carries Fighting. Grass still beats Darkness through the chain. The
+only off step left is Lightning.
+
 ## Which types to add next
 
 These real types fill the holes in our chain and are easy to explain to a player:
