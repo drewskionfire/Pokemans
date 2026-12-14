@@ -2897,3 +2897,37 @@ no other pair reads the entry.
       so Mew still kills in five on most rolls. Reasoning, not measured: at 63 the five hits
       average exactly 315, and at 62 they average 310; either step crosses the line, and it
       would move the field about twice as far.
+
+## Mew/Machop: the pair is the field at one seed, December 2026
+
+No code change. This records the analysis of the pair after the +5 test was dropped.
+
+- At seed 20261210 the pair is the field: Mew is the lowest body (44.6) and Machop the
+  highest (51.5), so the 6.9 spread is their gap. At seed 987654 the ends are Charmander
+  (45.0) and Bulbasaur (51.5), and Mew (46.0) and Machop (50.3) have 1.0 and 1.2 points
+  of room.
+- One point of pair closure lowers Mew 0.09 and lifts Machop 0.09, because the pair is
+  132 of 1452 games. The spread therefore grows 0.18. The +5 test closed the pair 5.5
+  points (96.6 -> 91.1) and the spread grew 1.0 (6.9 -> 7.9). The arithmetic and the
+  measurement agree, so the result is structural, not noise.
+- So no pair-only number can close the pair and hold 6.9. A plan must also lower the top
+  of the field or move a third body.
+- Mew has no smooth positive lever: Psychic aims at 100%, ATK 27 makes 59 (28 makes 60,
+  the 315 total with the Berry), HP 290 (295 reads 54.8) and the Berry is another hit.
+  Machop's aim is the smooth dial near this pair: about 2.7 field points per point of aim
+  on Cross Chop (the Darkness rule paid 93 -> 91.5).
+- Ranked options, not started:
+  1. Pair tune paid by aim: Psychic-on-Fighting +4 (model ~83%) or +3 (~75%), with Cross
+     Chop 91.5 -> ~90.6 or ~90.0. Expected spread 6.5 and ~6.9. The limit is about 22
+     points of closure: Mew reaches 42.6 while Bulbasaur (49.5) is the ceiling.
+  2. The same at +5 with a 0.4-point aim cut: pair 91/8, spread 6.5/6.9.
+  3. Pooled gate: the +5 build already reads 5.9 pooled against 6.2 live. A policy
+     choice, not a code change.
+  4. Lower Bulbasaur, Squirtle and Oddish, then go to 50/50. The only route to a true even
+     pair, and the most expensive.
+  5. A Darkness move for Machop at 50 PWR: 66 a hit on Mew, both sides kill in five, the
+     coin decides. A clean 50/50, but about 8 points of field cost, and the batch would
+     click it in every pair.
+- Do not try: Mew's numbers (all cliffs); a one-way Fighting resist on Mew (Mew goes to
+  ~100, the pair widens, the field narrows); a 13th body for the 9.1% pair weight (it
+  buys 15%); or the ten-hit bar (failed twice).
