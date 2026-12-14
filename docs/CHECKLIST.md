@@ -2873,3 +2873,27 @@ five-hit field stays. `?v=72`.
       Bulbasaur over Tyranitar 89.0.
 - [x] Verdict: shipped as a rules fix, not a field pass. It is the same five-hit field, the
       bars do not move, no rate falls, and no body leaves the 44.6 to 51.5 band.
+
+## Psychic on Fighting at +5, tried and dropped, December 2026
+
+Mew beat Machop 255 of 264 games (96.6%) over the two seeds, and Machop won 6 (2.3%). The
+pair is a hit-count race. Mew's Psychic makes 69, and five hits are 345 against Machop's 290
+bar plus a 25 HP Berry, so the five-hit kill is sure. Cross Chop makes 61, and five hits are
+305, so Machop needs six. One table entry moves this pair only: `Fighting: { Psychic: 5 }`
+in `WEAK_BONUS_FOR`. Mew is the only Psychic attacker and Machop the only Fighting body, so
+no other pair reads the entry.
+
+- [x] Pair, 132 games each way per seed. Seed 987654: Mew 88.6% (117/132), Machop 6.8%
+      (9/132). Seed 20261210: Mew 90.2% (119/132), Machop 7.6% (10/132). Pooled over both
+      sides and both seeds: Mew 91.1% (481/528), against 97.2% (513/528).
+- [x] Field, 132 battles per foe. Seed 987654: Machop 50.9 (was 50.3), Mew 45.3 (was 46.0),
+      spread 6.5 (was 6.5). Seed 20261210: Machop 51.9 (was 51.5), Mew 44.0 (was 44.6),
+      spread 7.9 (was 6.9). The other ten rows are from the last full run; the entry touches
+      no other body, so their games do not change. The mean spread is 7.2, against 6.7.
+- [x] Verdict: dropped. Seed 20261210 is over the 6.9 gate, and the pair is still about
+      89/7. The live site stays at `?v=72`; `js/game.js` and `index.html` are unchanged, and
+      Gengar's kit is unchanged.
+- [x] Why one +5 step is small: 64 damage makes five hits 320 against 315 (bar plus Berry),
+      so Mew still kills in five on most rolls. Reasoning, not measured: at 63 the five hits
+      average exactly 315, and at 62 they average 310; either step crosses the line, and it
+      would move the field about twice as far.
