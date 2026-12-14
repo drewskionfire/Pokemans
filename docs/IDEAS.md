@@ -70,13 +70,17 @@ The priority marks are my reading, not a promise.
 
 - **A team of three** instead of one Pokémon per battle, with a switch. Why: the switch
   button already exists. Priority: medium.
-- **A win streak and a score.** Why: a reason to play again. Priority: low.
-- **A save file** for a team, a streak and settings. Priority: low.
+- **A win streak and a score.** Why: a reason to play again. Priority: low. Done: wins,
+  the current streak, the best streak and a collection of the Pokémon you have won with
+  sit on the pick screen and in the browser's storage.
+- **A save file** for a team, a streak and settings. Priority: low. Partly done: the
+  streak, the collection and the mute choice are saved; a team is not built yet.
 - **A type coverage table on the select screen** (the real site has a tool for this). Why: it
   tells the player which foe is weak before the coin. Priority: low.
 - **Flavour text on the card** from the real flavour text column (height, weight, a sentence).
   Why: it fills the card and gives the roster character. Priority: low.
-- **Sound**: a hit sound and a fainting sound, with a mute button. Priority: low.
+- **Sound**: a hit sound and a fainting sound, with a mute button. Priority: low. Done:
+  hit, miss, special, win and loss blips, and a saved mute switch.
 
 ## Balance work
 

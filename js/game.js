@@ -15,7 +15,7 @@
   const RESIST_CUT = 10;
   const RESIST_FROM = { Lightning: ['Metal'] };
 
-  // Three pairs sat on a cliff, so three hits read 5 instead of 10 here.
+  // Four pairs sat on a cliff, so some hits read 5 instead of 10 here.
   // - Fire on Metal: five Flame Bursts at 69 kill Steelix's 320 bar outright, while
   //   five Iron Tails (290) kill Charmander only on good rolls. 5 makes Charmander's
   //   five-hit kill a coin toss too.
@@ -32,11 +32,14 @@
   // - Darkness on Psychic: Mew is the only Psychic, and Steelix carries a Darkness move
   //   (Crunch), so 10 there cost him nearly every Steelix game. At 5 his Steelix cell
   //   went 19 -> 45 wins of 132 and his Tyranitar cell 66 -> 88.
+  // - Water on Fire: the AI weakness fix made every Water foe pick Aqua Tail, which took
+  //   Charmander to 45.0% and Vulpix to 45.8%. At 5 both Fire bodies take less from the
+  //   two Water bodies, and the two Water bodies pay for it.
   // The card, the HUD, the button and the log all take their number from this table, so
   // the screen never says +10 for a +5 hit.
   const WEAK_BONUS_FOR = {
     Metal: { Fire: 5 },
-    Water: { Lightning: 2 },
+    Water: { Lightning: 2, Fire: 5 },
     Psychic: { Darkness: 5 }
   };
 
@@ -111,12 +114,15 @@
       // him more than one, so Flame Burst is a little more accurate (92% -> 95%),
       // which puts about two points back without a whole DMG step. The field pass then
       // took the aim to 98%, to lift the bottom of the field.
+      // The AI weakness fix then made every Water foe pick Aqua Tail, and he fell to
+      // 44.5%. One more point of aim took him to 45.0%; the smaller Water hit on Fire
+      // below carries the rest of the step.
       maxHp: 290,
       attack: 29,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 49, accuracy: 0.98 },
+        { name: 'Flame Burst', type: 'Fire', power: 49, accuracy: 0.99 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -357,6 +363,8 @@
     // The kits then put him at 43.9%, the bottom of the field, so Iron Tail went to 95%
     // and he reads 48.5%. His Crunch is the move that lands the smaller Darkness hit
     // on Mew, so that pair is also softer than it looks.
+    // The AI weakness fix made Machop pick Cross Chop every time and took him to 45.0%,
+    // so Iron Tail went one point up to 96%.
     // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
     // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
     steelix: {
@@ -376,7 +384,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.95 },
+        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.96 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -390,6 +398,9 @@
     // his ten pairs got nothing from it. The field pass put him at 42.0%, the bottom of
     // the eleven, and Blaze is the same ability Charmander carries: he went to 49.4%.
     // Fire Spin then went 99% -> 100%, which put him at 47.6% with the field around him.
+    // The AI weakness fix put him at 45.8%. ATK 30 was tried and it is a cliff, not a step:
+    // with Blaze the fourth Fire Spin lands exactly on a 290 HP bar, and he jumped to
+    // 54.5%. ATK stays 29, and the Water-on-Fire bonus takes the small step instead.
     vulpix: {
       id: 'vulpix',
       name: 'Vulpix',
@@ -513,6 +524,108 @@
   };
 
   let coinTimer = null;
+
+  /* =========================================================
+     SAVED RECORD AND SOUND
+     ========================================================= */
+  // The streak and the collection stay in the browser between visits. If the
+  // browser refuses the write (a private window, full storage), the game keeps
+  // its numbers for this visit only; nothing else changes.
+  const STORE_KEY = 'pocket-battle-v1';
+
+  const record = {
+    wins: 0,
+    battles: 0,
+    streak: 0,
+    best: 0,
+    collected: {},
+    muted: false
+  };
+
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(STORE_KEY) || '{}');
+    if (saved && typeof saved === 'object') {
+      record.wins = Math.max(0, Number(saved.wins) || 0);
+      record.battles = Math.max(0, Number(saved.battles) || 0);
+      record.streak = Math.max(0, Number(saved.streak) || 0);
+      record.best = Math.max(0, Number(saved.best) || 0);
+      record.muted = Boolean(saved.muted);
+      if (saved.collected && typeof saved.collected === 'object') record.collected = saved.collected;
+    }
+  } catch (e) { /* no saved game, or storage is blocked */ }
+
+  function saveRecord() {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(record));
+    } catch (e) { /* play on without a save */ }
+  }
+
+  function rosterSize() {
+    return Object.keys(ROSTER).length;
+  }
+
+  // "Collected" means won at least one battle with that Pokémon.
+  function collectedCount() {
+    return Object.keys(ROSTER).filter(function (key) { return record.collected[key] === true; }).length;
+  }
+
+  // A small synthesised blip per event: no files, and nothing plays until a
+  // click opens the audio context. A browser that blocks audio, and the silent
+  // batch, simply get no sound.
+  const sound = (function () {
+    let ctx = null;
+
+    function context() {
+      if (record.muted) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!ctx) {
+        try { ctx = new Ctx(); } catch (e) { return null; }
+      }
+      if (ctx.state === 'suspended') {
+        const p = ctx.resume();
+        if (p && p.catch) p.catch(function () {});
+      }
+      return ctx;
+    }
+
+    function tone(from, to, ms, type, volume, delay) {
+      const c = context();
+      if (!c) return;
+      const at = c.currentTime + (delay || 0);
+      const end = at + ms / 1000;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(from, at);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(1, to), end);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(volume, at + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(at);
+      osc.stop(end + 0.02);
+    }
+
+    return {
+      hit: function () { tone(190, 95, 0.13, 'square', 0.045); },
+      miss: function () { tone(330, 180, 0.1, 'sine', 0.03); },
+      special: function () {
+        tone(320, 640, 0.18, 'sawtooth', 0.04);
+        tone(640, 960, 0.16, 'square', 0.035, 0.16);
+      },
+      win: function () {
+        tone(523, 523, 0.12, 'square', 0.04);
+        tone(659, 659, 0.12, 'square', 0.04, 0.13);
+        tone(784, 784, 0.22, 'square', 0.045, 0.26);
+      },
+      lose: function () {
+        tone(330, 294, 0.16, 'triangle', 0.04);
+        tone(247, 196, 0.28, 'triangle', 0.04, 0.17);
+      }
+    };
+  })();
 
   /* =========================================================
      SMALL HELPERS
@@ -733,6 +846,7 @@
     state.phase = 'select';
     state.busy = false;
     renderPicker();
+    renderRecord();
   }
 
   function showBattle() {
@@ -778,11 +892,13 @@
     list.forEach(function (mon) {
       const weak = weakNames(mon.type);
       const res = resistNames(mon.type);
+      const won = record.collected[mon.id] === true;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pick-card';
       const margin = mon.artMargin ? ' keeps-margin' : '';
       btn.innerHTML =
+        (won ? '<span class="pick-won" aria-hidden="true">✓</span>' : '') +
         '<span class="pick-portrait" style="background:' + mon.portraitBg + '">' +
           '<img class="pick-art' + margin + '" data-side="F" src="' + artPath(mon) + '" alt="" width="48" height="48" />' +
         '</span>' +
@@ -797,7 +913,8 @@
       btn.setAttribute('aria-label', 'Choose ' + mon.name + ', ' + mon.type + ' type, ' + mon.maxHp +
         ' HP, weak to ' + weak + ', takes less damage from ' + res +
         (ab ? ', ability ' + ab.name + ': ' + ab.text : '') +
-        (it ? ', holds ' + it.name + ': ' + it.text : ''));
+        (it ? ', holds ' + it.name + ': ' + it.text : '') +
+        (won ? ', already won with' : ''));
       btn.addEventListener('click', function () { startBattle(mon.id); });
       dom.grid.appendChild(btn);
     });
@@ -910,9 +1027,13 @@
     });
     if (finishers.length > 0 && Math.random() < 0.9) return pickFrom(finishers);
 
-    // 2. Prefer a weakness hit most of the time.
+    // 2. Prefer a weakness hit most of the time, and take the strongest one. The
+    //    old step picked any move of that type at random, so a Water foe chose
+    //    Aqua Jet (25 PWR) as often as Aqua Tail (52).
     const strong = moves.filter(function (m) { return strongType && m.type === strongType; });
-    if (strong.length > 0 && Math.random() < 0.7) return pickFrom(strong);
+    if (strong.length > 0 && Math.random() < 0.7) {
+      return strong.reduce(function (best, m) { return m.power > best.power ? m : best; });
+    }
 
     // 3. With no weakness hit to offer, hit as hard as possible.
     return strongestMove(foe);
@@ -995,6 +1116,7 @@
 
     const hit = Math.random() <= effectiveAccuracy(attacker, defender, move);
     if (!hit) {
+      sound.miss();
       addLog([{ text: attacker.name + ' used ' + move.name + ' — it missed!', kind: 'miss' }]);
       await sleep(650);
       return;
@@ -1002,6 +1124,7 @@
 
     const dmg = resolveDamage(attacker, defender, move, second);
     applyDamage(defender, dmg.total);
+    sound.hit();
     defEl.classList.add('hit-flash');
 
     const lines = [{ text: attacker.name + ' used ' + move.name + ' — ' + dmg.total + ' DMG', kind: 'hit' }];
@@ -1041,6 +1164,7 @@
     const atkEl = $(attacker.role + '-sprite');
     const defEl = $(defender.role + '-sprite');
 
+    sound.special();
     addLog([{ text: attacker.name + ' is wrapped in a blinding light…', kind: 'special' }]);
 
     // The mega form takes the stage under cover of the light, before the glow
@@ -1176,13 +1300,31 @@
     renderHP(loser.role);
 
     const youWin = winner.role === 'player';
+    record.battles += 1;
+    if (youWin) {
+      record.wins += 1;
+      record.streak += 1;
+      if (record.streak > record.best) record.best = record.streak;
+      record.collected[state.player.id] = true;
+      sound.win();
+    } else {
+      record.streak = 0;
+      sound.lose();
+    }
+    saveRecord();
+
     addLog([
       { text: loser.name + ' fainted!', kind: 'faint' },
-      { text: youWin ? 'You win the battle!' : winner.name + ' wins the battle.', kind: 'result' }
+      { text: youWin ? 'You win the battle!' : winner.name + ' wins the battle.', kind: 'result' },
+      {
+        text: (youWin ? 'Streak ' + record.streak + ' · best ' + record.best : 'Streak 0 · best ' + record.best) +
+          ' · ' + collectedCount() + '/' + rosterSize() + ' collected',
+        kind: 'result'
+      }
     ]);
 
     updateTurnStrip();
-    renderEndOptions();
+    renderEndOptions(youWin);
   }
 
   /* =========================================================
@@ -1303,7 +1445,7 @@
     addLog([{ text: 'Mega stone charged! ' + sp.name + ' is ready.', kind: 'special' }]);
   }
 
-  function renderEndOptions() {
+  function renderEndOptions(youWin) {
     dom.panel.classList.remove('has-special');
     dom.panel.classList.add('over');
     dom.panel.innerHTML = '';
@@ -1322,14 +1464,95 @@
     switchBtn.addEventListener('click', openSelection);
 
     dom.panel.appendChild(rematch);
+
+    // The share button is offered on a win only, so it always shares a result
+    // the player wants to keep.
+    if (youWin) {
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'end-btn secondary share-btn';
+      share.textContent = 'SHARE';
+      share.addEventListener('click', shareResult);
+      dom.panel.appendChild(share);
+    }
+
     dom.panel.appendChild(switchBtn);
     rematch.focus();
+  }
+
+  // On a phone, share the result sheet. On a desktop, copy the text. If either
+  // one is blocked, show the text so it can be copied by hand: the button always
+  // answers a click.
+  function shareResult() {
+    const text = 'I won with ' + state.player.name + ' in 1v1 Pocket Battle! Win streak ' + record.streak + '.';
+    const url = 'https://drewskionfire.github.io/Pokemans/';
+    const full = text + ' ' + url;
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+    if (navigator.share && coarse) {
+      navigator.share({ title: '1v1 Pocket Battle', text: text, url: url }).catch(function () { copyResult(full); });
+      return;
+    }
+    copyResult(full);
+  }
+
+  function copyResult(full) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      window.prompt('Copy your result:', full);
+      return;
+    }
+
+    // A browser that is not focused leaves the write pending, so a short timer
+    // falls back to the text in a prompt instead of a dead button.
+    let settled = false;
+    const timer = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      window.prompt('Copy your result:', full);
+    }, 1200);
+
+    navigator.clipboard.writeText(full).then(function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      flashShare('COPIED!');
+    }).catch(function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      window.prompt('Copy your result:', full);
+    });
+  }
+
+  function flashShare(text) {
+    const btn = dom.panel.querySelector('.share-btn');
+    if (!btn) return;
+    const label = btn.textContent;
+    btn.textContent = text;
+    setTimeout(function () { btn.textContent = label; }, 1600);
   }
 
   function setMovesDisabled(disabled) {
     Array.prototype.forEach.call(dom.panel.querySelectorAll('.move-btn'), function (btn) {
       btn.disabled = disabled;
     });
+  }
+
+  function renderRecord() {
+    const line = $('record-line');
+    if (!line) return;
+    if (record.battles === 0) {
+      line.textContent = 'Win a battle to start a streak · 0/' + rosterSize() + ' collected';
+      return;
+    }
+    line.textContent = 'Wins ' + record.wins + ' · Streak ' + record.streak + ' · Best ' + record.best +
+      ' · ' + collectedCount() + '/' + rosterSize() + ' collected';
+  }
+
+  function renderMute() {
+    const btn = $('mute-btn');
+    btn.setAttribute('aria-pressed', record.muted ? 'true' : 'false');
+    btn.setAttribute('aria-label', record.muted ? 'Turn sound on' : 'Mute sound');
   }
 
   function updateTurnStrip() {
@@ -1366,6 +1589,13 @@
      ========================================================= */
   dom.okBtn.addEventListener('click', confirmCoinFlip);
 
+  $('mute-btn').addEventListener('click', function () {
+    record.muted = !record.muted;
+    saveRecord();
+    renderMute();
+    if (!record.muted) sound.hit();
+  });
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Enter' && state.phase === 'coin' && !dom.okBtn.disabled) {
       event.preventDefault();
@@ -1388,5 +1618,6 @@
     }
   });
 
+  renderMute();
   openSelection();
 })();

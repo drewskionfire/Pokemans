@@ -2191,9 +2191,11 @@ Damage, AI choice and turn order are the real code.
 
 ## AI
 
-- [ ] The AI's weakness step picks any move of that type, so the AI Squirtle sometimes uses
-      Aqua Jet (25 PWR) instead of Aqua Tail (45). Fixing this makes the AI Squirtle stronger,
-      so do it together with the balance pass.
+- [x] The AI's weakness step picked any move of that type, so the AI Squirtle sometimes
+      used Aqua Jet (25 PWR) instead of Aqua Tail (52). It now takes the strongest move of
+      that type. The fix and the retune are in the section below.
+- [ ] The AI still never switches and never holds a move back, so its only choices are the
+      weakness step, a knockout and the strongest move.
 - [x] The AI does evolve. On the live site the foe Squirtle fired Watermageddon at turn 6
       and its front cut art (`sprites/MegaBlastoise009F.png`) took the stage, so the old
       note that the AI never evolves was wrong.
@@ -2392,3 +2394,47 @@ Damage, AI choice and turn order are the real code.
       by 1 to 17 px, which is under 1 px at game size, so nothing is cut off.
 - [ ] Gengar is not in the roster yet. He needs a type and a kit: Ghost is not one of the
       seven chain types, and Darkness and Psychic are the two that fit the chain as it is.
+
+## AI weakness step, streak and sound, December 2026
+
+- [x] The AI weakness step now takes the strongest move of the weakness type, not a random
+      one. A foe Squirtle used to pick Aqua Jet (25 PWR) as often as Aqua Tail (52). At seed
+      20261210, 132 battles against each foe, the fix alone moved the field from the last
+      pass (47.6% to 52.0%, spread 4.4) to 44.5% to 51.1%, a spread of 6.6:
+      Charmander 47.7 -> 44.5, Steelix 48.5 -> 45.0, Vulpix 47.6 -> 45.8, Mew 51.7 -> 48.6,
+      Tyranitar 50.6 -> 48.6, Squirtle 49.6 -> 48.0, Pikachu 48.9 -> 47.4, Bulbasaur
+      49.5 -> 49.3, Oddish 50.8 -> 49.8, Psyduck 52.0 -> 48.3, Machop 51.0 -> 51.1. The fix
+      makes every foe stronger, so most picks lost points. The bottom lost the most, because
+      a Water foe now lands Aqua Tail.
+- [x] The retune, in small steps:
+      - Charmander Flame Burst 98% -> 99%: 44.5 -> 45.0.
+      - Steelix Iron Tail 95% -> 96%: 45.0 -> 45.7.
+      - Vulpix ATK 29 -> 30 was tried and taken back: with Blaze the fourth Fire Spin lands
+        exactly on a 290 HP bar, and he jumped to 54.5%. That is a cliff, not a step.
+      - Water on Fire weakness 10 -> 5, a fourth tuned pair, so both Fire bodies take less
+        from Squirtle and Psyduck.
+      The field now reads 45.5% (Vulpix) to 50.9% (Machop), a spread of 5.4 points:
+      Vulpix 45.5, Charmander 46.1, Steelix 46.8, Pikachu 47.0, Squirtle 47.7, Psyduck 47.7,
+      Tyranitar 48.3, Mew 48.5, Bulbasaur 49.1, Oddish 49.4, Machop 50.9. Every pick is
+      within 3 points of 48. The spread is one point wider than the 4.4 before the fix.
+- [x] The streak, the collection and the mute choice are saved in the browser under
+      `pocket-battle-v1`: wins, battles, the current streak, the best streak, the collected
+      set and the mute choice. A win adds one to the streak and marks that Pokémon; a loss
+      sets the streak to 0. The picker shows one line, "Wins N · Streak N · Best N · N/11
+      collected", and a gold tick sits on a card that has been won with. If the browser
+      refuses the write, the numbers last for the visit and the play does not change.
+- [x] The battle log ends with the new streak: "Streak N · best N · N/11 collected".
+- [x] SHARE appears on the end panel after a win. A coarse pointer opens the phone share
+      sheet; a desktop copies the text. A blocked share, a blocked clipboard or a window
+      without focus falls back to a prompt that holds the text.
+- [x] Sound: five synthesised blips (hit, miss, special, win, loss), no audio files. The
+      switch in the top-right corner mutes them, saves the choice and works on both
+      screens. Nothing plays before the first click opens the audio context.
+- [x] Checks at 480 x 760, 360 x 640 and 320 x 640 in the browser. A won Charmander battle
+      saved `{"wins":1,"battles":1,"streak":1,"best":1,"collected":{"charmander":true},
+      "muted":false}`, the log read "Streak 1 · best 1 · 1/11 collected", the picker read
+      "Wins 1 · Streak 1 · Best 1 · 1/11 collected" on one line at 320, 360 and 480, and the
+      gold tick sat on the Charmander card. The end panel held three equal buttons: 60.4 px
+      at 480 and 52 px at 360. SHARE showed COPIED! and returned to SHARE after 1.6 s. The
+      mute switch set aria-pressed true, changed its label and saved `"muted":true`. At 320
+      the switch (282 to 312) clears the target card (ends at 189) and the title.

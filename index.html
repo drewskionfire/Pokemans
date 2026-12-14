@@ -20,16 +20,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=63" />
+  <link rel="stylesheet" href="css/styles.css?v=64" />
 </head>
 <body>
   <main id="game-shell">
+    <button id="mute-btn" type="button" class="mute-btn" aria-pressed="false" aria-label="Mute sound">
+      <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+        <path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+        <path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
 
     <!-- ================= SELECTION ================= -->
     <section id="select-screen" aria-labelledby="select-title">
       <header class="select-header">
         <h1 id="select-title" class="pixel-font">POCKET BATTLE</h1>
         <p>Pick your Pokémon. The coin decides who moves first. A weakness hit deals extra DMG, and a resisted hit deals 10 less.</p>
+        <p id="record-line" class="select-record">Win a battle to start a streak.</p>
       </header>
 
       <div id="pick-grid" class="pick-grid"></div>
@@ -133,7 +144,7 @@
 
   </main>
 
-  <script src="js/sprites.js?v=63"></script>
-  <script src="js/game.js?v=63"></script>
+  <script src="js/sprites.js?v=64"></script>
+  <script src="js/game.js?v=64"></script>
 </body>
 </html>
