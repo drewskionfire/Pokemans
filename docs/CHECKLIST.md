@@ -2756,8 +2756,41 @@ counted, and replaces the special's multiplier with a fixed result.
 - [x] Verdict: not shipped. The live site stays on the five-hit field at `?v=71`; the
       equal-bar build is in `b441454`. The 1-HP special and the `--place` mode are kept
       for the next pass.
-- [ ] Next lever for the pairs: the middle of each band makes +5 and +10 the same size,
-      because both cross the 9-hit line. The top of a band (Berry 550, Leftovers 555)
-      keeps a +5 hit at 10 hits and a +10 hit at 9, but a 59-damage attacker then needs
-      11 hits. Decide which cost is smaller, or scale the weakness bonus on the ten-hit
-      bar.
+- [x] Next lever for the pairs: the middle of each band makes +5 and +10 the same size,
+      because both cross the 9-hit line. The top of a band keeps a +5 hit at 10 hits and
+      a +10 hit at 9, but a 59-damage attacker then needs 11 hits. Tried: see "Fourth
+      pass" below.
+
+### Fourth pass: the top of each band, December 2026
+
+Every body sat on the middle of its band and the field was 6.5 and 7.3 wide. This pass
+moves every body to the top of the same band, so a +5 weakness hit still needs 10 hits
+and a +10 hit needs 9. The field opens wide instead.
+
+- [x] `tools/cliff-report.cjs --place` now prints the middle and the top of each band,
+      and the hit count at +5 and +10 on the top. The band is 491-550 for a Berry body
+      and 501-555 for a Leftovers body, so the bars are 550 and 555. All twelve read
+      10 hits at 60 DMG, a +5 hit reads 10 and a +10 hit reads 9.
+- [x] Gengar keeps his kit: type, stats, moves, ability, item and art. Only his bar and
+      his aim move with the field, as in the third pass.
+- [x] Field run, 132 battles per foe. Seed 987654: Charmander 60.6, Squirtle 62.0,
+      Machop 44.1, Mew 35.5, Pikachu 40.6, Bulbasaur 51.4, Tyranitar 50.2, Steelix
+      26.8, Vulpix 59.5, Oddish 51.9, Psyduck 51.5, Gengar 40.1. Spread 35.2, mean
+      47.9. Seed 20261210: Charmander 59.0, Squirtle 58.5, Machop 42.8, Mew 35.0,
+      Pikachu 40.8, Bulbasaur 51.7, Tyranitar 49.2, Steelix 25.8, Vulpix 59.2, Oddish
+      50.7, Psyduck 49.4, Gengar 38.0. Spread 33.4, mean 46.7. The two-seed mean
+      spread is 34.3 and the pooled spread is 34.0, against 6.9 at live. Each of the 24
+      runs reads done 1452, heads 726 and badFoe 0.
+- [x] Pairs: 34 of 66 are over 20 points from even, against 21 at live by the same
+      count. The worst is Charmander vs Bulbasaur at 100.0/0.0. Charmander vs Oddish
+      and Vulpix vs Oddish also read 100.0/0.0.
+- [x] Cause: at 550 HP the 11th hit starts at 59 DMG. The cliff report reads 11 hits
+      for 68 of the 264 sides, at 58 or 59 DMG, and a body on 11 hits loses almost
+      every race against one on 10. Squirtle and Charmander sit on top because their
+      Water and Fire hits reach 69 or 70 on a weakness; Steelix and Mew sit at the
+      bottom at 59 DMG. The middle of the band did not have that split.
+- [x] Squirtle's special fired 1410 of 1452 times at seed 987654 and 1404 of 1452 at
+      seed 20261210. It is not the cause of the width: the low bodies barely reach it.
+- [x] Verdict: not shipped. The live site stays on the five-hit field at `?v=71`. The
+      top-of-band build is in `fe0ac03`. The `--place` top and the +5/+10 check stay
+      for the next pass.
