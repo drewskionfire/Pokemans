@@ -8,6 +8,7 @@
 // Run from the repo root:
 //   node tools/cliff-report.cjs            // the flagged pairs and a summary
 //   node tools/cliff-report.cjs --all      // all 132 ordered pairs, one line each
+//   node tools/cliff-report.cjs --place    // the HP band for 10 hits at 60 DMG, and its middle
 //
 // The model, so the numbers can be checked:
 // - Each side uses its strongest move (the same rule the fixed-foe batch uses).
@@ -193,6 +194,36 @@ function boundary(dmg, defender, hits) {
   return { less, more };
 }
 
+// The HP band that makes a body need exactly HITS hits from a flat DMG hit, with
+// its item counted, and the middle of that band. `--place` prints it for every body.
+function placeBodies() {
+  const DMG = 60;
+  const HITS = 10;
+  console.log('Placement at ' + DMG + ' DMG: the HP band that needs exactly ' + HITS + ' hits, item counted.');
+  ORDER.forEach((k) => {
+    const mon = ROSTER[k];
+    const hitsAt = (hp) => killAttacks(DMG, Object.assign({}, mon, { maxHp: hp }));
+    let lo = null;
+    let hi = null;
+    for (let hp = 1; hp <= 1600; hp += 1) {
+      const hits = hitsAt(hp);
+      if (hits === HITS) {
+        if (lo === null) lo = hp;
+        hi = hp;
+      } else if (lo !== null) {
+        break;
+      }
+    }
+    if (lo === null) {
+      console.log(mon.name + ': no ' + HITS + '-hit band up to 1600 HP.');
+      return;
+    }
+    const middle = Math.round((lo + hi) / 2);
+    console.log(mon.name + ' (' + (ITEMS[mon.item] ? ITEMS[mon.item].name : 'no item') + '): ' +
+      lo + '-' + hi + ' HP -> ' + middle + ' (now ' + mon.maxHp + ')');
+  });
+}
+
 // A whole fight at mean damage, in a chosen order, with an optional first miss
 // for either side. Returns 'a', 'd' or null.
 function fight(a, d, aFirst, aMiss, dMiss) {
@@ -310,6 +341,10 @@ function slack(r) {
 }
 
 function main() {
+  if (process.argv.includes('--place')) {
+    placeBodies();
+    return;
+  }
   const all = process.argv.includes('--all');
   const rows = [];
   for (const ak of ORDER) {
@@ -336,6 +371,14 @@ function main() {
   console.log('Slack to the next hit boundary, both sides: 0 points=' + buckets[0] +
     ', 1=' + buckets[1] + ', 2=' + buckets[2] + ', 3 or more=' + buckets[3]);
   console.log('A slack of 0 means a change of one DMG moves a hit count.');
+  console.log('');
+
+  console.log('== Bars at 60 DMG, item counted ==');
+  ORDER.forEach((k) => {
+    const mon = ROSTER[k];
+    console.log(mon.name + ': ' + killAttacks(60, mon) + ' hits at ' + mon.maxHp + ' HP (' +
+      (ITEMS[mon.item] ? ITEMS[mon.item].name : 'no item') + ').');
+  });
   console.log('');
 
   console.log('== One point of DMG crosses a hit boundary (' + point.length + ') ==');
