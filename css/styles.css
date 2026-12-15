@@ -460,13 +460,14 @@ text of the ability and the held item stays in the card's label. */
 }
 
 .status-tag {
-  font-size: 0.55rem;
+  font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.3px;
   padding: 1px 5px;
   border-radius: 4px;
   border: 1px solid;
   line-height: 1.3;
+  white-space: nowrap;
 }
 
 .status-burn {
@@ -638,6 +639,20 @@ text of the ability and the held item stays in the card's label. */
 .log-para { color: #fbbf24; font-weight: 700; }
 .log-sleep { color: #a5b4fc; font-weight: 700; }
 .log-stage { color: #f0abfc; font-weight: 700; }
+
+/* Status lines get a colored side bar and a faint strip, so a yellow paralysis
+   line does not read the same as a yellow weakness or STAB line. The negative
+   margin keeps the text aligned with the other log lines. */
+.log-burn,
+.log-para,
+.log-sleep,
+.log-stage {
+  border-left: 3px solid currentColor;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0 4px 0 5px;
+  margin-left: -8px;
+  border-radius: 2px;
+}
 
 /* =========================================================
    COMMANDS
@@ -1133,6 +1148,31 @@ text of the ability and the held item stays in the card's label. */
   body { padding: 0; }
   #select-screen { gap: 10px; padding: 10px 12px; }
   .select-header p { font-size: 0.72rem; }
+}
+
+/* Small phones: the status row adds 16 px under each HP bar. Without a fix the
+   two HUD cards met in the middle on a short screen: at 320x568 a Squirtle
+   pair overlapped by 26 px and a Steelix pair by 65 px. Tighter padding,
+   margins and offsets trim each card, and below 340 px the weakness line drops
+   to 0.60rem so long resist lists take fewer lines. Measured with Burned +
+   ATK +30% on both cards at every size: the tightest gap is 6 px at 320x568
+   with Steelix on both sides, and all tags stay on one row. */
+@media (max-width: 380px) and (max-height: 740px) {
+  .hud { padding: 5px 8px; }
+  .hud-target { top: 6px; }
+  .hud-player { bottom: 6px; }
+  .hud-top { margin-bottom: 2px; }
+  .hud-sub { margin-bottom: 3px; line-height: 1.2; }
+  .hud-kit { margin-bottom: 3px; }
+  .hp-text { margin-top: 2px; }
+  .hud-status { margin-top: 3px; }
+}
+
+@media (max-width: 340px) and (max-height: 740px) {
+  .hud { padding: 4px 8px; }
+  .hud-sub { font-size: 0.6rem; }
+  .hud-kit { margin-bottom: 2px; }
+  .hud-status { margin-top: 2px; }
 }
 
 /* A narrow screen has no room for the full mega zoom beside the player card: at

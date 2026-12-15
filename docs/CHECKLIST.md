@@ -1,7 +1,7 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=78`,
+removed in December 2026; the full history is in git. The live build is `?v=79`,
 with status and stat stages, critical hits, STAB and the real type chart on the
 ten-hit bar.
 
@@ -19,7 +19,7 @@ docs/                 this file, IDEAS.md and reference tables
 screenshots/          check images, not part of the game, ignored by git
 ```
 
-## Live build (`?v=78`)
+## Live build (`?v=79`)
 
 - 12 Pokémon. One foe is picked at random from the other 11. Gengar's kit stays as it
   is: type, ATK, moves, ability, item, art. His aim is the tuning lever.
@@ -50,7 +50,8 @@ screenshots/          check images, not part of the game, ignored by git
   a time: a new status does not replace an old one. Burn and paralysis last until
   the battle ends; sleep wakes after one skipped turn. Like crits, the roll comes
   after the accuracy check, so misses and Squirtle's special never add an effect.
-  The HUD shows the status and ATK stage.
+  The HUD shows the status and ATK stage. Status log lines carry a colored side
+  bar and a faint strip so they read apart from the yellow weakness lines.
 - Damage roll is 0.92 to 1.08. The AI prefers a ×2 move 70% of the time when it has
   one and reads its own ATK stages for a knockout. The batch always clicks the
   strongest move and the special when it is ready. Its JSON counts `crits`, landed
@@ -249,6 +250,13 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
 
 ## Recently shipped
 
+- `?v=79`: Status UI check in a browser at phone and desktop sizes. Status tags
+  read at 0.60rem and stay on one row; status log lines get a colored side bar
+  and a faint strip (paralysis no longer matches the yellow weakness lines).
+  Small phones (max-width 380px with max-height 740px) tighten HUD spacing and
+  long weakness lines below 340px, so the two HUD cards keep a gap: at 320x568
+  a Squirtle pair went from -26 px overlap to +17 px gap and Steelix from -65 px
+  to +6 px. No game rules or numbers changed.
 - `?v=78`: Status and stat stages on landed regular moves: Fire/Water 12% burn
   (5 DMG a turn), Lightning/Metal 10% paralysis (25% skip each turn), Grass/Psychic/
   Darkness 6% sleep (one turn), Fighting/Colorless +10% ATK stage up to +30%. One
