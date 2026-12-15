@@ -4,8 +4,9 @@ For the full 18-type chart with the 2×, ½× and 0× numbers, see
 `docs/reference/pokemondb-types.md` (harvested from https://pokemondb.net/type).
 
 Saved from `pokemon_types.csv` and `pokemon_complete.csv`, December 2026.
-These are the real games' rules. Our game does not use them. Pikachu is the
-Lightning Pokémon, and this chart is the reference for any new bodies.
+These are the real games' rules. The live `?v=76` build uses them for the types in
+play (2× and 0.5×; 0× entries are left out for now). Pikachu is the Lightning
+Pokémon, and this chart is the reference for any new bodies.
 
 ## The real type chart
 
@@ -35,35 +36,12 @@ Darkness.
 | dark | ghost, psychic | fighting, bug, fairy | — | psychic |
 | fairy | fighting, dragon, dark | poison, steel | — | dragon |
 
-## How our game differs
+## How our game uses it
 
-Our game uses one chain of 7 types and a base +10 damage for a weakness hit (a few
-pairs are tuned to +5 or +2 in `WEAK_BONUS_FOR`):
-
-    Fire -> Water -> Lightning -> Fighting -> Psychic -> Darkness -> Grass -> Fire
-
-Our game also has a Metal type for Steelix. Metal is weak to Fire (it is in the chain map,
-but no other type leads to it), and Steelix also takes the Fire and Fighting weakness hits
-from the real chart. Lightning takes 10 less from Metal moves, and that is the only
-defence in the game.
-
-Darkness takes the real Fighting weakness hit as a second weakness. The chain still puts
-Grass over Darkness. The Fighting hit is +5, not +10, because two bodies carry Darkness
-(Tyranitar and Gengar) and one carries Fighting (Machop); a whole hit there is a cliff on
-both cells. See
-`WEAK_BONUS_FOR` in `js/game.js`.
-
-Read an arrow as "is weak to". Our chain matches the real chart on these steps:
-Water beats Fire, Lightning (electric) beats Water, Psychic beats Fighting,
-Darkness beats Psychic.
-
-Two details do not match the real games:
-- Lightning is weak to Fighting. In the real chart electric is weak to ground.
-- Darkness is weak to Grass in the chain. In the real chart dark is weak to
-  fighting, bug and fairy. The real Fighting relation is now a second weakness at
-  +5, so Grass and Fighting both hit Darkness. (This line used to say Fire, which
-  was a reading mistake: in our chain Grass beats Darkness, and the code and the
-  batches agree with that.)
+The live `?v=76` build uses the real chart for the types in play: ×2 for a weakness,
+×0.5 for a resistance, plus ×1.5 STAB. It leaves out 0× immunities for now, so
+Psychic on Darkness is neutral. The old chain and flat weakness bonuses are in git.
+The simple chart lives in `js/game.js` (`TYPE_CHART`).
 
 ## Type coverage now
 

@@ -8,12 +8,12 @@
 // Run from the repo root:
 //   node tools/cliff-report.cjs            // the flagged pairs and a summary
 //   node tools/cliff-report.cjs --all      // all 132 ordered pairs, one line each
-//   node tools/cliff-report.cjs --place    // the HP band for 10 hits at 60 DMG, its middle and its top
+//   node tools/cliff-report.cjs --place    // the current bars at a neutral STAB hit
 //
 // The model, so the numbers can be checked:
 // - Each side uses its strongest move (the same rule the fixed-foe batch uses).
 // - Damage is the mean over the 0.92 to 1.08 roll: power + round(attack * 0.35),
-//   plus the weakness bonus, minus the resist and Heatproof.
+//   times the real chart multiplier and STAB, plus or minus flat ability numbers.
 // - Sitrus Berry and Leftovers are on. Their heals come from ITEMS in js/game.js.
 // - The hit counts and the +1 flag use no turn-order bonus, so they describe the
 //   body pair. The race for the miss flag uses the real rule: Analytic is +4 for
@@ -85,12 +85,8 @@ function readBlock(name) {
   return new Function('return (' + readLiteral(start) + ');')();
 }
 
-const WEAKNESS_BONUS = readBlock('WEAKNESS_BONUS');
-const RESIST_CUT = readBlock('RESIST_CUT');
-const RESIST_FROM = readBlock('RESIST_FROM');
-const WEAKNESS_TO = readBlock('WEAKNESS_TO');
-const WEAK_BONUS_FOR = readBlock('WEAK_BONUS_FOR');
-const EXTRA_WEAK_TO = readBlock('EXTRA_WEAK_TO');
+const STAB = readBlock('STAB');
+const TYPE_CHART = readBlock('TYPE_CHART');
 const ABILITIES = readBlock('ABILITIES');
 const ITEMS = readBlock('ITEMS');
 const ROSTER = readBlock('ROSTER');
@@ -107,17 +103,14 @@ if (keys.length !== ORDER.length || keys.some((k, i) => k !== ORDER[i])) {
 
 // ---------- the game's damage and item rules ----------
 
-function weaknessValue(defenderType, moveType) {
-  const chain = WEAKNESS_TO[defenderType] || null;
-  const extra = EXTRA_WEAK_TO[defenderType] || [];
-  if (chain !== moveType && extra.indexOf(moveType) === -1) return 0;
-  const tuned = (WEAK_BONUS_FOR[defenderType] || {})[moveType];
-  return tuned === undefined ? WEAKNESS_BONUS : tuned;
+function typeMultiplier(defenderType, moveType) {
+  const row = TYPE_CHART[moveType];
+  const value = row ? row[defenderType] : undefined;
+  return value === undefined ? 1 : value;
 }
 
-function resistCut(defender, move) {
-  const list = RESIST_FROM[defender.type] || [];
-  return list.indexOf(move.type) !== -1 ? RESIST_CUT : 0;
+function stabMultiplier(attacker, move) {
+  return move.type === attacker.type ? STAB : 1;
 }
 
 function abilityOf(mon) {
@@ -143,19 +136,21 @@ function strongestMove(mon) {
 function damageFor(attacker, defender, second) {
   const move = strongestMove(attacker);
   const base = move.power + Math.round(attacker.attack * 0.35);
-  const bonus = weaknessValue(defender.type, move.type);
-  const cut = resistCut(defender, move);
+  const stab = stabMultiplier(attacker, move);
+  const mult = typeMultiplier(defender.type, move.type);
+  const scale = stab * mult;
   const guard = abilityCut(defender, move);
   const boost = abilityBoost(attacker, second);
-  const flat = Math.max(1, base + bonus + boost - cut - guard);
+  const flat = Math.max(1, Math.round(base * scale) + boost - guard);
   return {
     move,
     base,
-    bonus,
-    cut: cut + guard,
+    stab,
+    mult,
+    cut: guard,
     mean: flat,
-    low: Math.max(1, Math.round(base * 0.92) + bonus + boost - cut - guard),
-    high: Math.max(1, Math.round(base * 1.08) + bonus + boost - cut - guard)
+    low: Math.max(1, Math.round(base * 0.92 * scale) + boost - guard),
+    high: Math.max(1, Math.round(base * 1.08 * scale) + boost - guard)
   };
 }
 
@@ -199,35 +194,12 @@ function boundary(dmg, defender, hits) {
 // for every body. The top is the HP where the next hit count starts at +1, so a
 // smaller weakness hit still needs HITS hits there.
 function placeBodies() {
-  const DMG = 60;
-  const HITS = 10;
-  console.log('Placement at ' + DMG + ' DMG: the HP band that needs exactly ' + HITS + ' hits, item counted.');
-  console.log('The top of the band keeps a +5 weakness hit on ' + HITS + ' hits and makes a +10 hit ' + (HITS - 1) + '.');
+  const DMG = 90;
+  console.log('Current bars at ' + DMG + ' DMG (60 base x 1.5 STAB, neutral), item counted:');
   ORDER.forEach((k) => {
     const mon = ROSTER[k];
-    const hitsAt = (hp) => killAttacks(DMG, Object.assign({}, mon, { maxHp: hp }));
-    let lo = null;
-    let hi = null;
-    for (let hp = 1; hp <= 1600; hp += 1) {
-      const hits = hitsAt(hp);
-      if (hits === HITS) {
-        if (lo === null) lo = hp;
-        hi = hp;
-      } else if (lo !== null) {
-        break;
-      }
-    }
-    if (lo === null) {
-      console.log(mon.name + ': no ' + HITS + '-hit band up to 1600 HP.');
-      return;
-    }
-    const middle = Math.round((lo + hi) / 2);
-    const where = mon.maxHp === hi ? ', at the top' : mon.maxHp === middle ? ', at the middle' : '';
     console.log(mon.name + ' (' + (ITEMS[mon.item] ? ITEMS[mon.item].name : 'no item') + '): ' +
-      lo + '-' + hi + ' HP -> middle ' + middle + ', top ' + hi + ' (now ' + mon.maxHp + where + ')');
-    const check = (dmg) => killAttacks(dmg, Object.assign({}, mon, { maxHp: hi }));
-    console.log('   at ' + hi + ': plain ' + check(DMG) + ' hits, +5 ' + check(DMG + 5) +
-      ' hits, +10 ' + check(DMG + 10) + ' hits.');
+      mon.maxHp + ' HP -> ' + killAttacks(DMG, mon) + ' hits.');
   });
 }
 
@@ -281,16 +253,14 @@ function fight(a, d, aFirst, aMiss, dMiss) {
 
 // ---------- the report ----------
 
-function sign(bonus) {
-  return bonus > 0 ? '+' + bonus : '0';
-}
-
 function hitText(name, dmg, hits, foe) {
   const b = boundary(dmg.mean, foe, hits);
   const edge = b.less === 0 || b.more === 0 ? 'EDGE' : 'gap ' + Math.min(b.less, b.more);
   return name + ' ' + hits + ' hits at ' + dmg.mean +
-    (dmg.bonus ? ' (weak ' + sign(dmg.bonus) + ')' : '') +
-    (dmg.cut ? ' (cut -' + dmg.cut + ')' : '') +
+    (dmg.stab > 1 ? ' (STAB)' : '') +
+    (dmg.mult > 1 ? ' (weak x' + dmg.mult + ')' : '') +
+    (dmg.mult < 1 ? ' (resist x' + dmg.mult + ')' : '') +
+    (dmg.cut ? ' (ability -' + dmg.cut + ')' : '') +
     ' [' + edge + ']';
 }
 
@@ -380,10 +350,10 @@ function main() {
   console.log('A slack of 0 means a change of one DMG moves a hit count.');
   console.log('');
 
-  console.log('== Bars at 60 DMG, item counted ==');
+  console.log('== Bars at 90 DMG (60 base x 1.5 STAB, neutral), item counted ==');
   ORDER.forEach((k) => {
     const mon = ROSTER[k];
-    console.log(mon.name + ': ' + killAttacks(60, mon) + ' hits at ' + mon.maxHp + ' HP (' +
+    console.log(mon.name + ': ' + killAttacks(90, mon) + ' hits at ' + mon.maxHp + ' HP (' +
       (ITEMS[mon.item] ? ITEMS[mon.item].name : 'no item') + ').');
   });
   console.log('');

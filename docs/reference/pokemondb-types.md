@@ -1,8 +1,8 @@
 # Reference: the real type chart, from Pokémon Database
 
 Source: https://pokemondb.net/type, read in December 2026. This is the real games' chart
-(Generations 6 to 9). Our game does not use it yet. Keep it here as the reference for new
-types, new moves and the type ideas in `docs/IDEAS.md`.
+(Generations 6 to 9). The live `?v=76` build uses it for the types in play (2× and 0.5×;
+0× entries are left out for now). Keep it here for new types, moves and type ideas.
 
 ## The 18 types
 
@@ -31,7 +31,7 @@ Rock, Ghost, Dragon, Dark, Steel, Fairy.
 | Ghost | Psychic, Ghost | Dark | Normal | Ghost, Dark | Poison, Bug | Normal, Fighting |
 | Dragon | Dragon | Steel | Fairy | Ice, Dragon, Fairy | Fire, Water, Electric, Grass | — |
 | Dark | Psychic, Ghost | Fighting, Dark, Fairy | — | Fighting, Bug, Fairy | Ghost, Dark | Psychic |
-| Steel | Ice, Rock, Fairy | Fire, Water, Electric, Steel | — | Fire, Fighting, Ground | Normal, Fire, Water, Electric, Grass, Ice, Flying, Psychic, Bug, Rock, Dragon, Steel, Fairy | Poison |
+| Steel | Ice, Rock, Fairy | Fire, Water, Electric, Steel | — | Fire, Fighting, Ground | Normal, Grass, Ice, Flying, Psychic, Bug, Rock, Dragon, Steel, Fairy | Poison |
 | Fairy | Fighting, Dragon, Dark | Fire, Poison, Steel | — | Poison, Steel | Fighting, Bug, Dark | Dragon |
 
 To read a row as a defender, use the "takes" columns. Example: Pikachu is Electric, so it
@@ -52,11 +52,9 @@ takes 2× from Ground and ½× from Electric, Flying and Steel.
 
 ## How our game compares
 
-Our game has 7 types and one chain: Fire → Water → Lightning → Fighting → Psychic →
-Darkness → Grass → Fire. An arrow reads "is weak to". A weakness hit is a flat +10 DMG.
-See `docs/reference/type-chart.md` for that, and for the two steps that do not match the
-real chart.
-
+The live `?v=76` build uses this chart on the ten-hit bar for the types in play: ×2 for a
+weakness, ×0.5 for a resistance, plus ×1.5 STAB. It leaves out 0× entries for now, so
+Psychic on Darkness is neutral. The old single chain and flat +5 weakness are in git.
 Our names against the real names:
 
 | Ours | Real |
@@ -64,15 +62,6 @@ Our names against the real names:
 | Lightning | Electric |
 | Darkness | Dark |
 | Fire, Water, Grass, Fighting, Psychic | the same |
-
-The real chart agrees with our chain on Water beats Fire, Lightning beats Water, Psychic
-beats Fighting and Darkness beats Psychic. It does not agree on Lightning being weak to
-Fighting (real: weak to Ground) or Darkness being weak to Grass (real: weak to Fighting, Bug,
-Fairy).
-
-Darkness now takes the real Fighting hit as a second weakness, at +5, because two bodies
-carry Darkness and one carries Fighting. Grass still beats Darkness through the chain. The
-only off step left is Lightning.
 
 ## Which types to add next
 
@@ -86,7 +75,6 @@ These real types fill the holes in our chain and are easy to explain to a player
 | Ghost | It pairs with Darkness and Psychic | Ghost, Dark |
 | Fairy | It beats Fighting, Dragon and Dark, so it fixes the Fighting problem | Poison, Steel |
 
-Do not use `type/x2` style numbers blindly in our game. A flat +10 is already a whole hit at
-60 damage on a 290 HP bar. A 2× multiplier would be about 60 more damage. A 10-point cut was
-tested in December 2026 and broke most pairs, so the live game keeps a flat +10 with a few
-tuned pairs and one defence.
+The ten-hit bar (550/555 HP) made the 2× and 0.5× chart safe enough to ship: the field
+spreads are 4.8 / 5.2 / 4.0 at the three seeds. Many pairs are lopsided (38 of 66 over 20
+points from even), because 2× with STAB is 3× neutral on this bar.

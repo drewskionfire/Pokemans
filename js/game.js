@@ -4,66 +4,29 @@
   /* =========================================================
      RULES DATA
      ========================================================= */
-  // The weakness bonus is +5 on the ten-hit bar. At +10 the bonus is a whole hit
-  // there: the earlier top-of-band pass made type pairs read 264 of 264. At +5 the
-  // weak side still kills in ten hits on good rolls, but the neutral side can too,
-  // so the pair stays closer. The old five-hit value was 10.
-  const WEAKNESS_BONUS = 5;
-
-  // A defence from the real chart: a ½× hit does a flat 10 less. One relation is on for
-  // now, so the Steelix test can show it. The other seven pairs have no defence and keep
-  // the numbers they had.
-  const RESIST_CUT = 10;
-  const RESIST_FROM = { Lightning: ['Metal'] };
-
-  // Five pairs sat on a cliff, so some hits read 5 instead of 10 here.
-  // - Fire on Metal: five Flame Bursts at 69 kill Steelix's 320 bar outright, while
-  //   five Iron Tails (290) kill Charmander only on good rolls. 5 makes Charmander's
-  //   five-hit kill a coin toss too.
-  // - Lightning on Water: at 10 Pikachu kills Squirtle's 242 bar in four hits. At 5 a
-  //   low roll on every hit leaves Squirtle alive, and the two sides of the pair sit
-  //   much closer: 71.2% and 62.9% against 71.2% and 34.1%. At 3 the pair reads 55.3%
-  //   pooled over three seeds, against 62.8% at 5, but the field spread rises from
-  //   4.9 to 6.0 points. At 91% aim the 3 sat at 57.2% pooled, and seed 424242 read
-  //   61.7% on its own. At 2 the three seeds read 45.8%, 57.6% and 53.8% (52.4%
-  //   pooled) and the mean spread is 4.8 (4.7 / 4.0 / 5.7). A cut of 4.8 points on the
-  //   pooled pair cost Squirtle about 0.4 points of field rate, so this lever moves the
-  //   pair and almost leaves the top of the field where it was. With Squirtle's Aqua
-  //   Tail at 90.5% the pair pools at 53.2% and the mean spread is 4.3.
-  // - Darkness on Psychic: Mew is the only Psychic, and Steelix carries a Darkness move
-  //   (Crunch), so 10 there cost him nearly every Steelix game. At 5 his Steelix cell
-  //   went 19 -> 45 wins of 132 and his Tyranitar cell 66 -> 88. At 5 he was still the
-  //   floor of seed 424242 (42.1%, with Tyranitar 43.5), because Gengar and Tyranitar
-  //   won about 86% of the pair. At 3 Mew reads 45.5 / 44.4 / 47.5 at seeds 20261210 /
-  //   424242 / 987654 and the field spreads are 5.7 / 6.9 / 6.4 (mean 6.3, against 7.2
-  //   before). Gengar and Tyranitar pay for the softer hit, so their aim went up:
-  //   Gengar Dark Pulse 98% -> 99% and Tyranitar Crunch 97% -> 99%.
-  // - Water on Fire: the AI weakness fix made every Water foe pick Aqua Tail, which took
-  //   Charmander to 45.0% and Vulpix to 45.8%. At 5 both Fire bodies take less from the
-  //   two Water bodies, and the two Water bodies pay for it.
-  // - Fighting on Darkness: the real chart gives Dark a 2x from Fighting. Two bodies
-  //   carry Darkness (Tyranitar and Gengar) and one carries Fighting (Machop), so a whole
-  //   hit here would move two cells at once. 5 is the first size to try.
-  // The tuned entries are the same as the five-hit pass; on the ten-hit bar the
-  // general bonus is 5, so every weakness is 2 to 5.
-  // The card, the HUD, the button and the log all take their number from this table, so
-  // the screen never says +10 for a +5 hit. The outer key is the defender's type, the
-  // inner key is the move's type: Fire is the defender, so Water on Fire sits under
-  // Fire. The entry used to sit under Water, where `weaknessValue` never reads it, so
-  // the two Fire bodies took the full +10 from Aqua Tail.
-  const WEAK_BONUS_FOR = {
-    Metal: { Fire: 5 },
-    Fire: { Water: 5 },
-    Water: { Lightning: 2 },
-    Psychic: { Darkness: 3 },
-    Darkness: { Fighting: 5 },
-    Fighting: { Psychic: 5 }
+  // REAL TYPE CHART + STAB, December 2026. The flat +5 weakness bonus and the -10
+  // Metal cut are gone. Hits now use the real Gen 6+ chart on the ten-hit bar:
+  // x2 for a weakness, x0.5 for a resistance, and x1.5 when the move shares the
+  // user's type (STAB). The old five-hit chart had a single type chain; this table
+  // follows docs/reference/pokemondb-types.md for the types in this game.
+  // 0x immunities are left out for now: the batch always clicks the strongest move,
+  // so Psychic on Darkness is neutral here instead of 0x.
+  const STAB = 1.5;
+  // Outer key is the move's type, inner key is the defender's type. Only entries
+  // that differ from 1 are listed. Colorless = Normal, Lightning = Electric,
+  // Darkness = Dark, Metal = Steel.
+  const TYPE_CHART = {
+    Colorless: { Metal: 0.5 },
+    Fire: { Grass: 2, Metal: 2, Fire: 0.5, Water: 0.5, Dragon: 0.5 },
+    Water: { Fire: 2, Water: 0.5, Grass: 0.5, Dragon: 0.5 },
+    Lightning: { Water: 2, Grass: 0.5, Lightning: 0.5, Dragon: 0.5 },
+    Grass: { Water: 2, Fire: 0.5, Grass: 0.5, Metal: 0.5, Dragon: 0.5 },
+    Fighting: { Colorless: 2, Darkness: 2, Metal: 2, Psychic: 0.5 },
+    Psychic: { Fighting: 2, Psychic: 0.5, Metal: 0.5 },
+    Darkness: { Psychic: 2, Fighting: 0.5, Darkness: 0.5 },
+    Metal: { Fire: 0.5, Water: 0.5, Lightning: 0.5, Metal: 0.5 },
+    Dragon: { Dragon: 2, Metal: 0.5 }
   };
-
-  // A second weakness where the real chart has one and our single chain cannot hold it.
-  // Steel takes 2x from Fire and from Fighting, so Steelix takes both weakness hits.
-  // Dark takes 2x from Fighting, so Tyranitar and Gengar take the Fighting hit too.
-  const EXTRA_WEAK_TO = { Metal: ['Fighting'], Darkness: ['Fighting'] };
 
   /* =========================================================
      ABILITIES AND HELD ITEMS
@@ -104,33 +67,20 @@
   // The "in a pinch" trio and Flash Fire check this share of the bar.
   const LOW_HP = 0.3;
 
-  // Each type is weak to the next one in the Pocket type chain.
-  const WEAKNESS_TO = {
-    Grass: 'Fire',
-    Fire: 'Water',
-    Water: 'Lightning',
-    Lightning: 'Fighting',
-    Fighting: 'Psychic',
-    Psychic: 'Darkness',
-    Darkness: 'Grass',
-    Metal: 'Fire',
-    Dragon: 'Colorless'
-  };
-
-  // TEN-HIT BAR, December 2026. Every bar is doubled and the held items keep their
-  // share of the fight:
-  //   Sitrus Berry (50 once, at half): 491-550 HP is 10 hits, so the top is 550.
-  //   Leftovers (5 a turn): 501-555 HP is 10 hits, so the top is 555.
-  // Every body sits on the top of its band. The four best moves that sat at 58 or 59
-  // DMG are raised to 60: Flame Burst 49 -> 50, Fire Spin 49 -> 50, Psychic 50 -> 51
-  // and Iron Tail 50 -> 52. No side then sits on the 58/59 cliff, and all twelve read
-  // 10 hits at 60 DMG with the item counted. The general weakness bonus goes 10 -> 5,
-  // because +10 is a whole hit on this bar; the tuned pairs stay 2 to 5.
-  // Squirtle's special leaves the foe on 1 HP instead of doing 1.9x damage: 1.9x
-  // gives 114 against a 145 unlock and only wounds. Aim is the final lever. At 132
-  // battles per foe the field spreads read 4.0 / 6.2 / 5.5 at seeds 987654 / 20261210
-  // / 424242 (mean 5.2). Gengar keeps his kit: type, ATK, moves, ability, item and
-  // art. Only his bar doubles to 550; Dark Pulse keeps its 99% aim.
+  // TEN-HIT BAR + REAL CHART + STAB, December 2026. Every bar stays 550 HP with
+  // Sitrus Berry (50 once, at half) or 555 HP with Leftovers (5 a turn). At ?v=75
+  // the bars were top of the 10-hit band at 60 base DMG. On this pass every best
+  // move is still 60 base DMG, then STAB x1.5 makes 90 before the chart: 7 hits at
+  // neutral, 4 at 2x and 14 at 0.5x, items counted. Abilities keep their flat +10,
+  // +4 and -10 numbers after the multipliers.
+  // The real Gen 6+ chart replaces the old flat +5 weakness bonus and -10 Metal
+  // cut; the old rules stay in git. Steelix goes ATK 24 -> 48 so he can beat the
+  // two Darkness bodies: his Metal moves are resisted by Fire, Water and Lightning,
+  // and the real chart makes him weak to Fire and Fighting. All twelve best-move
+  // aims are retuned. Gengar keeps his kit: type, ATK, moves, ability, item and
+  // art. Only his aim turns with the field (Dark Pulse 99% -> 91.5%); his bar stays
+  // 550. At 132 battles per foe the field spreads read 4.8 / 5.2 / 4.0 at seeds
+  // 987654 / 20261210 / 424242 (mean 4.7). Gengar reads 46.8 / 48.5 / 47.1.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -155,7 +105,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.968 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.873 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -177,7 +127,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.936 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.987 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and always leaves
@@ -217,7 +167,7 @@
       // the field pass, which is a small lift rather than a whole DMG step.
       // The 12-Pokémon pass put him at 51.4%, second of twelve, so his aim went one point
       // down to 93% and he reads 49.7%.
-      // The real chart then gave Darkness a +5 Fighting weakness (see WEAK_BONUS_FOR),
+      // The old weakness pass then gave Darkness a +5 Fighting weakness,
       // and that is a whole hit on Tyranitar and Gengar: he went 49.0 -> 54.2 at seed
       // 987654 and the field spread 6.7 -> 9.9. Cross Chop pays for it at 91.5%: the
       // type rule stays on the card and the field comes back. One point of aim is about
@@ -227,7 +177,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.932 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.828 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -268,21 +218,21 @@
       // to 51.3% and the spread 8.9 -> 7.1. The foe's special then took him to 46.3%,
       // so the aim went one step to 99%: 49.0%. One point of aim is about 2.7 points
       // of rate on this build, so the field pass put Psychic at 100% and spent the rest
-      // of his lift on a smaller Darkness hit: see WEAK_BONUS_FOR. He reached 53.5%.
+      // of his lift on a smaller Darkness hit in the old weakness table. He reached 53.5%.
       // The kits then put him at 44.6%, the bottom of the eleven, and a Berry took him to
       // 54.4% at 100%, which is the top. The aim is the lever that works in both
       // directions, so Psychic is 98.5% and he reads 51.7%.
       // The twelfth body is a third Darkness foe, and it lands on his weakness: he fell to
       // 40.2%, the bottom again. HP, ATK and the Berry are all cliffs here (see above), and
       // Psychic had 1.5 points of aim left, so it is 100% and he reads 44.6%. The 424242
-      // pass then softened the Darkness hit on Psychic from 5 to 3 (see WEAK_BONUS_FOR):
+      // pass then softened the Darkness hit on Psychic from 5 to 3 (old weakness pass):
       // he reads 45.5 / 44.4 / 47.5 at seeds 20261210 / 424242 / 987654.
       maxHp: 550,
       attack: 27,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.975 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.953 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -312,7 +262,7 @@
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.961 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.856 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -341,7 +291,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.947 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.894 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -357,7 +307,7 @@
       item: 'leftovers',
       // The first Darkness Pokémon. Darkness is weak to Grass, so Bulbasaur lands
       // the weakness hit on him, and to Fighting from the real chart, so Machop lands
-      // the smaller +5 (see WEAK_BONUS_FOR). His own Darkness moves land it on Mew,
+      // the smaller +5 of the old weakness pass. His own Darkness moves land it on Mew,
       // the only Psychic Pokémon.
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
       // stat change cannot flip a pair by one hit.
@@ -379,7 +329,7 @@
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.978 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.927 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -407,6 +357,10 @@
     // so Iron Tail went one point up to 96%.
     // Weak to Fire from the chain, and to Fighting from the real chart, so Charmander and
     // Machop both land the weakness hit. Pikachu takes 10 less from his Metal moves.
+    // The real chart pass: Iron Tail is 0.5x on Fire, Water and Lightning, and his
+    // Metal type takes 2x from Fire and Fighting. ATK 24 -> 48 keeps him in the field
+    // without moving his bar: he reads 45.9 / 46.2 / 45.7 at seeds 987654 / 20261210
+    // / 424242. Iron Tail stays at 100%.
     steelix: {
       id: 'steelix',
       name: 'Steelix',
@@ -420,7 +374,7 @@
       ability: 'heatproof',
       item: 'leftovers',
       maxHp: 555,
-      attack: 24,
+      attack: 48,
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
@@ -454,7 +408,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.967 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.865 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -479,7 +433,7 @@
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.943 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.905 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -504,7 +458,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.934 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.952 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -519,8 +473,10 @@
     // at 98%, which reads 47.2 and 47.9 at two seeds and sat him on the mean of the field.
     // The 424242 pass softened the Darkness hit on Mew (5 -> 3) and that cost Gengar, so
     // Dark Pulse is 99%: he reads 46.0 / 48.3 / 46.8 at seeds 20261210 / 424242 / 987654.
-    // On the ten-hit bar his bar is 550 and Dark Pulse keeps its 99% aim: he reads
+    // On the ten-hit bar at ?v=75 his bar was 550 and Dark Pulse was 99%: he read
     // 49.0 / 46.5 / 47.7 at seeds 987654 / 20261210 / 424242.
+    // The real chart pass keeps his type, ATK, moves, ability, item and art. Only
+    // the aim lever moves, Dark Pulse 99% -> 91.5%: he reads 46.8 / 48.5 / 47.1.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -534,7 +490,7 @@
       moves: [
         { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Lick', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.99 },
+        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.915 },
         { name: 'Sucker Punch', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     }
@@ -703,10 +659,6 @@
   /* =========================================================
      SMALL HELPERS
      ========================================================= */
-  function weaknessOf(type) {
-    return WEAKNESS_TO[type] || null;
-  }
-
   function pickFrom(list) {
     return list[Math.floor(Math.random() * list.length)];
   }
@@ -788,38 +740,31 @@
   /* =========================================================
      DAMAGE MATH
      ========================================================= */
-  // The weakness names with their real bonus, so the card and the HUD match the damage.
+  // The one place that decides type damage: the real chart, no 0x entries for now.
+  function typeMultiplier(defenderType, moveType) {
+    const row = TYPE_CHART[moveType];
+    const value = row ? row[defenderType] : undefined;
+    return value === undefined ? 1 : value;
+  }
+
+  function stabMultiplier(attacker, move) {
+    return move.type === attacker.type ? STAB : 1;
+  }
+
+  // Names for the card and HUD, so they show the same chart the damage uses.
   function weakNames(type) {
     const list = [];
-    const chain = weaknessOf(type);
-    if (chain) list.push(chain + ' +' + weaknessValue(type, chain));
-    (EXTRA_WEAK_TO[type] || []).forEach(function (t) {
-      if (t !== chain) list.push(t + ' +' + weaknessValue(type, t));
+    Object.keys(TYPE_CHART).forEach(function (moveType) {
+      if (typeMultiplier(type, moveType) > 1) list.push(moveType + ' ×2');
     });
     return list.length ? list.join(', ') : '—';
   }
 
-  // The one place that decides a weakness bonus: the chain or the extra list first, then
-  // the tuned value from WEAK_BONUS_FOR where a pair has one.
-  function weaknessValue(defenderType, moveType) {
-    const chain = weaknessOf(defenderType);
-    const extra = EXTRA_WEAK_TO[defenderType] || [];
-    if (chain !== moveType && extra.indexOf(moveType) === -1) return 0;
-    const tuned = (WEAK_BONUS_FOR[defenderType] || {})[moveType];
-    return tuned === undefined ? WEAKNESS_BONUS : tuned;
-  }
-
-  function weaknessBonus(defender, move) {
-    return weaknessValue(defender.type, move.type);
-  }
-
-  function resistCut(defender, move) {
-    const list = RESIST_FROM[defender.type] || [];
-    return list.indexOf(move.type) !== -1 ? RESIST_CUT : 0;
-  }
-
   function resistNames(type) {
-    const list = RESIST_FROM[type] || [];
+    const list = [];
+    Object.keys(TYPE_CHART).forEach(function (moveType) {
+      if (typeMultiplier(type, moveType) < 1) list.push(moveType);
+    });
     return list.length ? list.join(', ') : '—';
   }
 
@@ -830,28 +775,31 @@
   }
 
   function resolveDamage(attacker, defender, move, second) {
-    const bonus = weaknessBonus(defender, move);
-    const cut = resistCut(defender, move);
     const boost = abilityBoost(attacker, move, second);
     const guard = abilityCut(defender, move);
     const base = move.power + Math.round(attacker.attack * 0.35);
-    const scaled = Math.round(base * (0.92 + Math.random() * 0.16));
+    const stab = stabMultiplier(attacker, move);
+    const typeMult = typeMultiplier(defender.type, move.type);
+    const scaled = Math.round(base * (0.92 + Math.random() * 0.16) * stab * typeMult);
     return {
-      total: Math.max(1, scaled + bonus + boost - cut - guard),
+      total: Math.max(1, scaled + boost - guard),
       scaled: scaled,
-      bonus: bonus,
+      stab: stab,
+      typeMult: typeMult,
       boost: boost,
       guard: guard,
-      weaknessHit: bonus > 0,
-      resistHit: cut > 0
+      stabHit: stab > 1,
+      weaknessHit: typeMult > 1,
+      resistHit: typeMult < 1
     };
   }
 
   // Average damage, used by the AI to spot a knockout. The abilities that depend
   // on the turn order are left out: the AI reads the body, not the luck.
   function estimateDamage(attacker, defender, move) {
-    const raw = move.power + attacker.attack * 0.35 + weaknessBonus(defender, move) -
-      resistCut(defender, move) + abilityBoost(attacker, move, false) - abilityCut(defender, move);
+    const base = move.power + attacker.attack * 0.35;
+    const raw = base * stabMultiplier(attacker, move) * typeMultiplier(defender.type, move.type) +
+      abilityBoost(attacker, move, false) - abilityCut(defender, move);
     return Math.round(Math.max(1, raw));
   }
 
@@ -1075,7 +1023,6 @@
   function pickTargetMove() {
     const foe = state.target;
     const me = state.player;
-    const strongType = weaknessOf(me.type);
     const moves = foe.moves;
 
     // 0. Fire the special as soon as it is ready. The batch always clicks it for the
@@ -1088,10 +1035,9 @@
     });
     if (finishers.length > 0 && Math.random() < 0.9) return pickFrom(finishers);
 
-    // 2. Prefer a weakness hit most of the time, and take the strongest one. The
-    //    old step picked any move of that type at random, so a Water foe chose
-    //    Aqua Jet (25 PWR) as often as Aqua Tail (52).
-    const strong = moves.filter(function (m) { return strongType && m.type === strongType; });
+    // 2. Prefer a weakness hit most of the time, and take the strongest one. Any
+    //    move that is 2x on the real chart counts, not one chain type.
+    const strong = moves.filter(function (m) { return typeMultiplier(me.type, m.type) > 1; });
     if (strong.length > 0 && Math.random() < 0.7) {
       return strong.reduce(function (best, m) { return m.power > best.power ? m : best; });
     }
@@ -1189,11 +1135,14 @@
     defEl.classList.add('hit-flash');
 
     const lines = [{ text: attacker.name + ' used ' + move.name + ' — ' + dmg.total + ' DMG', kind: 'hit' }];
+    if (dmg.stabHit) {
+      lines.push({ text: 'Same-type attack bonus! ×' + dmg.stab, kind: 'weak' });
+    }
     if (dmg.weaknessHit) {
-      lines.push({ text: 'Weakness hit! +' + dmg.bonus + ' (' + dmg.scaled + ' → ' + dmg.total + ')', kind: 'weak' });
+      lines.push({ text: 'Weakness hit! ×' + dmg.typeMult, kind: 'weak' });
     }
     if (dmg.resistHit) {
-      lines.push({ text: 'Resisted! −' + RESIST_CUT + ' (' + dmg.scaled + ' → ' + dmg.total + ')', kind: 'weak' });
+      lines.push({ text: 'Resisted! ×' + dmg.typeMult, kind: 'weak' });
     }
     if (dmg.boost) {
       const ab = abilityOf(attacker);
@@ -1397,7 +1346,6 @@
 
       const isPlayer = role === 'player';
       const goesFirst = isPlayer ? state.playerGoesFirst : !state.playerGoesFirst;
-      const weak = weaknessOf(mon.type) || 'None';
 
       const typeEl = $(role + '-type');
       const orderEl = $(role + '-order');
@@ -1444,11 +1392,9 @@
     dom.panel.classList.remove('over', 'has-special');
     dom.panel.innerHTML = '';
 
-    const strongType = weaknessOf(state.target.type);
-
     state.player.moves.forEach(function (move, index) {
-      const bonus = weaknessValue(state.target.type, move.type);
-      const isStrong = bonus > 0;
+      const mult = typeMultiplier(state.target.type, move.type);
+      const stab = stabMultiplier(state.player, move);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'move-btn';
@@ -1460,14 +1406,18 @@
         '<span class="move-sub">PWR ' + move.power +
           (move.accuracy < 1 ? ' · ' + accuracyText(move.accuracy) + '% ACC' : '') +
           (move.priority ? ' · FIRST' : '') +
-          (isStrong ? ' <span class="move-weak-hint">+' + bonus + '</span>' : '') +
+          (stab > 1 ? ' · <span class="move-stab-hint">STAB ×' + stab + '</span>' : '') +
+          (mult > 1 ? ' · <span class="move-weak-hint">×' + mult + '</span>' : '') +
+          (mult < 1 ? ' · <span class="move-resist-hint">×' + mult + '</span>' : '') +
         '</span>';
       btn.setAttribute(
         'aria-label',
         'Use ' + move.name + ', ' + move.type + ' type, ' + move.power + ' power' +
           (move.accuracy < 1 ? ', ' + accuracyText(move.accuracy) + ' percent accuracy' : '') +
           (move.priority ? ', always strikes first' : '') +
-          (isStrong ? ', hits the weakness for ' + bonus + ' extra damage' : '')
+          (stab > 1 ? ', same-type bonus 1.5 times damage' : '') +
+          (mult > 1 ? ', weak hit, 2 times damage' : '') +
+          (mult < 1 ? ', resisted, 0.5 times damage' : '')
       );
       btn.addEventListener('click', function () { chooseMove(index); });
       dom.panel.appendChild(btn);
