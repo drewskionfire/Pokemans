@@ -31,7 +31,12 @@
   //   Tail at 90.5% the pair pools at 53.2% and the mean spread is 4.3.
   // - Darkness on Psychic: Mew is the only Psychic, and Steelix carries a Darkness move
   //   (Crunch), so 10 there cost him nearly every Steelix game. At 5 his Steelix cell
-  //   went 19 -> 45 wins of 132 and his Tyranitar cell 66 -> 88.
+  //   went 19 -> 45 wins of 132 and his Tyranitar cell 66 -> 88. At 5 he was still the
+  //   floor of seed 424242 (42.1%, with Tyranitar 43.5), because Gengar and Tyranitar
+  //   won about 86% of the pair. At 3 Mew reads 45.5 / 44.4 / 47.5 at seeds 20261210 /
+  //   424242 / 987654 and the field spreads are 5.7 / 6.9 / 6.4 (mean 6.3, against 7.2
+  //   before). Gengar and Tyranitar pay for the softer hit, so their aim went up:
+  //   Gengar Dark Pulse 98% -> 99% and Tyranitar Crunch 97% -> 99%.
   // - Water on Fire: the AI weakness fix made every Water foe pick Aqua Tail, which took
   //   Charmander to 45.0% and Vulpix to 45.8%. At 5 both Fire bodies take less from the
   //   two Water bodies, and the two Water bodies pay for it.
@@ -47,7 +52,7 @@
     Metal: { Fire: 5 },
     Fire: { Water: 5 },
     Water: { Lightning: 2 },
-    Psychic: { Darkness: 5 },
+    Psychic: { Darkness: 3 },
     Darkness: { Fighting: 5 },
     Fighting: { Psychic: 5 }
   };
@@ -262,7 +267,9 @@
       // directions, so Psychic is 98.5% and he reads 51.7%.
       // The twelfth body is a third Darkness foe, and it lands on his weakness: he fell to
       // 40.2%, the bottom again. HP, ATK and the Berry are all cliffs here (see above), and
-      // Psychic had 1.5 points of aim left, so it is 100% and he reads 44.6%.
+      // Psychic had 1.5 points of aim left, so it is 100% and he reads 44.6%. The 424242
+      // pass then softened the Darkness hit on Psychic from 5 to 3 (see WEAK_BONUS_FOR):
+      // he reads 45.5 / 44.4 / 47.5 at seeds 20261210 / 424242 / 987654.
       maxHp: 290,
       attack: 27,
       moves: [
@@ -356,13 +363,16 @@
       // The kits then put him at 39.8%, the bottom of the eleven, because Heatproof only
       // pays in the two Fire pairs and the Grass bodies outlast him: their Berry is worth
       // more than his Leftovers in a five-hit race. Both numbers were tried on the old
-      // field, where they ran hot; on this field HP 300 is the smaller lift.
+      // field, where they ran hot; on this field HP 300 is the smaller lift. The 424242
+      // pass lifted the other floor, Tyranitar (43.5% there), and paid for the softer
+      // Darkness hit on Mew: Crunch 97% -> 99%. He reads 46.8 / 44.1 / 44.6 at seeds
+      // 20261210 / 424242 / 987654.
       maxHp: 300,
       attack: 30,
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.97 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.99 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -498,8 +508,10 @@
     // moves land the smaller +5 hit on Mew, the only Psychic body. Cursed Body
     // needs a disabled move, which we do not have, so Analytic is the stand-in, like its
     // other three holders. His body is the plain 290 and his best move makes 60. Aim is a
-    // steep lever on a six-hit race: at 95% he read 41.1, at 100% 51.5, so Dark Pulse sits
-    // at 98%, which reads 47.2 and 47.9 at two seeds and sits him on the mean of the field.
+    // steep lever on a six-hit race: at 95% he read 41.1, at 100% 51.5, so Dark Pulse sat
+    // at 98%, which reads 47.2 and 47.9 at two seeds and sat him on the mean of the field.
+    // The 424242 pass softened the Darkness hit on Mew (5 -> 3) and that cost Gengar, so
+    // Dark Pulse is 99%: he reads 46.0 / 48.3 / 46.8 at seeds 20261210 / 424242 / 987654.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -513,7 +525,7 @@
       moves: [
         { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Lick', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.98 },
+        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.99 },
         { name: 'Sucker Punch', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     }

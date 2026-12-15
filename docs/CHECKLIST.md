@@ -1,7 +1,7 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=73`,
+removed in December 2026; the full history is in git. The live build is `?v=74`,
 the five-hit field.
 
 ## Files
@@ -27,7 +27,7 @@ screenshots/          check images, not part of the game, ignored by git
   Psychic -> Darkness -> Grass -> Fire. Also Metal -> Fire and Dragon -> Colorless
   (no Dragon body yet).
 - Weakness hit is +10, except the tuned pairs in `WEAK_BONUS_FOR`: Fire on Metal 5,
-  Water on Fire 5, Lightning on Water 2, Darkness on Psychic 5, Fighting on Darkness
+  Water on Fire 5, Lightning on Water 2, Darkness on Psychic 3, Fighting on Darkness
   5, Psychic on Fighting 5. Extra weaknesses (`EXTRA_WEAK_TO`): Metal and Darkness
   also take Fighting (+10 on Metal, +5 on Darkness).
 - One defence: Lightning moves do 10 less to Metal (`RESIST_FROM`).
@@ -50,55 +50,57 @@ screenshots/          check images, not part of the game, ignored by git
 | Mew | Psychic | 290 | 27 | Analytic* | Sitrus Berry | Psychic 50, 100% |
 | Pikachu | Lightning | 290 | 28 | Analytic* | Sitrus Berry | Thunderbolt 50, 93.5% |
 | Bulbasaur | Grass | 290 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 95.3% |
-| Tyranitar | Darkness | 300 | 30 | Heatproof* | Leftovers | Crunch 49, 97% |
+| Tyranitar | Darkness | 300 | 30 | Heatproof* | Leftovers | Crunch 49, 99% |
 | Steelix | Metal | 320 | 24 | Heatproof* | Leftovers | Iron Tail 50, 96% |
 | Vulpix | Fire | 290 | 29 | Blaze | Sitrus Berry | Fire Spin 49, 100% |
 | Oddish | Grass | 290 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 96% |
 | Psyduck | Water | 290 | 24 | Torrent | Leftovers | Aqua Tail 52, 95% |
-| Gengar | Darkness | 290 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 98% |
+| Gengar | Darkness | 290 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 99% |
 
 *Stand-in ability. See "Smaller open points".
 
-### Field at three seeds, last shipped pass (`?v=73`)
+### Field at three seeds, last shipped pass (`?v=74`)
 
 132 battles against each foe, 924 per body.
 
 | You pick | 987654 | 20261210 | 424242 |
 |---|---|---|---|
-| Charmander | 45.2 | 45.2 | 48.4 |
-| Squirtle | 50.9 | 50.1 | 51.0 |
-| Machop | 49.8 | 50.6 | 49.7 |
-| Mew | 45.3 | 44.0 | 42.1 |
-| Pikachu | 45.9 | 45.7 | 46.7 |
-| Bulbasaur | 51.1 | 49.4 | 48.1 |
-| Tyranitar | 45.5 | 45.6 | 43.5 |
-| Steelix | 46.8 | 47.8 | 45.7 |
-| Vulpix | 45.5 | 45.5 | 47.0 |
-| Oddish | 49.9 | 50.5 | 51.1 |
-| Psyduck | 48.7 | 48.3 | 47.6 |
-| Gengar | 46.5 | 45.7 | 47.8 |
-| Spread | 5.9 | 6.6 | 9.0 |
-| Mean | 47.6 | 47.4 | 47.4 |
+| Charmander | 44.6 | 44.8 | 47.9 |
+| Squirtle | 50.5 | 49.8 | 50.8 |
+| Machop | 49.7 | 50.5 | 49.2 |
+| Mew | 47.5 | 45.5 | 44.4 |
+| Pikachu | 45.5 | 45.2 | 46.3 |
+| Bulbasaur | 51.0 | 49.3 | 48.0 |
+| Tyranitar | 44.6 | 46.8 | 44.1 |
+| Steelix | 45.9 | 47.4 | 45.0 |
+| Vulpix | 44.6 | 44.8 | 46.6 |
+| Oddish | 49.7 | 50.3 | 51.0 |
+| Psyduck | 48.1 | 48.0 | 47.0 |
+| Gengar | 46.8 | 46.0 | 48.3 |
+| Spread | 6.4 | 5.7 | 6.9 |
+| Mean | 47.4 | 47.4 | 47.4 |
 
-- Gate seeds are 987654 and 20261210: the field stays on the five-hit build unless a
-  new build beats 6.9 spread at both. The old live build read 6.5 and 6.9.
-- Seed 424242 reads 9.0, against 8.2 for the old live build. Over three seeds the
-  mean spread is 7.2 for both builds.
-- Pair Mew against Machop, pooled over both sides and three seeds: Mew 90.7%
-  (359/396), Machop 8.3% (33/396). Old live build at 424242: 98.5% and 3.0%.
-- The pair Mew against Machop is how the pass won: Psychic on Fighting +5, paid by
-  Cross Chop 91.5% -> 90.8% and Razor Leaf 95.5% -> 95.3%.
+- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (6.4 and 5.7,
+  against 5.9 and 6.6 for the build before). Seed 424242 reads 6.9 against 9.0. The
+  three-seed mean spread is 6.3 against 7.2.
+- The pass: Darkness on Psychic +5 -> +3 lifts Mew (44.0 -> 45.5 at 20261210, 42.1 ->
+  44.4 at 424242, 45.3 -> 47.5 at 987654). Tyranitar Crunch 97% -> 99% lifts the other
+  floor (43.5 -> 44.1 at 424242). Gengar Dark Pulse 98% -> 99% pays for the softer
+  hit Gengar lost with the rule change (45.7 -> 46.0 at 20261210).
+- Pair Pikachu vs Squirtle, pooled over three seeds: 56.8% (450/792), the same as
+  before. Seed 987654 reads 60.2% (159/264). Mew vs Machop is also unchanged at 90.7%
+  pooled (359/396).
 
-## Open: next balance step
+## Balance status
 
-- Seed 424242 is the wide one. Its floor is Mew (42.1) and Tyranitar (43.5). The
-  last note says this is a body problem, not a pair problem.
+- No open balance step. The three-seed spreads are 6.4 / 5.7 / 6.9 (mean 6.3), under
+  the 6.9 gate at both gate seeds. Seed 424242 reads 6.9, against 9.0 before.
 - Read three seeds before calling a 0.3-point change real: one seed carries about
-  1.3 points of width here. Use `node tools/three-seed-field.cjs`.
-- One cell carries about 4 points of noise at 132 battles per foe. Tune pairs, not
-  names, and compare runs only at the same seed.
-- Mew has no smooth positive lever on record: Psychic is at 100% aim, ATK 27 makes 59
-  (28 makes 60), and HP 295 was tried and read 54.8, then dropped.
+  1.3 points of width here. Use `node tools/three-seed-field.cjs`. One cell carries
+  about 4 points of noise at 132 battles per foe.
+- Mew levers that are cliffs and were dropped (seed 424242): ATK 28 (42.1 -> 48.8),
+  HP 295 (42.1 -> 52.6), Leftovers in place of Sitrus Berry (42.1 -> 35.5). The
+  Darkness-on-Psychic bonus is the dial that moves Mew without a cliff.
 
 ## Open: mechanics list, in order
 
@@ -201,6 +203,9 @@ node tools/art-box.cjs --write             write sprite boxes after a drawing ch
 
 ## Recently shipped
 
+- `?v=74`: Darkness on Psychic +5 -> +3, Tyranitar Crunch 97% -> 99%, Gengar Dark
+  Pulse 98% -> 99%. Field 6.4 / 5.7 / 6.9 (mean 6.3), against 5.9 / 6.6 / 9.0 (mean
+  7.2). At 424242: Mew 42.1 -> 44.4, Tyranitar 43.5 -> 44.1.
 - `?v=73`: Psychic on Fighting +5, Cross Chop 90.8%, Razor Leaf 95.3%. Pair
   Mew/Machop 90.7% pooled (was 97.2%). Field 5.9 / 6.6 / 9.0.
 - `?v=72`: Water-on-Fire +5 entry moved under `Fire` so it applies (rules fix).
