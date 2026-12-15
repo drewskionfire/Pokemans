@@ -3,8 +3,8 @@
 // The batch plays the real game in a headless page. The foe is fixed for every
 // Pokémon: each of the others gets the same number of games, and half of them
 // start with HEADS. The player always picks the move with the most PWR and clicks
-// the special as soon as it is ready. Damage, misses, the AI and turn order are the
-// real code; only the timers are compressed and motion is off.
+// the special as soon as it is ready. Damage, misses, critical hits, the AI and turn
+// order are the real code; only the timers are compressed and motion is off.
 //
 // Setup, once, from the repo root:
 //   npm install jsdom
@@ -26,8 +26,8 @@
 // 132 battles per foe is the standing setting: at 66 per foe the same setup swings
 // by up to 5 points, which is bigger than most one-stat tuning steps.
 //
-// Output is one JSON line per Pokémon: wins, rate, the wins each foe took, and the
-// number of games that started with HEADS.
+// Output is one JSON line per Pokémon: wins, rate, the wins each foe took, the number
+// of games that started with HEADS, critical hits, and landed regular attacks.
 
 const { JSDOM, VirtualConsole } = require('jsdom');
 // The roster lives in one place, tools/roster.cjs, so the batch and the three-seed
@@ -116,8 +116,24 @@ async function runOne(pick, perFoe, seed) {
 
   const others = ORDER.filter((k) => k !== pick);
   const log = q('#battle-log');
-  let wins = 0, done = 0, special = 0, heads = 0, badFoe = 0;
+  let wins = 0, done = 0, special = 0, heads = 0, badFoe = 0, crits = 0, attacks = 0;
   const foeWin = {}, foeHeads = {};
+  // Watch the log as lines arrive, so a critical hit is counted before the 60-line
+  // cap can trim old lines. A regular attack line reads "X used Y — N DMG"; the
+  // battle intro, coin line and Squirtle's special are not regular attacks.
+  const countLines = (records) => {
+    records.forEach((record) => {
+      Array.prototype.forEach.call(record.addedNodes, (node) => {
+        if (!node.classList) return;
+        if (node.classList.contains('log-crit')) crits += 1;
+        else if (node.classList.contains('log-hit') &&
+          node.textContent.indexOf(' used ') !== -1 &&
+          node.textContent.indexOf('Watermageddon') === -1) attacks += 1;
+      });
+    });
+  };
+  const critWatch = new win.MutationObserver(countLines);
+  critWatch.observe(log, { childList: true });
 
   for (let i = 0; i < perFoe * others.length; i += 1) {
     const seat = i % others.length;
@@ -170,8 +186,11 @@ async function runOne(pick, perFoe, seed) {
     done += 1;
   }
 
+  await tick();
+  countLines(critWatch.takeRecords());
+  critWatch.disconnect();
   win.close();
-  return { pick, seed, done, wins, rate: Math.round((wins / done) * 1000) / 10, special, heads, badFoe, foeWin, foeHeads };
+  return { pick, seed, done, wins, rate: Math.round((wins / done) * 1000) / 10, special, heads, badFoe, crits, attacks, foeWin, foeHeads };
 }
 
 (async () => {

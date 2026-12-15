@@ -12,6 +12,13 @@
   // 0x immunities are left out for now: the batch always clicks the strongest move,
   // so Psychic on Darkness is neutral here instead of 0x.
   const STAB = 1.5;
+  // CRITICAL HITS, December 2026. Each landed regular move has a 5% chance to deal
+  // x1.5 damage. The crit roll comes after the accuracy check, so a miss cannot crit,
+  // and Squirtle's special never crits because it only leaves the foe on 1 HP. Flat
+  // ability numbers stay after the crit multiplier, the same way they sit after STAB
+  // and the chart.
+  const CRIT_CHANCE = 0.05;
+  const CRIT_MULT = 1.5;
   // Outer key is the move's type, inner key is the defender's type. Only entries
   // that differ from 1 are listed. Colorless = Normal, Lightning = Electric,
   // Darkness = Dark, Metal = Steel.
@@ -81,6 +88,11 @@
   // art. Only his aim turns with the field (Dark Pulse 99% -> 91.5%); his bar stays
   // 550. At 132 battles per foe the field spreads read 4.8 / 5.2 / 4.0 at seeds
   // 987654 / 20261210 / 424242 (mean 4.7). Gengar reads 46.8 / 48.5 / 47.1.
+  // CRITICAL HITS, December 2026: each landed regular move has a 5% chance for x1.5
+  // damage (CRIT_CHANCE / CRIT_MULT above). Bars, stats, kits and aims stay as they
+  // were at ?v=76. At 132 battles per foe the field spreads read 4.9 / 4.7 / 5.3
+  // (mean 5.0); Gengar reads 47.2 / 48.0 / 45.9. The batch counted 29,395 crits in
+  // 589,257 landed regular attacks (4.99%).
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -477,6 +489,7 @@
     // 49.0 / 46.5 / 47.7 at seeds 987654 / 20261210 / 424242.
     // The real chart pass keeps his type, ATK, moves, ability, item and art. Only
     // the aim lever moves, Dark Pulse 99% -> 91.5%: he reads 46.8 / 48.5 / 47.1.
+    // The crit pass changes no field here: he reads 47.2 / 48.0 / 45.9.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -780,12 +793,16 @@
     const base = move.power + Math.round(attacker.attack * 0.35);
     const stab = stabMultiplier(attacker, move);
     const typeMult = typeMultiplier(defender.type, move.type);
-    const scaled = Math.round(base * (0.92 + Math.random() * 0.16) * stab * typeMult);
+    const crit = Math.random() < CRIT_CHANCE;
+    const critMult = crit ? CRIT_MULT : 1;
+    const scaled = Math.round(base * (0.92 + Math.random() * 0.16) * stab * typeMult * critMult);
     return {
       total: Math.max(1, scaled + boost - guard),
       scaled: scaled,
       stab: stab,
       typeMult: typeMult,
+      crit: crit,
+      critMult: critMult,
       boost: boost,
       guard: guard,
       stabHit: stab > 1,
@@ -795,7 +812,7 @@
   }
 
   // Average damage, used by the AI to spot a knockout. The abilities that depend
-  // on the turn order are left out: the AI reads the body, not the luck.
+  // on the turn order and critical hits are left out: the AI reads the body, not the luck.
   function estimateDamage(attacker, defender, move) {
     const base = move.power + attacker.attack * 0.35;
     const raw = base * stabMultiplier(attacker, move) * typeMultiplier(defender.type, move.type) +
@@ -1135,6 +1152,9 @@
     defEl.classList.add('hit-flash');
 
     const lines = [{ text: attacker.name + ' used ' + move.name + ' — ' + dmg.total + ' DMG', kind: 'hit' }];
+    if (dmg.crit) {
+      lines.push({ text: 'Critical hit! ×' + dmg.critMult, kind: 'crit' });
+    }
     if (dmg.stabHit) {
       lines.push({ text: 'Same-type attack bonus! ×' + dmg.stab, kind: 'weak' });
     }

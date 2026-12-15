@@ -1,8 +1,8 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=76`,
-with STAB and the real type chart on the ten-hit bar.
+removed in December 2026; the full history is in git. The live build is `?v=77`,
+with critical hits, STAB and the real type chart on the ten-hit bar.
 
 ## Files
 
@@ -18,7 +18,7 @@ docs/                 this file, IDEAS.md and reference tables
 screenshots/          check images, not part of the game, ignored by git
 ```
 
-## Live build (`?v=76`)
+## Live build (`?v=77`)
 
 - 12 Pokémon. One foe is picked at random from the other 11. Gengar's kit stays as it
   is: type, ATK, moves, ability, item, art. His aim is the tuning lever.
@@ -38,8 +38,12 @@ screenshots/          check images, not part of the game, ignored by git
 - Squirtle's special Watermageddon unlocks under 25% of the foe's HP, strikes first,
   and leaves the foe on 1 HP (it finishes a foe already on 1 HP). The foe fires it
   the same way, from its own bar.
+- Critical hits: each landed regular move has a 5% chance for ×1.5 DMG. The roll
+  follows the accuracy check, so misses and Squirtle's special never crit. Ability
+  numbers stay flat after the multiplier. The log shows "Critical hit! ×1.5".
 - Damage roll is 0.92 to 1.08. The AI prefers a ×2 move 70% of the time when it has
   one. The batch always clicks the strongest move and the special when it is ready.
+  Its JSON counts `crits` and landed regular `attacks` (specials excluded).
 
 ### Roster
 
@@ -60,44 +64,45 @@ screenshots/          check images, not part of the game, ignored by git
 
 *Stand-in ability. See "Smaller open points".
 
-### Field at three seeds, last shipped pass (`?v=76`)
+### Field at three seeds, last shipped pass (`?v=77`)
 
 132 battles against each foe per seed (1452 per body per seed).
 
 | You pick | 987654 | 20261210 | 424242 |
 |---|---|---|---|
-| Charmander | 48.6 | 50.1 | 47.7 |
-| Squirtle | 48.6 | 48.2 | 49.7 |
-| Machop | 49.4 | 48.1 | 48.4 |
-| Mew | 50.3 | 48.1 | 48.3 |
-| Pikachu | 48.3 | 49.2 | 45.7 |
-| Bulbasaur | 45.5 | 44.9 | 45.9 |
-| Tyranitar | 48.8 | 48.7 | 46.0 |
-| Steelix | 45.9 | 46.2 | 45.7 |
-| Vulpix | 47.7 | 46.3 | 47.2 |
-| Oddish | 47.6 | 46.8 | 49.2 |
-| Psyduck | 48.4 | 47.2 | 46.6 |
-| Gengar | 46.8 | 48.5 | 47.1 |
-| Spread | 4.8 | 5.2 | 4.0 |
-| Mean | 48.0 | 47.7 | 47.3 |
+| Charmander | 48.0 | 48.6 | 50.0 |
+| Squirtle | 47.7 | 49.9 | 48.3 |
+| Machop | 49.5 | 48.8 | 49.0 |
+| Mew | 47.6 | 47.3 | 47.7 |
+| Pikachu | 49.4 | 49.6 | 47.2 |
+| Bulbasaur | 48.5 | 47.4 | 48.2 |
+| Tyranitar | 47.7 | 47.1 | 45.1 |
+| Steelix | 44.6 | 45.2 | 45.0 |
+| Vulpix | 48.9 | 47.1 | 48.3 |
+| Oddish | 49.5 | 47.2 | 50.3 |
+| Psyduck | 47.5 | 47.3 | 47.7 |
+| Gengar | 47.2 | 48.0 | 45.9 |
+| Spread | 4.9 | 4.7 | 5.3 |
+| Mean | 48.0 | 47.8 | 47.7 |
 
-- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (4.8 and 5.2,
-  against 4.0 and 6.2 for `?v=75`; 20261210 is 1.0 narrower). Seed 424242 reads 4.0
-  against 5.5. The three-seed mean spread is 4.7 against 5.2. All 36 logs read
-  `done: 1452`, `heads: 726`, `badFoe: 0`.
-- The pass: STAB ×1.5 and the real 2× / 0.5× chart; the flat +5 weakness bonus and
-  -10 Metal cut are gone. Steelix ATK 24 -> 48, because Metal moves are resisted by
-  Fire, Water and Lightning, and his Metal type takes 2× from Fire and Fighting.
-  All twelve aims are retuned. Gengar's kit is unchanged: type, ATK, moves, ability,
-  item, art. Only his aim moves (Dark Pulse 99% -> 91.5%); his bar stays 550.
-- Pair Pikachu vs Squirtle, pooled over three seeds: 99.2% (786/792), against 66.7%
-  at `?v=75`. Lightning STAB on Water is 3×, so that pair is now a near lock.
-  Pairs over 20 points from even: 38 of 66, against 20 before; many are 100/0
-  (Charmander/Bulbasaur, Squirtle/Charmander, Machop/Gengar, Mew/Machop).
+- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (4.9 and 4.7,
+  against 4.8 and 5.2 for `?v=76`). Seed 424242 reads 5.3 against 4.0. The three-seed
+  mean spread is 5.0 against 4.7. All 36 logs read `done: 1452`, `heads: 726`,
+  `badFoe: 0`.
+- The pass: critical hits, 5% for ×1.5 on landed regular moves. Bars, stats, kits
+  and aims are unchanged; Gengar's kit stays type, ATK, moves, ability, item, art,
+  with Dark Pulse 91.5% and bar 550. He reads 47.2 / 48.0 / 45.9 (mean 47.0),
+  against 46.8 / 48.5 / 47.1 (mean 47.5) at `?v=76`.
+- Crit count over the field: 29,395 crits in 589,257 landed regular attacks
+  (4.99%); per seed 4.90%, 4.97% and 5.09%. The batch watches log lines as they
+  arrive, so the 60-line log cap does not hide early crits, and leaves out misses
+  and Squirtle's special.
+- Pair Pikachu vs Squirtle, pooled over three seeds: 99.1% (785/792), against 99.2%
+  at `?v=76`. Pairs over 20 points from even: 36 of 66, against 38.
 
 ## Balance status
 
-- No open balance step. The three-seed spreads are 4.8 / 5.2 / 4.0 (mean 4.7),
+- No open balance step. The three-seed spreads are 4.9 / 4.7 / 5.3 (mean 5.0),
   under the 6.9 gate at both gate seeds.
 - Read three seeds before calling a 0.3-point change real: one seed carries about
   1.3 points of width here. Use `node tools/three-seed-field.cjs`. One cell carries
@@ -106,17 +111,22 @@ screenshots/          check images, not part of the game, ignored by git
   neutral, and 0.5× with STAB is 0.75× neutral. Aim and stat tuning balance the
   average; they do not even the pairs. Another pass on pairs needs more types,
   changes to the chart scope, or a new mechanic, not more aim.
+- Critical hits are luck, not a balance lever: spreads went from 4.8 / 5.2 / 4.0
+  (mean 4.7) to 4.9 / 4.7 / 5.3 (mean 5.0), and pairs over 20 points from even from
+  38 to 36 of 66.
 
 ## Open: mechanics list, in order
 
-Order: critical hits, then status and stat stages. A passive number (item, defence)
-can go earlier if a body needs a lever now.
+Order: status and stat stages. A passive number (item, defence) can go earlier if a
+body needs a lever now.
 
 - [x] Same-type attack bonus (STAB, 1.5×) and the real 2× / 0.5× type chart on the
       ten-hit bar. Shipped `?v=76`: Steelix ATK 48, all aims retuned, Gengar's kit
       unchanged. Spreads 4.8 / 5.2 / 4.0 (mean 4.7), both gate seeds under 6.9.
-- [ ] Critical hits (5% to 6%, 1.5×). Drama, not balance: it pulls every rate toward
-      50%. The batch must count crits.
+- [x] Critical hits (5%, 1.5×) on landed regular moves. Shipped `?v=77`: no kit,
+      stat or aim changed; Gengar's kit unchanged. Spreads 4.9 / 4.7 / 5.3 (mean
+      5.0), both gate seeds under 6.9; 29,395 crits in 589,257 landed regular
+      attacks (4.99%).
 - [ ] Status (burn 5 a turn, paralysis skips a turn, sleep one turn) and stat stages
       (+10% ATK move). Gate: ten-hit bar (met).
 
@@ -186,7 +196,9 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
   moves every number; compare runs only at the same seed.
 - Half the games against each foe go first and half second. The batch loads
   `index.html` and `js/game.js` as they are. At 132 per foe each run should read
-  `done: 1452`, `heads: 726`, `badFoe: 0`.
+  `done: 1452`, `heads: 726`, `badFoe: 0`. The JSON also has `crits` and `attacks`
+  (landed regular moves, special and intro lines excluded); the crit rate should sit
+  near 5% over a field.
 - Roster check: both tools read `tools/roster.cjs` and compare it with the cards the
   page serves. On a mismatch they stop with exit code 1. A new Pokémon goes there too,
   in picker order.
@@ -208,6 +220,11 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
 
 ## Recently shipped
 
+- `?v=77`: Critical hits: 5% chance for ×1.5 on each landed regular move (not
+  misses or Squirtle's special). Bars, stats, moves, kits and aims unchanged;
+  Gengar's kit unchanged (bar 550, Dark Pulse 91.5%). Field 4.9 / 4.7 / 5.3
+  (mean 5.0), against 4.8 / 5.2 / 4.0 (mean 4.7); 29,395 crits in 589,257 landed
+  regular attacks (4.99%); 36 of 66 pairs over 20 points from even.
 - `?v=76`: STAB ×1.5 and the real 2× / 0.5× type chart on the ten-hit bar. Flat +5
   weakness and -10 Metal cut removed; Steelix ATK 24 -> 48; all twelve aims
   retuned. Gengar's kit unchanged (bar 550, Dark Pulse 91.5%). Field 4.8 / 5.2 / 4.0
