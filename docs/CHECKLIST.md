@@ -2998,3 +2998,41 @@ build read `?v=73`. Gengar's kit is unchanged.
   Bulbasaur at 987654 by an estimated 0.2 to 0.3, and the 0.3 Razor Leaf cut measured
   here (0.8) would cover it. That is the smallest pair of steps left: Cross Chop near
   90.8 and Razor Leaf near 95.3, with the +5 Psychic step.
+
+## Psychic on Fighting at +5 with Cross Chop at 90.8%, three seeds, December 2026
+
+The first build to pass the gate. It is the +5 Psychic step with a 0.7-point aim cut on
+Cross Chop (91.5% -> 90.8%) and a 0.2-point cut on Razor Leaf (95.5% -> 95.3%), at seeds
+987654, 20261210 and 424242, full field. The test build read `?v=73`. Gengar's kit is
+unchanged.
+
+- Pair, 132 games each way per seed. Seed 987654: Mew 88.6% (117/132), Machop 6.8%
+  (9/132). Seed 20261210: Mew 90.2% (119/132), Machop 7.6% (10/132). Seed 424242: Mew
+  93.2% (123/132), Machop 10.6% (14/132). Pooled: Mew 90.7% (359/396), Machop 8.3%
+  (33/396). The live build at seed 424242, measured the same day: Mew 98.5% (130/132),
+  Machop 3.0% (4/132).
+- Field, 132 battles per foe. Seed 987654: Bulbasaur 51.1, Squirtle 50.9, Oddish 49.9,
+  Machop 49.8, Psyduck 48.7, Steelix 46.8, Gengar 46.5, Pikachu 45.9, Tyranitar 45.5,
+  Vulpix 45.5, Mew 45.3, Charmander 45.2. Spread 5.9, mean 47.6.
+  Seed 20261210: Machop 50.6, Oddish 50.5, Squirtle 50.1, Bulbasaur 49.4, Psyduck 48.3,
+  Steelix 47.8, Gengar 45.7, Pikachu 45.7, Tyranitar 45.6, Vulpix 45.5, Charmander 45.2,
+  Mew 44.0. Spread 6.6, mean 47.4.
+  Seed 424242: Oddish 51.1, Squirtle 51.0, Machop 49.7, Charmander 48.4, Bulbasaur 48.1,
+  Gengar 47.8, Psyduck 47.6, Vulpix 47.0, Pikachu 46.7, Steelix 45.7, Tyranitar 43.5,
+  Mew 42.1. Spread 9.0, mean 47.4.
+- Every run read done 1452, heads 726, badFoe 0.
+- Both gate seeds beat live: 5.9 against 6.5, and 6.6 against 6.9. The pair did not move
+  against the +5 build with the 0.4-point cut (117/9 and 119/10 again): no pair game fell
+  in the extra 0.3 points of aim. At seed 987654 the far end is Charmander, so the win
+  came from the top: Bulbasaur 51.7 -> 51.1 and Charmander 45.0 -> 45.2.
+- Seed 424242 is wide for both builds: the live build reads 8.2 there (Oddish 50.8 and
+  Squirtle 50.8 on top, Mew 42.6 at the floor) and the new build 9.0 (Oddish 51.1 on top,
+  Mew 42.1). So the 6.9 gate is a two-seed number and seed 424242 sits 1.3 to 2.1 points
+  above it on both builds. Over three seeds the mean spread is 7.2 for each build
+  (6.5 / 6.9 / 8.2 live, 5.9 / 6.6 / 9.0 new), so this build moves the field no further
+  on average and narrows the pair 8.2 points pooled.
+- Verdict: shipped at `?v=73`. Gengar's kit is unchanged.
+- Next step, reasoning only: the floor at seed 424242 is Mew (42.1) and Tyranitar (43.5)
+  on both builds, so that seed's width is a body problem, not the pair. Any later pass
+  should read three seeds before it calls a 0.3-point change real, because one seed
+  carries 1.3 points of width here.

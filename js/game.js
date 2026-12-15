@@ -48,7 +48,8 @@
     Fire: { Water: 5 },
     Water: { Lightning: 2 },
     Psychic: { Darkness: 5 },
-    Darkness: { Fighting: 5 }
+    Darkness: { Fighting: 5 },
+    Fighting: { Psychic: 5 }
   };
 
   // A second weakness where the real chart has one and our single chain cannot hold it.
@@ -214,7 +215,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.915 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.908 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -326,7 +327,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.955 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.953 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
