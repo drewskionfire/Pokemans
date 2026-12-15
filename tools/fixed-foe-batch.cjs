@@ -27,7 +27,9 @@
 // by up to 5 points, which is bigger than most one-stat tuning steps.
 //
 // Output is one JSON line per Pokémon: wins, rate, the wins each foe took, the number
-// of games that started with HEADS, critical hits, and landed regular attacks.
+// of games that started with HEADS, critical hits, landed regular attacks, and the
+// status and stage lines (burns, burn ticks, paralysis, skipped turns, sleeps, ATK
+// stages).
 
 const { JSDOM, VirtualConsole } = require('jsdom');
 // The roster lives in one place, tools/roster.cjs, so the batch and the three-seed
@@ -117,6 +119,7 @@ async function runOne(pick, perFoe, seed) {
   const others = ORDER.filter((k) => k !== pick);
   const log = q('#battle-log');
   let wins = 0, done = 0, special = 0, heads = 0, badFoe = 0, crits = 0, attacks = 0;
+  let burns = 0, burnTicks = 0, paras = 0, paraSkips = 0, sleeps = 0, sleepSkips = 0, stages = 0;
   const foeWin = {}, foeHeads = {};
   // Watch the log as lines arrive, so a critical hit is counted before the 60-line
   // cap can trim old lines. A regular attack line reads "X used Y — N DMG"; the
@@ -129,6 +132,16 @@ async function runOne(pick, perFoe, seed) {
         else if (node.classList.contains('log-hit') &&
           node.textContent.indexOf(' used ') !== -1 &&
           node.textContent.indexOf('Watermageddon') === -1) attacks += 1;
+        else if (node.classList.contains('log-burn')) {
+          if (node.textContent.indexOf('is burned!') !== -1) burns += 1;
+          else burnTicks += 1;
+        } else if (node.classList.contains('log-para')) {
+          if (node.textContent.indexOf('is paralyzed!') !== -1) paras += 1;
+          else paraSkips += 1;
+        } else if (node.classList.contains('log-sleep')) {
+          if (node.textContent.indexOf('falls asleep!') !== -1) sleeps += 1;
+          else sleepSkips += 1;
+        } else if (node.classList.contains('log-stage')) stages += 1;
       });
     });
   };
@@ -190,7 +203,7 @@ async function runOne(pick, perFoe, seed) {
   countLines(critWatch.takeRecords());
   critWatch.disconnect();
   win.close();
-  return { pick, seed, done, wins, rate: Math.round((wins / done) * 1000) / 10, special, heads, badFoe, crits, attacks, foeWin, foeHeads };
+  return { pick, seed, done, wins, rate: Math.round((wins / done) * 1000) / 10, special, heads, badFoe, crits, attacks, burns, burnTicks, paras, paraSkips, sleeps, sleepSkips, stages, foeWin, foeHeads };
 }
 
 (async () => {

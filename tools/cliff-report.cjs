@@ -20,8 +20,8 @@
 //   the side that moves second, and the coin picks the order.
 // - The low-HP trio (Blaze, Torrent, Overgrow) needs a fight under 30% HP, and
 //   Squirtle's special needs a fight under 25% HP. Both are out of this model.
-// - No crits in this model: a 5% luck roll at x1.5 is out, like status and stat
-//   stages. The hit counts describe the non-crit body.
+// - No crits, status effects or stat stages in this model: the 5% luck roll, burn,
+//   paralysis, sleep and ATK stages are out. The hit counts describe the plain body.
 //
 // A "+1" flag means one more or one less point of damage changes the number of
 // hits to knock out, so a one-point tuning step crosses a whole hit.
@@ -339,7 +339,7 @@ function main() {
   console.log('Cliff report. No game file changes.');
   console.log('12 bodies, ' + rows.length + ' ordered pairs. Strongest move each side, mean damage, items on.');
   console.log('Hit counts and +1: no turn-order bonus. Miss race: Analytic +4 for the side that moves second.');
-  console.log('Out: low-HP boosts, Squirtle special, crits (5% at x1.5). A miss = that side misses its first move.');
+  console.log('Out: low-HP boosts, Squirtle special, crits (5% at x1.5), status, ATK stages. A miss = that side misses its first move.');
   console.log('');
   console.log('Pairs: ' + rows.length + ' | one point crosses: ' + point.length +
     ' | one miss flips: ' + miss.length + ' | neither: ' + clean.length);

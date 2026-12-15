@@ -19,6 +19,32 @@
   // and the chart.
   const CRIT_CHANCE = 0.05;
   const CRIT_MULT = 1.5;
+  // STATUS AND STAT STAGES, December 2026. A landed regular move adds its type's
+  // effect: Fire and Water moves can burn (12%), Lightning and Metal moves can
+  // paralyze (10%), Grass, Psychic and Darkness moves can put the foe to sleep
+  // (6%), and Fighting and Colorless moves always add one ATK stage (+10%, up to
+  // +30%). The chances differ because the effects differ in size. One status at a
+  // time: a new status does not replace an old one. Burn and paralysis last until
+  // the battle ends; sleep skips one turn and then wakes. Like crits, the roll
+  // comes after the accuracy check and Squirtle's special never adds an effect.
+  const BURN_CHANCE = 0.12;
+  const PARA_CHANCE = 0.1;
+  const SLEEP_CHANCE = 0.06;
+  const BURN_DMG = 5;
+  const PARA_SKIP = 0.25;
+  const ATK_STAGE_STEP = 0.1;
+  const ATK_STAGE_MAX = 3;
+  const TYPE_EFFECT = {
+    Fire: 'burn',
+    Water: 'burn',
+    Lightning: 'para',
+    Metal: 'para',
+    Grass: 'sleep',
+    Psychic: 'sleep',
+    Darkness: 'sleep',
+    Fighting: 'stage',
+    Colorless: 'stage'
+  };
   // Outer key is the move's type, inner key is the defender's type. Only entries
   // that differ from 1 are listed. Colorless = Normal, Lightning = Electric,
   // Darkness = Dark, Metal = Steel.
@@ -41,7 +67,8 @@
   // One ability and one held item per Pokémon, from the easy half of the table in
   // docs/reference/abilities.md. Every effect is one number, sized on the five-hit
   // field; the ten-hit pass keeps the same numbers. Three abilities stand in for a
-  // real one that needs a system we do not have (status, weather, stat stages), and
+  // real one that needs a rule we do not have (status reactions, contact, move
+  // disable, weather, a one-use save), and
   // the log names what fired, so the screen never hides a rule.
   //
   // Flash Fire is still in the table but no Pokémon carries it now: the field pass
@@ -93,6 +120,21 @@
   // were at ?v=76. At 132 battles per foe the field spreads read 4.9 / 4.7 / 5.3
   // (mean 5.0); Gengar reads 47.2 / 48.0 / 45.9. The batch counted 29,395 crits in
   // 589,257 landed regular attacks (4.99%).
+  // STATUS AND STAT STAGES, December 2026: each landed regular move can add its
+  // type's effect (BURN_CHANCE / PARA_CHANCE / SLEEP_CHANCE and TYPE_EFFECT above),
+  // and each landed Fighting or Colorless move adds one ATK stage (+10%, up to
+  // +30%). One status at a time; burn and paralysis last the battle, sleep skips
+  // one turn. Gengar keeps his kit: type, ATK, moves, ability, item and art; only
+  // his aim moves, Dark Pulse 91.5% -> 90.5%. All aims are retuned for the new
+  // effects: Flame Burst 87.3 -> 87.8%, Aqua Tail 98.7 -> 94.5% (Squirtle), Cross
+  // Chop 82.8 -> 82%, Psychic 95.3 -> 95%, Thunderbolt 85.6 -> 83.5%, Razor Leaf
+  // 89.4 -> 88.8% (Bulbasaur) and 90.5 -> 89.5% (Oddish), Crunch 92.7 -> 91.5%,
+  // Fire Spin 86.5 -> 87.5%, Aqua Tail 95.2 -> 96% (Psyduck), Dark Pulse 91.5 ->
+  // 90.5%. Steelix Iron Tail stays 100%. At 132 battles per foe the field spreads
+  // read 5.5 / 5.1 / 5.1 at seeds 987654 / 20261210 / 424242 (mean 5.2); Gengar
+  // reads 49.5 / 48.5 / 48.6. The batch counted 15,522 burns (60,789 burn ticks),
+  // 6,979 paralysis (7,379 skipped turns), 14,139 sleeps (14,033 skipped turns) and
+  // 24,797 ATK stages; crits stayed 4.99% in 579,422 landed regular attacks.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -117,7 +159,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.873 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.878 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -139,7 +181,10 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.987 },
+        // The status pass lets Water moves burn, and a burn finishes a foe left on
+        // 1 HP by Watermageddon at the end of the turn. All aims are retuned for the
+        // new effects; Aqua Tail went 98.7% -> 94.5%.
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.945 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and always leaves
@@ -189,7 +234,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.828 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.82 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -244,7 +289,7 @@
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.953 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.95 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -266,6 +311,8 @@
       moves: [
         { name: 'Thunder Shock', type: 'Lightning', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
+        // The status pass lets Lightning moves paralyze (25% chance to skip a turn
+        // each turn), so Thunderbolt went 85.6% -> 83.5% to pay for the new effect.
         // Aims at 90%. 85% was tried to ease the Squirtle pair. It worked, but
         // Pikachu fell to 36% overall, so the aim went up one step to 92. He then
         // won 55.5% at 92%, so the aim went back to 90. The field passes took it to 93%
@@ -274,7 +321,7 @@
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.856 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.835 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -303,7 +350,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.894 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.888 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -341,7 +388,7 @@
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.927 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.915 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -420,7 +467,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.865 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.875 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -445,7 +492,7 @@
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.905 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.895 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -470,7 +517,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.952 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.96 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -490,6 +537,9 @@
     // The real chart pass keeps his type, ATK, moves, ability, item and art. Only
     // the aim lever moves, Dark Pulse 99% -> 91.5%: he reads 46.8 / 48.5 / 47.1.
     // The crit pass changes no field here: he reads 47.2 / 48.0 / 45.9.
+    // The status pass adds type effects for every body: his Darkness moves can put
+    // the foe to sleep. Only his aim lever moves, Dark Pulse 91.5% -> 90.5%: he
+    // reads 49.5 / 48.5 / 48.6 at seeds 987654 / 20261210 / 424242.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -503,7 +553,7 @@
       moves: [
         { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Lick', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.915 },
+        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.905 },
         { name: 'Sucker Punch', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     }
@@ -684,9 +734,12 @@
     return Object.assign({}, base, {
       currentHp: base.maxHp,
       role: role,
-      // The berry flag and the Flash Fire charge start fresh every battle.
+      // The berry flag, Flash Fire charge, status and ATK stages start fresh every
+      // battle. Status is null, 'burn', 'para' or 'sleep'; stage is 0 to 3.
       itemUsed: false,
-      flashFire: false
+      flashFire: false,
+      status: null,
+      stage: 0
     });
   }
 
@@ -787,10 +840,23 @@
     return String(Math.round(accuracy * 1000) / 10);
   }
 
+  // ATK stages: +10% per stage, up to +30%. The HUD and the log show the stage,
+  // and the AI's damage estimate reads the same number.
+  function attackStat(fighter) {
+    return fighter.attack * (1 + ATK_STAGE_STEP * (fighter.stage || 0));
+  }
+
+  function effectChance(effect) {
+    if (effect === 'burn') return BURN_CHANCE;
+    if (effect === 'para') return PARA_CHANCE;
+    if (effect === 'sleep') return SLEEP_CHANCE;
+    return 0;
+  }
+
   function resolveDamage(attacker, defender, move, second) {
     const boost = abilityBoost(attacker, move, second);
     const guard = abilityCut(defender, move);
-    const base = move.power + Math.round(attacker.attack * 0.35);
+    const base = move.power + Math.round(attackStat(attacker) * 0.35);
     const stab = stabMultiplier(attacker, move);
     const typeMult = typeMultiplier(defender.type, move.type);
     const crit = Math.random() < CRIT_CHANCE;
@@ -814,7 +880,7 @@
   // Average damage, used by the AI to spot a knockout. The abilities that depend
   // on the turn order and critical hits are left out: the AI reads the body, not the luck.
   function estimateDamage(attacker, defender, move) {
-    const base = move.power + attacker.attack * 0.35;
+    const base = move.power + attackStat(attacker) * 0.35;
     const raw = base * stabMultiplier(attacker, move) * typeMultiplier(defender.type, move.type) +
       abilityBoost(attacker, move, false) - abilityCut(defender, move);
     return Math.round(Math.max(1, raw));
@@ -823,6 +889,38 @@
   function applyDamage(defender, total) {
     defender.currentHp = Math.max(0, defender.currentHp - total);
     renderHP(defender.role);
+  }
+
+  // A landed move's type effect: a status on the defender, or one ATK stage on
+  // the attacker. Status effects only roll when the defender has no status yet.
+  function applyMoveEffect(attacker, defender, move, lines) {
+    const effect = TYPE_EFFECT[move.type];
+    if (!effect || defender.currentHp <= 0) return;
+
+    if (effect === 'stage') {
+      if (attacker.stage >= ATK_STAGE_MAX) return;
+      attacker.stage += 1;
+      renderStatus(attacker.role);
+      const pct = Math.round(ATK_STAGE_STEP * 100);
+      lines.push({
+        text: attacker.name + "'s ATK rose! +" + (pct * attacker.stage) + '% (stage ' + attacker.stage + ' of ' + ATK_STAGE_MAX + ')',
+        kind: 'stage'
+      });
+      return;
+    }
+
+    if (defender.status) return;
+    if (Math.random() >= effectChance(effect)) return;
+
+    defender.status = effect;
+    renderStatus(defender.role);
+    if (effect === 'burn') {
+      lines.push({ text: defender.name + ' is burned! ' + BURN_DMG + ' DMG a turn.', kind: 'burn' });
+    } else if (effect === 'para') {
+      lines.push({ text: defender.name + ' is paralyzed! It may skip a turn.', kind: 'para' });
+    } else {
+      lines.push({ text: defender.name + ' falls asleep! It skips one turn.', kind: 'sleep' });
+    }
   }
 
   /* =========================================================
@@ -1074,6 +1172,22 @@
     runTurn(specialMoveOf(state.player));
   }
 
+  // Sleep skips one turn and then wakes; paralysis has a 25% chance to skip each
+  // turn and stays. The log shows the skipped move.
+  function canAct(fighter) {
+    if (fighter.status === 'sleep') {
+      fighter.status = null;
+      renderStatus(fighter.role);
+      addLog([{ text: fighter.name + ' is asleep — cannot move! It wakes up.', kind: 'sleep' }]);
+      return false;
+    }
+    if (fighter.status === 'para' && Math.random() < PARA_SKIP) {
+      addLog([{ text: fighter.name + ' is paralyzed — cannot move!', kind: 'para' }]);
+      return false;
+    }
+    return true;
+  }
+
   async function runTurn(playerMove) {
     state.busy = true;
     setMovesDisabled(true);
@@ -1087,6 +1201,11 @@
       const second = stepIndex === 1;
       stepIndex += 1;
 
+      if (!canAct(attacker)) {
+        await sleep(700);
+        continue;
+      }
+
       if (step.move.special) await performSpecial(attacker, defender);
       else await performAttack(attacker, defender, step.move, second);
 
@@ -1096,7 +1215,11 @@
       }
     }
 
-    await endOfTurnItems();
+    const down = await endOfTurnEffects();
+    if (down) {
+      endBattle(state[otherRole(down)], state[down]);
+      return;
+    }
 
     state.turn += 1;
     state.busy = false;
@@ -1106,10 +1229,27 @@
     addLog([{ text: '— Turn ' + state.turn + ' —', kind: 'turn' }]);
   }
 
-  // Leftovers works on both sides, once per turn, after the two moves. It fires
-  // only on a bar that is not full, so a healthy fighter gains nothing.
-  async function endOfTurnItems() {
+  // Burn takes 5 HP at the end of each turn, before Leftovers heals. If burn
+  // empties a bar, that fighter faints and the other side wins. Both ticks run
+  // in move order, so the first one down loses. Leftovers works on both sides,
+  // once per turn, and fires only on a bar that is not full.
+  async function endOfTurnEffects() {
     const lines = [];
+    const first = firstMover();
+    const order = [first.role, otherRole(first.role)];
+
+    for (const role of order) {
+      const mon = state[role];
+      if (!mon || mon.status !== 'burn' || mon.currentHp <= 0) continue;
+      mon.currentHp = Math.max(0, mon.currentHp - BURN_DMG);
+      renderHP(role);
+      lines.push({ text: mon.name + ' is hurt by burn — ' + BURN_DMG + ' DMG', kind: 'burn' });
+      if (mon.currentHp <= 0) {
+        addLog(lines);
+        await sleep(420);
+        return role;
+      }
+    }
 
     ['player', 'target'].forEach(function (role) {
       const mon = state[role];
@@ -1123,9 +1263,10 @@
       lines.push({ text: it.name + ': ' + mon.name + ' restores ' + heal + ' HP.', kind: 'item' });
     });
 
-    if (lines.length === 0) return;
+    if (lines.length === 0) return null;
     addLog(lines);
     await sleep(420);
+    return null;
   }
 
   async function performAttack(attacker, defender, move, second) {
@@ -1181,6 +1322,7 @@
       }
     }
     berryCheck(defender, lines);
+    applyMoveEffect(attacker, defender, move, lines);
     addLog(lines);
 
     await sleep(380);
@@ -1393,6 +1535,7 @@
       spriteEl.classList.toggle('mega', Boolean(mon.mega));
 
       renderHP(role);
+      renderStatus(role);
     });
   }
 
@@ -1406,6 +1549,24 @@
     fill.style.width = pct + '%';
     fill.style.backgroundColor = pct > 50 ? 'var(--hp-high)' : pct > 20 ? 'var(--hp-mid)' : 'var(--hp-low)';
     $(role + '-hp-text').textContent = mon.currentHp + ' / ' + mon.maxHp;
+  }
+
+  // The HUD status line: the current status and any ATK stage. It stays hidden
+  // when the fighter has neither.
+  function renderStatus(role) {
+    const mon = state[role];
+    const el = $(role + '-status');
+    if (!mon || !el) return;
+
+    const parts = [];
+    if (mon.status === 'burn') parts.push('<span class="status-tag status-burn">Burned</span>');
+    else if (mon.status === 'para') parts.push('<span class="status-tag status-para">Paralyzed</span>');
+    else if (mon.status === 'sleep') parts.push('<span class="status-tag status-sleep">Asleep</span>');
+    if (mon.stage > 0) {
+      parts.push('<span class="status-tag status-stage">ATK +' + Math.round(ATK_STAGE_STEP * mon.stage * 100) + '%</span>');
+    }
+    el.innerHTML = parts.join('');
+    el.classList.toggle('hidden', parts.length === 0);
   }
 
   function renderMoves() {

@@ -1,8 +1,9 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=77`,
-with critical hits, STAB and the real type chart on the ten-hit bar.
+removed in December 2026; the full history is in git. The live build is `?v=78`,
+with status and stat stages, critical hits, STAB and the real type chart on the
+ten-hit bar.
 
 ## Files
 
@@ -18,7 +19,7 @@ docs/                 this file, IDEAS.md and reference tables
 screenshots/          check images, not part of the game, ignored by git
 ```
 
-## Live build (`?v=77`)
+## Live build (`?v=78`)
 
 - 12 Pokémon. One foe is picked at random from the other 11. Gengar's kit stays as it
   is: type, ATK, moves, ability, item, art. His aim is the tuning lever.
@@ -41,68 +42,85 @@ screenshots/          check images, not part of the game, ignored by git
 - Critical hits: each landed regular move has a 5% chance for ×1.5 DMG. The roll
   follows the accuracy check, so misses and Squirtle's special never crit. Ability
   numbers stay flat after the multiplier. The log shows "Critical hit! ×1.5".
+- Status and stat stages: each landed regular move adds its type's effect. Fire and
+  Water moves can burn (12%): 5 DMG at the end of each turn. Lightning and Metal
+  moves can paralyze (10%): 25% chance to skip its move each turn. Grass, Psychic
+  and Darkness moves can put the foe to sleep (6%): it skips its next turn.
+  Fighting and Colorless moves add one ATK stage (+10%, up to +30%). One status at
+  a time: a new status does not replace an old one. Burn and paralysis last until
+  the battle ends; sleep wakes after one skipped turn. Like crits, the roll comes
+  after the accuracy check, so misses and Squirtle's special never add an effect.
+  The HUD shows the status and ATK stage.
 - Damage roll is 0.92 to 1.08. The AI prefers a ×2 move 70% of the time when it has
-  one. The batch always clicks the strongest move and the special when it is ready.
-  Its JSON counts `crits` and landed regular `attacks` (specials excluded).
+  one and reads its own ATK stages for a knockout. The batch always clicks the
+  strongest move and the special when it is ready. Its JSON counts `crits`, landed
+  regular `attacks` (specials excluded), and the status lines `burns`, `burnTicks`,
+  `paras`, `paraSkips`, `sleeps`, `sleepSkips` and `stages`.
 
 ### Roster
 
 | Body | Type | HP | ATK | Ability | Item | Best move |
 |---|---|---|---|---|---|---|
-| Charmander | Fire | 550 | 29 | Blaze | Sitrus Berry | Flame Burst 50, 87.3% |
-| Squirtle | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 98.7% |
-| Machop | Fighting | 550 | 30 | Analytic* | Sitrus Berry | Cross Chop 50, 82.8% |
-| Mew | Psychic | 550 | 27 | Analytic* | Sitrus Berry | Psychic 51, 95.3% |
-| Pikachu | Lightning | 550 | 28 | Analytic* | Sitrus Berry | Thunderbolt 50, 85.6% |
-| Bulbasaur | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 89.4% |
-| Tyranitar | Darkness | 555 | 30 | Heatproof* | Leftovers | Crunch 49, 92.7% |
+| Charmander | Fire | 550 | 29 | Blaze | Sitrus Berry | Flame Burst 50, 87.8% |
+| Squirtle | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 94.5% |
+| Machop | Fighting | 550 | 30 | Analytic* | Sitrus Berry | Cross Chop 50, 82% |
+| Mew | Psychic | 550 | 27 | Analytic* | Sitrus Berry | Psychic 51, 95% |
+| Pikachu | Lightning | 550 | 28 | Analytic* | Sitrus Berry | Thunderbolt 50, 83.5% |
+| Bulbasaur | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 88.8% |
+| Tyranitar | Darkness | 555 | 30 | Heatproof* | Leftovers | Crunch 49, 91.5% |
 | Steelix | Metal | 555 | 48 | Heatproof* | Leftovers | Iron Tail 52, 100% |
-| Vulpix | Fire | 550 | 29 | Blaze | Sitrus Berry | Fire Spin 50, 86.5% |
-| Oddish | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 90.5% |
-| Psyduck | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 95.2% |
-| Gengar | Darkness | 550 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 91.5% |
+| Vulpix | Fire | 550 | 29 | Blaze | Sitrus Berry | Fire Spin 50, 87.5% |
+| Oddish | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 89.5% |
+| Psyduck | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 96% |
+| Gengar | Darkness | 550 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 90.5% |
 
 *Stand-in ability. See "Smaller open points".
 
-### Field at three seeds, last shipped pass (`?v=77`)
+### Field at three seeds, last shipped pass (`?v=78`)
 
 132 battles against each foe per seed (1452 per body per seed).
 
 | You pick | 987654 | 20261210 | 424242 |
 |---|---|---|---|
-| Charmander | 48.0 | 48.6 | 50.0 |
-| Squirtle | 47.7 | 49.9 | 48.3 |
-| Machop | 49.5 | 48.8 | 49.0 |
-| Mew | 47.6 | 47.3 | 47.7 |
-| Pikachu | 49.4 | 49.6 | 47.2 |
-| Bulbasaur | 48.5 | 47.4 | 48.2 |
-| Tyranitar | 47.7 | 47.1 | 45.1 |
-| Steelix | 44.6 | 45.2 | 45.0 |
-| Vulpix | 48.9 | 47.1 | 48.3 |
-| Oddish | 49.5 | 47.2 | 50.3 |
-| Psyduck | 47.5 | 47.3 | 47.7 |
-| Gengar | 47.2 | 48.0 | 45.9 |
-| Spread | 4.9 | 4.7 | 5.3 |
-| Mean | 48.0 | 47.8 | 47.7 |
+| Charmander | 49.0 | 49.1 | 48.2 |
+| Squirtle | 48.6 | 48.0 | 49.5 |
+| Machop | 48.6 | 49.7 | 49.4 |
+| Mew | 49.8 | 49.7 | 49.4 |
+| Pikachu | 49.9 | 49.7 | 48.8 |
+| Bulbasaur | 48.9 | 48.3 | 49.2 |
+| Tyranitar | 49.2 | 48.3 | 50.3 |
+| Steelix | 44.8 | 44.6 | 45.2 |
+| Vulpix | 47.7 | 47.8 | 49.3 |
+| Oddish | 50.3 | 48.6 | 49.7 |
+| Psyduck | 47.0 | 48.7 | 48.2 |
+| Gengar | 49.5 | 48.5 | 48.6 |
+| Spread | 5.5 | 5.1 | 5.1 |
+| Mean | 48.6 | 48.4 | 48.8 |
 
-- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (4.9 and 4.7,
-  against 4.8 and 5.2 for `?v=76`). Seed 424242 reads 5.3 against 4.0. The three-seed
-  mean spread is 5.0 against 4.7. All 36 logs read `done: 1452`, `heads: 726`,
+- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (5.5 and 5.1,
+  against 4.9 and 4.7 for `?v=77`). Seed 424242 reads 5.1 against 5.3. The three-seed
+  mean spread is 5.2 against 5.0. All 36 logs read `done: 1452`, `heads: 726`,
   `badFoe: 0`.
-- The pass: critical hits, 5% for ×1.5 on landed regular moves. Bars, stats, kits
-  and aims are unchanged; Gengar's kit stays type, ATK, moves, ability, item, art,
-  with Dark Pulse 91.5% and bar 550. He reads 47.2 / 48.0 / 45.9 (mean 47.0),
-  against 46.8 / 48.5 / 47.1 (mean 47.5) at `?v=76`.
-- Crit count over the field: 29,395 crits in 589,257 landed regular attacks
-  (4.99%); per seed 4.90%, 4.97% and 5.09%. The batch watches log lines as they
-  arrive, so the 60-line log cap does not hide early crits, and leaves out misses
-  and Squirtle's special.
-- Pair Pikachu vs Squirtle, pooled over three seeds: 99.1% (785/792), against 99.2%
-  at `?v=76`. Pairs over 20 points from even: 36 of 66, against 38.
+- The pass: status and stat stages on landed regular moves (type effects above).
+  Bars, stats and kits are unchanged; Gengar's kit stays type, ATK, moves, ability,
+  item, art, with bar 550 and Dark Pulse 90.5% (91.5% at `?v=77`). He reads
+  49.5 / 48.5 / 48.6 (mean 48.9), against 47.2 / 48.0 / 45.9 (mean 47.0) at `?v=77`.
+  All aims are retuned for the new effects: Flame Burst 87.3% -> 87.8%, Aqua Tail
+  98.7% -> 94.5% (Squirtle) and 95.2% -> 96% (Psyduck), Cross Chop 82.8% -> 82%,
+  Psychic 95.3% -> 95%, Thunderbolt 85.6% -> 83.5%, Razor Leaf 89.4% -> 88.8%
+  (Bulbasaur) and 90.5% -> 89.5% (Oddish), Crunch 92.7% -> 91.5%, Fire Spin 86.5%
+  -> 87.5%, Dark Pulse 91.5% -> 90.5%. Steelix Iron Tail stays 100%.
+- Effect count over the field: 15,522 burns (0.30 a battle) with 60,789 burn ticks
+  (1.16 a battle), 6,979 paralysis (0.13 a battle) with 7,379 skipped turns (0.14
+  a battle), 14,139 sleeps (0.27 a battle) with 14,033 skipped turns (0.27 a
+  battle), and 24,797 ATK stages (0.47 a battle). Crits stayed at 28,896 in 579,422
+  landed regular attacks (4.99%); per seed 4.95%, 5.05% and 4.96%.
+- Pair Pikachu vs Squirtle, pooled over three seeds: 98.1% (777/792), against 99.1%
+  at `?v=77`. Pairs over 20 points from even: 35 of 66, against 36.
 
 ## Balance status
 
-- No open balance step. The three-seed spreads are 4.9 / 4.7 / 5.3 (mean 5.0),
+- No open balance step. The three-seed spreads are 5.5 / 5.1 / 5.1 (mean 5.2),
   under the 6.9 gate at both gate seeds.
 - Read three seeds before calling a 0.3-point change real: one seed carries about
   1.3 points of width here. Use `node tools/three-seed-field.cjs`. One cell carries
@@ -111,14 +129,18 @@ screenshots/          check images, not part of the game, ignored by git
   neutral, and 0.5× with STAB is 0.75× neutral. Aim and stat tuning balance the
   average; they do not even the pairs. Another pass on pairs needs more types,
   changes to the chart scope, or a new mechanic, not more aim.
+- Status and stat stages are not luck-neutral: the type effects and the ATK stages
+  shift bodies by type, so all aims are retuned to keep the average near the middle.
+  Steelix stays the low body (44.8 / 44.6 / 45.2) and Iron Tail is already at 100%,
+  so the top of the field carries the cut.
 - Critical hits are luck, not a balance lever: spreads went from 4.8 / 5.2 / 4.0
   (mean 4.7) to 4.9 / 4.7 / 5.3 (mean 5.0), and pairs over 20 points from even from
   38 to 36 of 66.
 
 ## Open: mechanics list, in order
 
-Order: status and stat stages. A passive number (item, defence) can go earlier if a
-body needs a lever now.
+The ordered mechanics list is done. Pick from the levers below in any order; a
+passive number (item, defence) can go early if a body needs a lever now.
 
 - [x] Same-type attack bonus (STAB, 1.5×) and the real 2× / 0.5× type chart on the
       ten-hit bar. Shipped `?v=76`: Steelix ATK 48, all aims retuned, Gengar's kit
@@ -127,8 +149,13 @@ body needs a lever now.
       stat or aim changed; Gengar's kit unchanged. Spreads 4.9 / 4.7 / 5.3 (mean
       5.0), both gate seeds under 6.9; 29,395 crits in 589,257 landed regular
       attacks (4.99%).
-- [ ] Status (burn 5 a turn, paralysis skips a turn, sleep one turn) and stat stages
-      (+10% ATK move). Gate: ten-hit bar (met).
+- [x] Status (burn 5 a turn, paralysis skips a turn, sleep one turn) and stat stages
+      (+10% ATK move). Shipped `?v=78`: type effects on landed regular moves (Fire/
+      Water 12% burn, Lightning/Metal 10% paralysis, Grass/Psychic/Darkness 6%
+      sleep, Fighting/Colorless +10% ATK stage up to +30%), all aims retuned,
+      Gengar's kit unchanged (aim 91.5% -> 90.5%). Spreads 5.5 / 5.1 / 5.1 (mean
+      5.2), both gate seeds under 6.9; 15,522 burns, 6,979 paralysis, 14,139 sleeps,
+      24,797 stages over the field.
 
 Other levers, no fixed order:
 
@@ -175,8 +202,9 @@ Rules for the list:
       tested.
 - [ ] Six abilities are stand-ins: Mew (Synchronize), Pikachu (Static), Machop (Guts)
       and Gengar (Cursed Body) carry Analytic; Tyranitar (Sand Stream) and Steelix
-      (Sturdy) carry Heatproof. The real ones need status, move disable, weather or
-      a one-use save.
+      (Sturdy) carry Heatproof. Status now exists, so Synchronize and Guts can use it;
+      Static needs contact, Cursed Body move disable, Sand Stream weather and Sturdy
+      its one-use save.
 
 ## Tools
 
@@ -198,7 +226,8 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
   `index.html` and `js/game.js` as they are. At 132 per foe each run should read
   `done: 1452`, `heads: 726`, `badFoe: 0`. The JSON also has `crits` and `attacks`
   (landed regular moves, special and intro lines excluded); the crit rate should sit
-  near 5% over a field.
+  near 5% over a field. The status counters are `burns` and `burnTicks`, `paras` and
+  `paraSkips`, `sleeps` and `sleepSkips`, and `stages`.
 - Roster check: both tools read `tools/roster.cjs` and compare it with the cards the
   page serves. On a mismatch they stop with exit code 1. A new Pokémon goes there too,
   in picker order.
@@ -220,6 +249,13 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
 
 ## Recently shipped
 
+- `?v=78`: Status and stat stages on landed regular moves: Fire/Water 12% burn
+  (5 DMG a turn), Lightning/Metal 10% paralysis (25% skip each turn), Grass/Psychic/
+  Darkness 6% sleep (one turn), Fighting/Colorless +10% ATK stage up to +30%. One
+  status at a time. All aims retuned; Gengar's kit unchanged (bar 550, Dark Pulse
+  90.5%). Field 5.5 / 5.1 / 5.1 (mean 5.2), against 4.9 / 4.7 / 5.3 (mean 5.0);
+  15,522 burns, 6,979 paralysis, 14,139 sleeps, 24,797 stages; 35 of 66 pairs over
+  20 points from even.
 - `?v=77`: Critical hits: 5% chance for ×1.5 on each landed regular move (not
   misses or Squirtle's special). Bars, stats, moves, kits and aims unchanged;
   Gengar's kit unchanged (bar 550, Dark Pulse 91.5%). Field 4.9 / 4.7 / 5.3
