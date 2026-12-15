@@ -4,8 +4,8 @@ For the full 18-type chart with the 2×, ½× and 0× numbers, see
 `docs/reference/pokemondb-types.md` (harvested from https://pokemondb.net/type).
 
 Saved from `pokemon_types.csv` and `pokemon_complete.csv`, December 2026.
-These are the real games' rules. Our game does not use them. Pikachu is now the
-first Lightning Pokémon, and this chart is the reference for the ones after him.
+These are the real games' rules. Our game does not use them. Pikachu is the
+Lightning Pokémon, and this chart is the reference for any new bodies.
 
 ## The real type chart
 
@@ -37,7 +37,8 @@ Darkness.
 
 ## How our game differs
 
-Our game uses one chain of 7 types and a flat +10 damage for a weakness hit:
+Our game uses one chain of 7 types and a base +10 damage for a weakness hit (a few
+pairs are tuned to +5 or +2 in `WEAK_BONUS_FOR`):
 
     Fire -> Water -> Lightning -> Fighting -> Psychic -> Darkness -> Grass -> Fire
 
@@ -64,13 +65,12 @@ Two details do not match the real games:
   was a reading mistake: in our chain Grass beats Darkness, and the code and the
   batches agree with that.)
 
-## What this means for the next Pokémon
+## Type coverage now
 
-An Electric (Lightning) Pokémon closes the wheel for Squirtle:
-- It gets the +20 hit on Water, so Squirtle can take a weakness hit at last.
-- Machop gets the +20 hit on it, because our chain puts Fighting over Lightning.
-- In the real chart electric has one weakness (ground) and hits water and
-  flying. Keep that in mind when you pick its moves.
+Pikachu (Lightning) closed the water weakness for Squirtle, so every type in the
+chain has an attacker. A new body should take its moves from its real type. In the
+real chart electric is weak to ground and hits water and flying; keep that in mind
+if a Ground Pokémon is ever added.
 
 ## The big table
 
@@ -91,4 +91,4 @@ SVG art in `js/sprites.js`, and the pages stay self-contained.
 How the real numbers compare with ours: a base stat of 39 HP and 52 attack
 (Charmander) becomes 170 HP and 30 attack in our game. Multiply by about 4 for
 HP and divide by about 2 for attack if you need a starting point. Then tune with
-the 400-battle batch in `docs/CHECKLIST.md`.
+the fixed-foe batch in `tools/` (see `docs/CHECKLIST.md`).

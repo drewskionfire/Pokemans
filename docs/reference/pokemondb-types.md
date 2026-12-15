@@ -87,5 +87,6 @@ These real types fill the holes in our chain and are easy to explain to a player
 | Fairy | It beats Fighting, Dragon and Dark, so it fixes the Fighting problem | Poison, Steel |
 
 Do not use `type/x2` style numbers blindly in our game. A flat +10 is already a whole hit at
-60 damage on a 290 HP bar. A 2× multiplier would be about 60 more damage. See the type test
-in `docs/CHECKLIST.md` from December 2026, where a 10-point cut broke most pairs.
+60 damage on a 290 HP bar. A 2× multiplier would be about 60 more damage. A 10-point cut was
+tested in December 2026 and broke most pairs, so the live game keeps a flat +10 with a few
+tuned pairs and one defence.

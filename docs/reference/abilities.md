@@ -1,9 +1,10 @@
 # Reference: abilities, from Pokémon Database
 
 Source: https://pokemondb.net/ability, read in December 2026. A Pokémon can have one
-ability. Some Pokémon pick from two at random. Our game has no abilities yet. This file is
-the data for the ability idea in `docs/IDEAS.md`, and it only lists the abilities that suit
-our small rules: one HP bar, one attack stat, no weather, no terrain, no status, no items.
+ability. Some Pokémon pick from two at random. Our game gives each Pokémon one ability and
+one held item; the live list is in `js/game.js` (`ABILITIES`, `ITEMS`). This file is the
+data for ability ideas in `docs/IDEAS.md`, and it only lists the abilities that suit our
+small rules: one HP bar, one attack stat, no weather, no terrain, no status.
 
 ## Easy fits (one number or one check)
 
