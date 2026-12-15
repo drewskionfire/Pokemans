@@ -4,10 +4,11 @@
   /* =========================================================
      RULES DATA
      ========================================================= */
-  // +10 is the retuned bonus. At +20 on a 60-damage hit, a weakness fight was decided
-  // by the bonus alone. At +10 the weak side still needs one hit fewer when the rolls
-  // run low, which leaves the pair near even.
-  const WEAKNESS_BONUS = 10;
+  // The weakness bonus is +5 on the ten-hit bar. At +10 the bonus is a whole hit
+  // there: the earlier top-of-band pass made type pairs read 264 of 264. At +5 the
+  // weak side still kills in ten hits on good rolls, but the neutral side can too,
+  // so the pair stays closer. The old five-hit value was 10.
+  const WEAKNESS_BONUS = 5;
 
   // A defence from the real chart: a ½× hit does a flat 10 less. One relation is on for
   // now, so the Steelix test can show it. The other seven pairs have no defence and keep
@@ -43,6 +44,8 @@
   // - Fighting on Darkness: the real chart gives Dark a 2x from Fighting. Two bodies
   //   carry Darkness (Tyranitar and Gengar) and one carries Fighting (Machop), so a whole
   //   hit here would move two cells at once. 5 is the first size to try.
+  // The tuned entries are the same as the five-hit pass; on the ten-hit bar the
+  // general bonus is 5, so every weakness is 2 to 5.
   // The card, the HUD, the button and the log all take their number from this table, so
   // the screen never says +10 for a +5 hit. The outer key is the defender's type, the
   // inner key is the move's type: Fire is the defender, so Water on Fire sits under
@@ -66,11 +69,10 @@
      ABILITIES AND HELD ITEMS
      ========================================================= */
   // One ability and one held item per Pokémon, from the easy half of the table in
-  // docs/reference/abilities.md. Every effect is one number, so it lands near the
-  // size of the +10 weakness bonus: about one hit in a five-hit fight. Three
-  // abilities stand in for a real one that needs a system we do not have (status,
-  // weather, stat stages), and the log names what fired, so the screen never hides
-  // a rule.
+  // docs/reference/abilities.md. Every effect is one number, sized on the five-hit
+  // field; the ten-hit pass keeps the same numbers. Three abilities stand in for a
+  // real one that needs a system we do not have (status, weather, stat stages), and
+  // the log names what fired, so the screen never hides a rule.
   //
   // Flash Fire is still in the table but no Pokémon carries it now: the field pass
   // moved Vulpix to Blaze, because only Charmander deals Fire damage to him, so nine
@@ -91,10 +93,12 @@
     analytic: { name: 'Analytic', text: '+4 DMG when it moves second', second: 4 }
   };
 
-  // Leftovers heals every turn. The berry fires once, under half HP.
+  // Leftovers heals every turn. The berry fires once, under half HP. On the ten-hit
+  // bar the berry is 50, about the same share of a bar as 25 of the five-hit bar.
+  // Leftovers stays 5: a turn heal is paid twice as often over ten turns.
   const ITEMS = {
     leftovers: { name: 'Leftovers', text: 'Heals 5 HP each turn', heal: 5 },
-    sitrus: { name: 'Sitrus Berry', text: 'Heals 25 HP once, under half HP', heal: 25, below: 0.5 }
+    sitrus: { name: 'Sitrus Berry', text: 'Heals 50 HP once, under half HP', heal: 50, below: 0.5 }
   };
 
   // The "in a pinch" trio and Flash Fire check this share of the bar.
@@ -113,6 +117,20 @@
     Dragon: 'Colorless'
   };
 
+  // TEN-HIT BAR, December 2026. Every bar is doubled and the held items keep their
+  // share of the fight:
+  //   Sitrus Berry (50 once, at half): 491-550 HP is 10 hits, so the top is 550.
+  //   Leftovers (5 a turn): 501-555 HP is 10 hits, so the top is 555.
+  // Every body sits on the top of its band. The four best moves that sat at 58 or 59
+  // DMG are raised to 60: Flame Burst 49 -> 50, Fire Spin 49 -> 50, Psychic 50 -> 51
+  // and Iron Tail 50 -> 52. No side then sits on the 58/59 cliff, and all twelve read
+  // 10 hits at 60 DMG with the item counted. The general weakness bonus goes 10 -> 5,
+  // because +10 is a whole hit on this bar; the tuned pairs stay 2 to 5.
+  // Squirtle's special leaves the foe on 1 HP instead of doing 1.9x damage: 1.9x
+  // gives 114 against a 145 unlock and only wounds. Aim is the final lever. At 132
+  // battles per foe the field spreads read 4.0 / 6.2 / 5.5 at seeds 987654 / 20261210
+  // / 424242 (mean 5.2). Gengar keeps his kit: type, ATK, moves, ability, item and
+  // art. Only his bar doubles to 550; Dark Pulse keeps its 99% aim.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -132,12 +150,12 @@
       // The AI weakness fix then made every Water foe pick Aqua Tail, and he fell to
       // 44.5%. One more point of aim took him to 45.0%; the smaller Water hit on Fire
       // below carries the rest of the step.
-      maxHp: 290,
+      maxHp: 550,
       attack: 29,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 49, accuracy: 0.99 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.968 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -154,40 +172,29 @@
       // always wins the turn that decides a five-hit race: at 290 HP he won 75.3% of his
       // games, at 245 HP 59.5%, at 240 HP 46.0%. 242 is the midpoint. HP is a steep lever
       // for him because four foe hits are worth about 240. His best move makes 60 DMG.
-      maxHp: 242,
+      maxHp: 555,
       attack: 24,
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.905 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.936 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
-      // Special: unlocks when the foe drops below 25% of its HP and deals 1.9x the
-      // damage of Squirtle's strongest move. That is 114 against a 290 HP bar, and
-      // the bar is 72. At 35% the bar was 101, and the special then ended fights one
-      // turn early, which made Squirtle win about 63% of his games. At 25% it lands
-      // on the same turn as a plain move. The foe fires it the same way, so both sides
-      // play the same game. It cost the rest of the field: Steelix fell 51.1% -> 45.8%,
-      // because his bar is 80 against 320 HP and the special then makes 114.
-      // The bonus of 3 left him on top of the field at 56.0 and 56.8, so his best move
-      // is a little less accurate: Aqua Tail 92% -> 91%. At three seeds he reads 54.2,
-      // 48.6 and 54.5 (mean 52.4) and the field spread goes 6.0 -> 4.4 points. The pair
-      // goes 55.3% -> 57.2% pooled, because every Squirtle cut is a Pikachu gain. The
-      // Lightning-on-Water bonus then went 3 -> 2 to hold the pair, and he read 54.5,
-      // 49.1 and 55.2 (mean 52.9) with the mean spread at 4.8.
-      // That pair read 45.8% at seed 20261210 while seed 987654 held the widest field at
-      // 5.7 points, and Squirtle was its top. One lever moves both: a miss on Squirtle is
-      // a Pikachu win, so a cut raises the pair, and it also lowers his own rate. So Aqua
-      // Tail went 91% -> 90%, then back half a point to 90.5%: at 90% seed 424242 still
-      // sat 0.2 under the pair limit with its spread at 5.2. At 90.5% he reads 54.1, 47.8
-      // and 54.2, the mean spread is 4.3 (4.2 / 4.1 / 4.5) and the pair pools at 53.2%,
-      // with seed 424242 at 58.7%. Half a point is not a whole percent, so the move
-      // buttons print it through accuracyText and the screen says 90.5%.
+      // Special: unlocks when the foe drops below 25% of its HP and always leaves
+      // the foe on 1 HP. On the five-hit bar the rule was 1.9x his strongest move
+      // (114 against a 290 bar). On the doubled bar that made 114 against a 145
+      // unlock and only wounded: Squirtle read 18% at 1.9x and 59% at 3.5x with no
+      // middle. The 1-HP rule cannot win a fight from a full bar and no HP or DMG
+      // step turns it into a kill: at 25% it takes the last 24% of the bar, at 5%
+      // it takes the last 4%. The cannons still strike first (priority 2), so the
+      // special lands before the foe's move; the cost is the turn and the hit the
+      // foe then takes. A foe left on 1 HP also gets its pinch ability for that
+      // last hit.
       special: {
         name: 'Watermageddon',
         type: 'Water',
         megaName: 'Mega Blastoise',
-        multiplier: 1.9,
+        leaveHp: 1,
         unlockBelow: 0.25
       }
     },
@@ -215,12 +222,12 @@
       // 987654 and the field spread 6.7 -> 9.9. Cross Chop pays for it at 91.5%: the
       // type rule stays on the card and the field comes back. One point of aim is about
       // 2.7 points of rate, so 1.5 points is the step that fits the +5.
-      maxHp: 290,
+      maxHp: 550,
       attack: 30,
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.908 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.932 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -270,12 +277,12 @@
       // Psychic had 1.5 points of aim left, so it is 100% and he reads 44.6%. The 424242
       // pass then softened the Darkness hit on Psychic from 5 to 3 (see WEAK_BONUS_FOR):
       // he reads 45.5 / 44.4 / 47.5 at seeds 20261210 / 424242 / 987654.
-      maxHp: 290,
+      maxHp: 550,
       attack: 27,
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 50, accuracy: 1 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.975 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -292,7 +299,7 @@
       // takes one at last. Machop gets the weakness hit on him.
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
       // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
-      maxHp: 290,
+      maxHp: 550,
       attack: 28,
       moves: [
         { name: 'Thunder Shock', type: 'Lightning', power: 35, accuracy: 1 },
@@ -305,7 +312,7 @@
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.935 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.961 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -329,12 +336,12 @@
       // 96.5% and he reads 49.5%.
       // The 12-Pokémon field put him at 51.4%, the top of twelve, so Razor Leaf went one
       // point down to 95.5% and he reads 49.5% again.
-      maxHp: 290,
+      maxHp: 550,
       attack: 28,
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.953 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.947 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -367,12 +374,12 @@
       // pass lifted the other floor, Tyranitar (43.5% there), and paid for the softer
       // Darkness hit on Mew: Crunch 97% -> 99%. He reads 46.8 / 44.1 / 44.6 at seeds
       // 20261210 / 424242 / 987654.
-      maxHp: 300,
+      maxHp: 555,
       attack: 30,
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.99 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.978 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -412,12 +419,12 @@
       // shrugs off Fire fits the type.
       ability: 'heatproof',
       item: 'leftovers',
-      maxHp: 320,
+      maxHp: 555,
       attack: 24,
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 50, accuracy: 0.96 },
+        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 1 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -442,12 +449,12 @@
       portraitBg: 'linear-gradient(145deg, #fff2e4, #f2b489)',
       ability: 'blaze',
       item: 'sitrus',
-      maxHp: 290,
+      maxHp: 550,
       attack: 29,
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 49, accuracy: 1 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.967 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -467,12 +474,12 @@
       portraitBg: 'linear-gradient(145deg, #eef4ff, #a9b5e8)',
       ability: 'overgrow',
       item: 'sitrus',
-      maxHp: 290,
+      maxHp: 550,
       attack: 28,
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.96 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.943 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -492,12 +499,12 @@
       portraitBg: 'linear-gradient(145deg, #fffbe8, #f6d76a)',
       ability: 'torrent',
       item: 'leftovers',
-      maxHp: 290,
+      maxHp: 555,
       attack: 24,
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.95 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.934 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -512,6 +519,8 @@
     // at 98%, which reads 47.2 and 47.9 at two seeds and sat him on the mean of the field.
     // The 424242 pass softened the Darkness hit on Mew (5 -> 3) and that cost Gengar, so
     // Dark Pulse is 99%: he reads 46.0 / 48.3 / 46.8 at seeds 20261210 / 424242 / 987654.
+    // On the ten-hit bar his bar is 550 and Dark Pulse keeps its 99% aim: he reads
+    // 49.0 / 46.5 / 47.7 at seeds 987654 / 20261210 / 424242.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -520,7 +529,7 @@
       portraitBg: 'linear-gradient(145deg, #f6edff, #b18be0)',
       ability: 'analytic',
       item: 'sitrus',
-      maxHp: 290,
+      maxHp: 550,
       attack: 28,
       moves: [
         { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },
@@ -880,22 +889,11 @@
     return specialReadyFor(state.player, state.target);
   }
 
-  // 1.9x the damage of his strongest move, with the weakness bonus on top.
+  // The blast stops one point short, so the special can never win a fight from a
+  // full bar and no DMG or HP step changes what it does. A foe already on 1 HP is
+  // finished, because any hit would do it.
   function specialDamage(attacker, defender) {
-    const sp = attacker.special;
-    const best = strongestMove(attacker);
-    const base = best.power + Math.round(attacker.attack * 0.35);
-    const boosted = Math.round(base * sp.multiplier);
-    const bonus = weaknessBonus(defender, sp);
-    const cut = resistCut(defender, sp);
-    return {
-      moveName: best.name,
-      base: base,
-      boosted: boosted,
-      bonus: bonus,
-      cut: cut,
-      total: Math.max(1, boosted + bonus - cut)
-    };
+    return { total: Math.max(1, defender.currentHp - attacker.special.leaveHp) };
   }
 
   /* =========================================================
@@ -1254,10 +1252,9 @@
     addLog([
       { text: attacker.name + ' used ' + sp.name + ' — ' + dmg.total + ' DMG', kind: 'hit' },
       {
-        text: 'Critical hit! ' + sp.multiplier + '× ' + dmg.moveName +
-          ' (' + dmg.base + ' → ' + dmg.boosted + ')' +
-          (dmg.bonus ? ' + ' + dmg.bonus + ' weakness' : '') +
-          (dmg.cut ? ' − ' + dmg.cut + ' resisted' : ''),
+        text: defender.currentHp > 0
+          ? 'The blast stops one point short — ' + defender.name + ' hangs on with 1 HP!'
+          : 'The last point finishes ' + defender.name + '.',
         kind: 'special'
       }
     ]);
@@ -1498,10 +1495,10 @@
     btn.innerHTML =
       '<span class="move-top-row">' +
         '<span class="move-title">' + sp.name + '</span>' +
-        '<span class="move-type-tag type-water">' + sp.multiplier + '×</span>' +
+        '<span class="move-type-tag type-water">TO 1 HP</span>' +
       '</span>' +
-      '<span class="move-sub">Foe under ' + Math.round(sp.unlockBelow * 100) + '% HP · always first</span>';
-    btn.setAttribute('aria-label', 'Use special move ' + sp.name + ', ' + sp.multiplier + ' times the damage of ' + strongestMove(state.player).name + ', always strikes first');
+      '<span class="move-sub">Foe under ' + Math.round(sp.unlockBelow * 100) + '% HP · leaves 1 HP · always first</span>';
+    btn.setAttribute('aria-label', 'Use special move ' + sp.name + ', leaves the foe on 1 HP, always strikes first');
     btn.addEventListener('click', chooseSpecial);
     dom.panel.appendChild(btn);
     dom.panel.classList.add('has-special');
