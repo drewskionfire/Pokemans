@@ -1811,4 +1811,12 @@
 
   renderMute();
   openSelection();
+
+  // Chrome on Android needs a service worker with a fetch handler to install
+  // the game as an app with its real icon, not as a shortcut with a Chrome badge.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 })();

@@ -1,7 +1,7 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=79`,
+removed in December 2026; the full history is in git. The live build is `?v=80`,
 with status and stat stages, critical hits, STAB and the real type chart on the
 ten-hit bar.
 
@@ -13,13 +13,14 @@ css/styles.css        all styles
 js/sprites.js         inline fallback art and POCKET_ART_BOX
 js/game.js            game logic and the roster data
 manifest.webmanifest  web app manifest and icons
+sw.js                 service worker so Chrome can install the app icon
 assets/               icons, favicon and sprite cuts
 tools/                fixed-foe batch, three-seed field, cliff report, art boxes
 docs/                 this file, IDEAS.md and reference tables
 screenshots/          check images, not part of the game, ignored by git
 ```
 
-## Live build (`?v=79`)
+## Live build (`?v=80`)
 
 - 12 Pokémon. One foe is picked at random from the other 11. Gengar's kit stays as it
   is: type, ATK, moves, ability, item, art. His aim is the tuning lever.
@@ -250,6 +251,10 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
 
 ## Recently shipped
 
+- `?v=80`: Service worker `sw.js` with a fetch handler, registered by `js/game.js`.
+  Chrome on Android needs it to install the game as an app with its own icon;
+  without it, Chrome adds a home-screen shortcut with a white tile and a small
+  Chrome badge. No game rules or numbers changed.
 - `?v=79`: Status UI check in a browser at phone and desktop sizes. Status tags
   read at 0.60rem and stay on one row; status log lines get a colored side bar
   and a faint strip (paralysis no longer matches the yellow weakness lines).
