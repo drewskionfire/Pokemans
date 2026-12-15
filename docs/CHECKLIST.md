@@ -122,6 +122,9 @@ can go earlier if a body needs a lever now.
 
 Other levers, no fixed order:
 
+- [ ] Story mode. A run of battles in a set order, with short story beats between
+      them. Needs a scope first: how many battles, if HP or the team carries over,
+      and if choices branch.
 - [ ] Damage roll band. Now 0.92 to 1.08. Try 0.88 to 1.12 and 0.95 to 1.05. One
       constant, one field run per band.
 - [ ] Type-boost held item (+5 to one type, in place of the Berry). One item.
