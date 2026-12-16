@@ -1,9 +1,9 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=80`,
-with status and stat stages, critical hits, STAB and the real type chart on the
-ten-hit bar.
+removed in December 2026; the full history is in git. The live build is `?v=81`,
+with status and stat stages, critical hits, STAB, the real type chart on the
+ten-hit bar, offline play and an Install button.
 
 ## Files
 
@@ -13,14 +13,14 @@ css/styles.css        all styles
 js/sprites.js         inline fallback art and POCKET_ART_BOX
 js/game.js            game logic and the roster data
 manifest.webmanifest  web app manifest and icons
-sw.js                 service worker so Chrome can install the app icon
+sw.js                 service worker: offline cache and install support
 assets/               icons, favicon and sprite cuts
 tools/                fixed-foe batch, three-seed field, cliff report, art boxes
 docs/                 this file, IDEAS.md and reference tables
 screenshots/          check images, not part of the game, ignored by git
 ```
 
-## Live build (`?v=80`)
+## Live build (`?v=81`)
 
 - 12 Pokémon. One foe is picked at random from the other 11. Gengar's kit stays as it
   is: type, ATK, moves, ability, item, art. His aim is the tuning lever.
@@ -58,6 +58,11 @@ screenshots/          check images, not part of the game, ignored by git
   strongest move and the special when it is ready. Its JSON counts `crits`, landed
   regular `attacks` (specials excluded), and the status lines `burns`, `burnTicks`,
   `paras`, `paraSkips`, `sleeps`, `sleepSkips` and `stages`.
+- App and offline: `sw.js` saves this build's page, styles, scripts, icons and
+  sprites in a cache named after the `?v=` number (81). It fetches the page from
+  the network first when online, and deletes older caches when a new build takes
+  over. The INSTALL APP button in the select header shows only when Chrome fires
+  `beforeinstallprompt`; it opens Chrome's install prompt.
 
 ### Roster
 
@@ -243,14 +248,24 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
 ## Deployment
 
 - Every step is one commit: the code, the `?v=` bump in `index.html` (3 places) when
-  `js/*.js` or `css/styles.css` changes, the note here, then push. A doc-only step
-  skips the bump.
+  `js/*.js`, `css/styles.css` or `sprites/` changes, the note here, then push. A
+  doc-only step skips the bump. `js/game.js` reads the number from its own script
+  URL. It registers `sw.js` with the same `?v=` and adds it to every sprite URL,
+  so the worker cache and the page always match. Do not hard-code the number in
+  `sw.js`.
 - A mechanic step is one commit of its own. Keep the old numbers in the comment.
 - If a mechanic fails, revert that one commit. The `?v=` bump makes the browser take
   the old file.
 
 ## Recently shipped
 
+- `?v=81`: Offline play and Install button. `sw.js` saves the page, CSS, scripts,
+  icons and all 26 sprite cuts under the build's `?v=` number, fetches the page
+  from the network first when online, and deletes older caches when a new build
+  takes over. `js/game.js` sends the build number to the worker (`sw.js?v=81`) and
+  puts it on sprite URLs. The INSTALL APP button in the select header shows only
+  when Chrome fires `beforeinstallprompt`, and opens Chrome's install prompt. No
+  game rules or numbers changed.
 - `?v=80`: Service worker `sw.js` with a fetch handler, registered by `js/game.js`.
   Chrome on Android needs it to install the game as an app with its own icon;
   without it, Chrome adds a home-screen shortcut with a white tile and a small

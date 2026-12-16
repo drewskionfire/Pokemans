@@ -142,6 +142,25 @@ button {
   margin: 7px auto 0;
 }
 
+/* Shown only when Chrome offers to install the game as an app. */
+.install-btn {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 2px solid #7d96ff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent-hover) 0%, var(--accent) 100%);
+  color: var(--text-main);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(24, 36, 92, 0.75);
+}
+
+.install-btn:hover { filter: brightness(1.08); }
+.install-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(24, 36, 92, 0.75); }
+.install-btn:focus-visible { outline: 3px solid #bfdbfe; outline-offset: 2px; }
+
 /* The grid scrolls inside the panel, so the heading and the type chain line
    stay in view at any card count. The cards keep one size, and the columns
    fill the width. */
@@ -1148,6 +1167,7 @@ text of the ability and the held item stays in the card's label. */
   body { padding: 0; }
   #select-screen { gap: 10px; padding: 10px 12px; }
   .select-header p { font-size: 0.72rem; }
+  .install-btn { margin-top: 5px; padding: 4px 12px; }
 }
 
 /* Small phones: the status row adds 16 px under each HP bar. Without a fix the

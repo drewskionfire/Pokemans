@@ -1,6 +1,16 @@
 'use strict';
 
 (function () {
+  // Build version, taken from this script's own ?v= query in index.html
+  // (for example js/game.js?v=81). The service worker and every sprite URL use
+  // the same number, so saved files always match the page.
+  const BUILD_VERSION = (function () {
+    const el = document.currentScript || document.querySelector('script[src*="js/game.js"]');
+    if (!el || !el.src) return '';
+    const match = /[?&]v=([^&]+)/.exec(el.src);
+    return match ? decodeURIComponent(match[1]) : '';
+  })();
+
   /* =========================================================
      RULES DATA
      ========================================================= */
@@ -992,7 +1002,8 @@
   // The cut sprite for a Pokemon: Name<dex>F.png for the front view, or
   // Name<dex>B.png for the back view.
   function artPath(mon, side) {
-    return 'sprites/' + mon.name + String(mon.dex).padStart(3, '0') + (side || 'F') + '.png';
+    const path = 'sprites/' + mon.name + String(mon.dex).padStart(3, '0') + (side || 'F') + '.png';
+    return BUILD_VERSION ? path + '?v=' + encodeURIComponent(BUILD_VERSION) : path;
   }
 
   // If a cut sprite file is missing, the built-in drawing takes its place, so
@@ -1809,14 +1820,53 @@
     }
   });
 
+  /* =========================================================
+     INSTALL BUTTON
+     ========================================================= */
+  // Chrome fires beforeinstallprompt only when the game can be installed as an
+  // app and is not installed yet. Until then the button stays hidden.
+  let installPrompt = null;
+  const installBtn = $('install-btn');
+
+  function hideInstallButton() {
+    installPrompt = null;
+    if (installBtn) installBtn.classList.add('hidden');
+  }
+
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+    if (standalone) return;
+    installPrompt = event;
+    if (installBtn) installBtn.classList.remove('hidden');
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!installPrompt) return;
+      const promptEvent = installPrompt;
+      hideInstallButton();
+      promptEvent.prompt();
+      if (promptEvent.userChoice && typeof promptEvent.userChoice.then === 'function') {
+        promptEvent.userChoice.catch(function () {});
+      }
+    });
+  }
+
+  window.addEventListener('appinstalled', hideInstallButton);
+
   renderMute();
   openSelection();
 
   // Chrome on Android needs a service worker with a fetch handler to install
   // the game as an app with its real icon, not as a shortcut with a Chrome badge.
+  // The ?v= query carries the build number to the worker, which names its cache
+  // after it and saves the page files under the same number.
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      const script = BUILD_VERSION ? 'sw.js?v=' + encodeURIComponent(BUILD_VERSION) : 'sw.js';
+      navigator.serviceWorker.register(script).catch(function () {});
     });
   }
 })();
