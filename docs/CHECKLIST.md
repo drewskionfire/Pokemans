@@ -1,10 +1,10 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=85`,
+removed in December 2026; the full history is in git. The live build is `?v=86`,
 with status and stat stages, critical hits, STAB, the real type chart (now with
-Ground, Sandshrew, Ice, Snorunt, Ghost and Misdreavus), offline play and an Install
-button.
+Ground, Sandshrew, Ice, Snorunt, Ghost, Misdreavus, Fairy and Snubbull), offline play
+and an Install button.
 
 ## Files
 
@@ -21,11 +21,12 @@ docs/                 this file, IDEAS.md and reference tables
 screenshots/          check images, not part of the game, ignored by git
 ```
 
-## Live build (`?v=85`)
+## Live build (`?v=86`)
 
-- 15 Pokémon. One foe is picked at random from the other 14. Gengar's kit stays as it
+- 16 Pokémon. One foe is picked at random from the other 15. Gengar's kit stays as it
   is: type, ATK, moves, ability, item, art. His aim is the tuning lever. New bodies
-  join as the basic form of their line: Snorunt and Misdreavus at `?v=85`.
+  join as the basic form of their line: Snorunt and Misdreavus at `?v=85`, and
+  Snubbull at `?v=86`.
 - Ten-hit bar values stay: HP 550 with Sitrus Berry, 555 with Leftovers, except
   Steelix at 590 with Leftovers (555 -> 590 in `?v=82`, still a 7-hit body at 90
   neutral STAB DMG). Most best moves are 60 base DMG before multipliers; Steelix's
@@ -40,11 +41,14 @@ screenshots/          check images, not part of the game, ignored by git
   Ground for ×2. Ice joined in `?v=83`: ×2 on Grass and Ground, ×0.5 on Fire,
   Water, Ice and Metal; Fire, Fighting and Metal hit Ice for ×2, and Ice resists
   Ice for ×0.5. Ghost joined in `?v=84`: ×2 on Psychic and Ghost, ×0.5 on
-  Darkness; Darkness hits Ghost for ×2 and Ghost hits Ghost for ×2. Flying and
-  Dragon wait for a body of those types, and Poison and Bug, which Ghost resists
-  in the real chart, have no bodies yet. 0× immunities are off for now, so Psychic
-  on Darkness, Lightning on Ground, Colorless and Fighting on Ghost and Ghost on
-  Colorless are neutral (the batch still clicks the strongest move).
+  Darkness; Darkness hits Ghost for ×2 and Ghost hits Ghost for ×2. Fairy joined
+  in `?v=86`: ×2 on Fighting and Darkness, ×0.5 on Fire and Metal; Metal hits
+  Fairy for ×2, and Fighting and Darkness hit Fairy for ×0.5. Flying and Dragon
+  have no bodies yet, so Ice's ×2 on them waits; Poison and Bug (Ghost's
+  resistances) and Poison, Bug and Dragon (Fairy's links) also wait. 0×
+  immunities are off for now, so Psychic on Darkness, Lightning on Ground,
+  Colorless and Fighting on Ghost, Ghost on Colorless and Dragon on Fairy are
+  neutral (the batch still clicks the strongest move).
 - One ability and one held item per body. Ability numbers stay flat after the
   multipliers: Blaze, Torrent and Overgrow add 10 to their own type under 30% HP;
   Heatproof takes 10 off Fire; Analytic adds 4 when moving second; Flash Fire is in
@@ -60,8 +64,8 @@ screenshots/          check images, not part of the game, ignored by git
   Water moves can burn (12%): 5 DMG at the end of each turn. Lightning and Metal
   moves can paralyze (10%): 25% chance to skip its move each turn. Grass, Psychic
   and Darkness moves can put the foe to sleep (6%): it skips its next turn.
-  Fighting and Colorless moves add one ATK stage (+10%, up to +30%). Ground, Ice
-  and Ghost moves add no status or stage. One status at a time: a new status does not replace an
+  Fighting and Colorless moves add one ATK stage (+10%, up to +30%). Ground, Ice,
+  Ghost and Fairy moves add no status or stage. One status at a time: a new status does not replace an
   old one. Burn and paralysis last until
   the battle ends; sleep wakes after one skipped turn. Like crits, the roll comes
   after the accuracy check, so misses and Squirtle's special never add an effect.
@@ -73,8 +77,8 @@ screenshots/          check images, not part of the game, ignored by git
   regular `attacks` (specials excluded), and the status lines `burns`, `burnTicks`,
   `paras`, `paraSkips`, `sleeps`, `sleepSkips` and `stages`.
 - App and offline: `sw.js` saves this build's page, styles, scripts, icons and
-  sprites (45 files, 32 of them sprite cuts) in a cache named after the `?v=` number
-  (85). It fetches the page from
+  sprites (47 files, 34 of them sprite cuts) in a cache named after the `?v=` number
+  (86). It fetches the page from
   the network first when online, and deletes older caches when a new build takes
   over. The INSTALL APP button in the select header shows only when Chrome fires
   `beforeinstallprompt`; it opens Chrome's install prompt.
@@ -83,89 +87,85 @@ screenshots/          check images, not part of the game, ignored by git
 
 | Body | Type | HP | ATK | Ability | Item | Best move |
 |---|---|---|---|---|---|---|
-| Charmander | Fire | 550 | 29 | Blaze | Sitrus Berry | Flame Burst 50, 89.5% |
-| Squirtle | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 82.3% |
-| Machop | Fighting | 550 | 30 | Analytic* | Sitrus Berry | Cross Chop 50, 81% |
-| Mew | Psychic | 550 | 27 | Analytic* | Sitrus Berry | Psychic 51, 96.7% |
-| Pikachu | Lightning | 550 | 28 | Analytic* | Sitrus Berry | Thunderbolt 50, 88.7% |
-| Bulbasaur | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 88.1% |
-| Tyranitar | Darkness | 555 | 30 | Heatproof* | Leftovers | Crunch 49, 88.8% |
-| Steelix | Metal | 590 | 48 | Heatproof* | Leftovers | Iron Tail 52, 91.5% |
-| Vulpix | Fire | 550 | 29 | Blaze | Sitrus Berry | Fire Spin 50, 89.9% |
-| Oddish | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 88.4% |
-| Psyduck | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 85.3% |
-| Gengar | Darkness | 550 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 88.2% |
-| Sandshrew | Ground | 550 | 29 | Analytic* | Sitrus Berry | Earthquake 50, 97.6% |
-| Snorunt | Ice | 550 | 48 | Analytic* | Sitrus Berry | Blizzard 50, 95.3% |
-| Misdreavus | Ghost | 550 | 29 | Analytic* | Sitrus Berry | Hex 50, 97.6% |
+| Charmander | Fire | 550 | 29 | Blaze | Sitrus Berry | Flame Burst 50, 85.7% |
+| Squirtle | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 87.9% |
+| Machop | Fighting | 550 | 30 | Analytic* | Sitrus Berry | Cross Chop 50, 83.7% |
+| Mew | Psychic | 550 | 27 | Analytic* | Sitrus Berry | Psychic 51, 96.4% |
+| Pikachu | Lightning | 550 | 28 | Analytic* | Sitrus Berry | Thunderbolt 50, 89% |
+| Bulbasaur | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 90% |
+| Tyranitar | Darkness | 555 | 30 | Heatproof* | Leftovers | Crunch 49, 91.8% |
+| Steelix | Metal | 590 | 48 | Heatproof* | Leftovers | Iron Tail 52, 86.1% |
+| Vulpix | Fire | 550 | 29 | Blaze | Sitrus Berry | Fire Spin 50, 85.9% |
+| Oddish | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 90.1% |
+| Psyduck | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 89.8% |
+| Gengar | Darkness | 550 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 90.4% |
+| Sandshrew | Ground | 550 | 29 | Analytic* | Sitrus Berry | Earthquake 50, 99.2% |
+| Snorunt | Ice | 550 | 48 | Analytic* | Sitrus Berry | Blizzard 50, 94.3% |
+| Misdreavus | Ghost | 550 | 29 | Analytic* | Sitrus Berry | Hex 50, 98% |
+| Snubbull | Fairy | 550 | 29 | Analytic* | Sitrus Berry | Play Rough 50, 97% |
 
 *Stand-in ability. See "Smaller open points".
 
-### Field at three seeds, last shipped pass (`?v=85`)
+### Field at three seeds, last shipped pass (`?v=86`)
 
-132 battles against each foe per seed (1848 per body per seed).
+132 battles against each foe per seed (1980 per body per seed).
 
 | You pick | 987654 | 20261210 | 424242 |
 |---|---|---|---|
-| Charmander | 48.6 | 48.8 | 48.5 |
-| Squirtle | 47.9 | 47.7 | 47.8 |
-| Machop | 47.6 | 47.1 | 49.2 |
-| Mew | 49.1 | 47.6 | 49.1 |
-| Pikachu | 48.7 | 49.0 | 47.0 |
-| Bulbasaur | 49.3 | 49.0 | 48.2 |
-| Tyranitar | 48.2 | 48.4 | 47.7 |
-| Steelix | 48.6 | 47.8 | 48.9 |
-| Vulpix | 48.4 | 48.9 | 49.1 |
-| Oddish | 49.0 | 48.5 | 47.2 |
-| Psyduck | 47.6 | 49.0 | 48.8 |
-| Gengar | 48.9 | 48.1 | 48.4 |
-| Sandshrew | 48.2 | 47.9 | 48.0 |
-| Snorunt | 48.5 | 48.3 | 48.3 |
-| Misdreavus | 48.5 | 47.8 | 48.7 |
-| Spread | 1.7 | 1.9 | 2.2 |
-| Mean | 48.5 | 48.3 | 48.3 |
+| Charmander | 47.2 | 49.1 | 47.5 |
+| Squirtle | 48.2 | 48.8 | 48.8 |
+| Machop | 48.6 | 48.4 | 48.6 |
+| Mew | 49.8 | 48.2 | 48.5 |
+| Pikachu | 48.1 | 47.6 | 49.0 |
+| Bulbasaur | 48.2 | 49.4 | 48.8 |
+| Tyranitar | 48.3 | 48.8 | 46.5 |
+| Steelix | 47.8 | 48.9 | 48.7 |
+| Vulpix | 48.4 | 48.8 | 48.3 |
+| Oddish | 47.0 | 47.1 | 48.0 |
+| Psyduck | 49.6 | 48.3 | 48.6 |
+| Gengar | 48.1 | 47.5 | 49.3 |
+| Sandshrew | 49.3 | 48.0 | 48.7 |
+| Snorunt | 47.5 | 48.4 | 48.9 |
+| Misdreavus | 50.7 | 48.7 | 49.2 |
+| Snubbull | 49.0 | 48.5 | 48.1 |
+| Spread | 3.7 | 2.3 | 2.8 |
+| Mean | 48.5 | 48.4 | 48.5 |
 
-- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (1.7 and 1.9).
-  Seed 424242 reads 2.2. The three-seed mean spread is 1.9, against 2.9 at
-  `?v=84`. All 45 logs read `done: 1848`, `heads: 924`, `badFoe: 0`.
-- The pass: basic forms. Snorunt (#361) replaces Glalie (#362) as the Ice body, and
-  Misdreavus (#200) replaces Mismagius (#429) as the Ghost body, so every added body
-  is the basic form; the evolutions come later. Type, HP, ATK, moves, ability, item
-  and aim stay the same for both, so the rules, chart and aims are the same as
-  `?v=84`, and the 12 other bodies read the same at each seed. The batch seeds each
-  pick's stream with the pick name length, so the two renamed bodies draw fresh
-  rolls. Snorunt: 550 HP, ATK 48, Analytic* (stand-in for Inner Focus), Sitrus
-  Berry, Ice Shard 25 (Ice, priority 1), Headbutt 35 (Colorless), Ice Fang 35 (Ice)
-  and Blizzard 50 (Ice) at 95.3%. It takes 2× from Fire, Fighting and Metal and
-  resists Ice (×0.5); Bulbasaur, Oddish and Sandshrew take 2× from its Ice moves.
-  Misdreavus: 550 HP, ATK 29, Analytic* (stand-in for Levitate), Sitrus Berry,
-  Shadow Sneak 25 (Ghost, priority 1), Swift 35 (Colorless), Night Shade 35 (Ghost)
-  and Hex 50 (Ghost) at 97.6%. It takes 2× from Darkness and Ghost and resists
-  nothing yet; it hits Psychic and Ghost for 2× and Darkness for ×0.5. Gengar's kit
-  stays type, ATK, moves, ability, item and art; his aim stays 88.2% and he reads
-  48.9 / 48.1 / 48.4 (mean 48.5). Snorunt reads 48.5 / 48.3 / 48.3 (mean 48.4) and
-  Misdreavus 48.5 / 47.8 / 48.7 (mean 48.3).
-- Aims (unchanged from `?v=84`): Flame Burst 89.5%, Aqua Tail 82.3% (Squirtle) and
-  85.3% (Psyduck), Cross Chop 81%, Psychic 96.7%, Thunderbolt 88.7%, Razor Leaf 88.1%
-  (Bulbasaur) and 88.4% (Oddish), Crunch 88.8%, Iron Tail 91.5%, Fire Spin 89.9%,
-  Dark Pulse 88.2%, Earthquake 97.6%, Blizzard 95.3%, Hex 97.6%.
-- Effect count over the field: 19,082 burns (0.23 a battle) with 74,404 burn ticks
-  (0.89 a battle), 8,690 paralysis (0.10 a battle) with 9,289 skipped turns (0.11 a
-  battle), 17,133 sleeps (0.21 a battle) with 17,010 skipped turns (0.20 a battle),
-  and 32,075 ATK stages (0.39 a battle). Crits were 44,024 in 880,831 landed regular
-  attacks (5.00%); per seed 4.99%, 5.01% and 5.00%.
-- Pairs over three seeds, pooled both sides: Pikachu vs Sandshrew 1.3% (10/792),
-  Pikachu vs Squirtle 100% (792/792), Misdreavus vs Mew 99.7% (790/792), Misdreavus
-  vs Gengar and Tyranitar 0% (0/792), Misdreavus vs Steelix 13.3% (105/792) and
-  Misdreavus vs Snorunt 22.0% (174/792). Charmander vs Snorunt and Steelix vs
-  Snorunt are 100% (792/792), Bulbasaur vs Snorunt 0.1% (1/792) and Oddish vs
-  Snorunt 0.3% (2/792). Pairs over 20 points from even (over 70% or under 30%): 67
-  of 105, against 64 of 91 at `?v=83`. For the existing 14 bodies it is 59 of 91
-  (was 64 of 91 at `?v=83`); 8 of the 14 Misdreavus pairs are over 20 points.
+- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (3.7 and 2.3).
+  Seed 424242 reads 2.8. The three-seed mean spread is 2.9, the same as `?v=85`.
+  All 48 logs read `done: 1980`, `heads: 990`, `badFoe: 0`.
+- The pass: Fairy type and Snubbull (#209), the basic form of its line. Fairy moves
+  hit Fighting and Darkness for 2× and Fire and Metal for ×0.5; Metal hits Fairy for
+  2×, and Fighting and Darkness hit Fairy for ×0.5. Poison, Bug and Dragon have no
+  bodies yet, and 0× immunities stay off, so Dragon on Fairy is neutral. Fairy moves
+  add no status or stat stage. Snubbull: 550 HP, ATK 29, Analytic* (stand-in for
+  Intimidate), Sitrus Berry, Fake Out 25 (Colorless, priority 1), Headbutt 35
+  (Colorless), Fairy Wind 35 (Fairy) and Play Rough 50 (Fairy) at 97%. It takes 2×
+  from Metal and resists Fighting and Darkness (×0.5); it hits Fighting and Darkness
+  for 2× and Fire and Metal for ×0.5. Gengar's kit stays type, ATK, moves, ability,
+  item and art; his aim moves 88.2% -> 90.4% and he reads 48.1 / 47.5 / 49.3 (mean
+  48.3). Snubbull reads 49.0 / 48.5 / 48.1 (mean 48.5) and Misdreavus 50.7 / 48.7 /
+  49.2 (mean 49.5).
+- Aims: Flame Burst 85.7%, Aqua Tail 87.9% (Squirtle) and 89.8% (Psyduck), Cross
+  Chop 83.7%, Psychic 96.4%, Thunderbolt 89%, Razor Leaf 90% (Bulbasaur) and 90.1%
+  (Oddish), Crunch 91.8%, Iron Tail 86.1%, Fire Spin 85.9%, Dark Pulse 90.4%,
+  Earthquake 99.2%, Blizzard 94.3%, Hex 98%, Play Rough 97%.
+- Effect count over the field: 20,666 burns (0.22 a battle) with 80,009 burn ticks
+  (0.84 a battle), 9,002 paralysis (0.09 a battle) with 9,503 skipped turns (0.10 a
+  battle), 18,559 sleeps (0.20 a battle) with 18,436 skipped turns (0.19 a battle),
+  and 34,250 ATK stages (0.36 a battle) over 95,040 battles. Crits were 50,367 in
+  1,010,994 landed regular attacks (4.98%); per seed 4.92%, 5.03% and 4.99%.
+- Pairs over three seeds, pooled both sides: Pikachu vs Sandshrew 1.0% (8/792),
+  Pikachu vs Squirtle 99.5% (788/792), Snubbull vs Machop, Gengar and Tyranitar 100%
+  (792/792 each), Snubbull vs Steelix and Vulpix 0% (0/792), Snubbull vs Charmander
+  0.1% (1/792), Snubbull vs Squirtle 75.0% (594/792), Snubbull vs Snorunt 23.5%
+  (186/792) and Snubbull vs Misdreavus 46.5% (368/792). Pairs over 20 points from
+  even (over 70% or under 30%): 76 of 120, against 67 of 105 at `?v=85`. For the
+  existing 15 bodies it is 68 of 105; 8 of the 15 Snubbull pairs are over 20 points.
 
 ## Balance status
 
-- No open balance step. The three-seed spreads are 1.7 / 1.9 / 2.2 (mean 1.9),
+- No open balance step. The three-seed spreads are 3.7 / 2.3 / 2.8 (mean 2.9),
   under the 6.9 gate at both gate seeds.
 - Read three seeds before calling a 0.3-point change real: one seed carries about
   1.3 points of width here. Use `node tools/three-seed-field.cjs`. One cell carries
@@ -173,14 +173,14 @@ screenshots/          check images, not part of the game, ignored by git
 - The field is tight, but the type pairs are steep on this bar: 2× with STAB is 3×
   neutral, and 0.5× with STAB is 0.75× neutral. Aim and stat tuning balance the
   average; they do not even the pairs. Pairs over 20 points from even, pooled both
-  sides: 67 of 105, against 64 of 91 at `?v=83` (59 of 91 for the existing 14
-  bodies, and 8 of 14 Misdreavus pairs). The one remaining missing type (Fairy) is
-  the next lever on pairs.
+  sides: 76 of 120, against 67 of 105 at `?v=85` (68 of 105 for the existing 15
+  bodies, and 8 of 15 Snubbull pairs). All four missing types are in; evolutions
+  are the next roster lever for pairs.
 - Status and stat stages are not luck-neutral: the type effects and the ATK stages
   shift bodies by type, so all aims are retuned to keep the average near the middle.
-  Ghost adds another type with no status effect. Squirtle is the low body on the
-  three-seed mean (47.8) and Bulbasaur and Vulpix are the high ones (48.8); all 15
-  bodies sit inside 47.0 to 49.3 across the three seeds.
+  Fairy adds another type with no status effect. Oddish is the low body on the
+  three-seed mean (47.4) and Misdreavus the high one (49.5); body means sit inside
+  47.4 to 49.5, and single cells inside 46.5 to 50.7 across the three seeds.
 - Critical hits are luck, not a balance lever: spreads went from 4.8 / 5.2 / 4.0
   (mean 4.7) to 4.9 / 4.7 / 5.3 (mean 5.0), and pairs over 20 points from even from
   38 to 36 of 66.
@@ -236,13 +236,23 @@ passive number (item, defence) can go early if a body needs a lever now.
       Gengar's kit unchanged. Spreads 1.7 / 1.9 / 2.2 (mean 1.9), both gate seeds
       under 6.9; 45 logs read done 1848, heads 924, badFoe 0; 67 of 105 pairs over
       20 points from even.
+- [x] Missing type: Fairy, with Snubbull (#209). Shipped `?v=86`: Fairy hits
+      Fighting and Darkness for ×2 and Fire and Metal for ×0.5; Metal hits Fairy
+      for ×2, and Fighting and Darkness hit Fairy for ×0.5; Poison, Bug and Dragon
+      have no bodies and 0× immunities stay off (Dragon on Fairy is neutral). Fairy
+      moves add no status or stage. Snubbull is the basic form of its line: 550 HP,
+      ATK 29, Analytic* (stand-in for Intimidate), Sitrus Berry, Fake Out 25,
+      Headbutt 35, Fairy Wind 35, Play Rough 50 at 97%; all aims retuned, Gengar's
+      kit unchanged (aim 88.2% -> 90.4%). Spreads 3.7 / 2.3 / 2.8 (mean 2.9), both
+      gate seeds under 6.9; 48 logs read done 1980, heads 990, badFoe 0; 76 of 120
+      pairs over 20 points from even (pooled both sides; 68 of 105 for the existing
+      15 bodies, 8 of 15 Snubbull pairs).
 
 Other levers, no fixed order:
 
-- [ ] Next missing type: Fairy. Ground is in at `?v=82`, Ice at `?v=83` and Ghost
-      at `?v=84`; the new Ice and Ghost bodies are basic forms from `?v=85`.
 - [ ] Evolutions. The new bodies are the basic form of their line; evolved forms
-      such as Glalie (from Snorunt) and Mismagius (from Misdreavus) come later.
+      such as Glalie (from Snorunt), Mismagius (from Misdreavus) and Granbull (from
+      Snubbull) come later.
 - [ ] Story mode. A run of battles in a set order, with short story beats between
       them. Needs a scope first: how many battles, if HP or the team carries over,
       and if choices branch.
@@ -285,13 +295,14 @@ Rules for the list:
       weakness step, a knockout and the strongest move.
 - [x] Real phone check: the user checked the Android phone at `?v=81`; the Install
       button, real app icon and offline play look good.
-- [ ] Nine abilities are stand-ins: Mew (Synchronize), Pikachu (Static), Machop
-      (Guts), Gengar (Cursed Body), Sandshrew (Sand Veil), Snorunt (Inner Focus) and
-      Misdreavus (Levitate) carry Analytic; Tyranitar (Sand Stream) and Steelix
-      (Sturdy) carry Heatproof. Status now exists, so Synchronize and Guts can use
-      it; Static needs contact, Cursed Body move disable, Sand Stream weather, Sand
-      Veil evasion or weather, Inner Focus flinching, Levitate a Ground immunity and
-      Sturdy its one-use save.
+- [ ] Ten abilities are stand-ins: Mew (Synchronize), Pikachu (Static), Machop
+      (Guts), Gengar (Cursed Body), Sandshrew (Sand Veil), Snorunt (Inner Focus),
+      Misdreavus (Levitate) and Snubbull (Intimidate) carry Analytic; Tyranitar
+      (Sand Stream) and Steelix (Sturdy) carry Heatproof. Status now exists, so
+      Synchronize and Guts can use it; Static needs contact, Cursed Body move
+      disable, Sand Stream weather, Sand Veil evasion or weather, Inner Focus
+      flinching, Levitate a Ground immunity, Intimidate an ATK drop at battle start
+      and Sturdy its one-use save.
 
 ## Tools
 
@@ -301,7 +312,7 @@ python3 -m http.server 3000                   in another terminal, from the repo
 node tools/fixed-foe-batch.cjs all 132 20261210
 node tools/three-seed-field.cjs               full field, 132 per foe, three seeds
 node tools/three-seed-field.cjs 66 20261210   one seed, 66 per foe
-node tools/cliff-report.cjs                   hit counts and cliffs (--all for 210 lines)
+node tools/cliff-report.cjs                   hit counts and cliffs (--all for 240 lines)
 node tools/cliff-report.cjs --place           current bars at 90 neutral STAB DMG
 node tools/art-box.cjs --write                write sprite boxes after a drawing change
 ```
@@ -311,14 +322,14 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
   moves every number; compare runs only at the same seed.
 - Half the games against each foe go first and half second. The batch loads
   `index.html` and `js/game.js` as they are. At 132 per foe each run should read
-  `done: 1848`, `heads: 924`, `badFoe: 0`. The JSON also has `crits` and `attacks`
+  `done: 1980`, `heads: 990`, `badFoe: 0`. The JSON also has `crits` and `attacks`
   (landed regular moves, special and intro lines excluded); the crit rate should sit
   near 5% over a field. The status counters are `burns` and `burnTicks`, `paras` and
   `paraSkips`, `sleeps` and `sleepSkips`, and `stages`.
 - Roster check: both tools read `tools/roster.cjs` and compare it with the cards the
   page serves. On a mismatch they stop with exit code 1. A new Pokémon goes there too,
   in picker order.
-- A full three-seed run with 15 bodies takes about 45 minutes on two cores. Start
+- A full three-seed run with 16 bodies takes about 50 minutes on four workers. Start
   it in the background. Do not line up runs with different foe counts or sample sizes.
 - Read a pair from one side only, or pool both sides. Never add the two percentages:
   they come from separate runs with their own rolls.
@@ -339,6 +350,17 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
 
 ## Recently shipped
 
+- `?v=86`: Fairy type and Snubbull (#209), the basic form of its line, and the
+  fourth and last missing type. Fairy hits Fighting and Darkness for ×2 and Fire
+  and Metal for ×0.5; Metal hits Fairy for ×2, and Fighting and Darkness hit Fairy
+  for ×0.5. Poison, Bug and Dragon have no bodies, and 0× immunities stay off, so
+  Dragon on Fairy is neutral. Fairy moves add no status or stage. Snubbull: 550 HP,
+  ATK 29, Analytic* (stand-in for Intimidate), Sitrus Berry, Fake Out 25 (Colorless,
+  priority 1), Headbutt 35, Fairy Wind 35, Play Rough 50 at 97%. All aims retuned;
+  Gengar's kit unchanged (aim 88.2% -> 90.4%). Field 3.7 / 2.3 / 2.8 (mean 2.9),
+  both gate seeds under 6.9; 48 logs valid; 76 of 120 pairs over 20 points from
+  even (68 of 105 for the existing 15 bodies and 8 of 15 Snubbull pairs). `sw.js`
+  cache has 47 files (34 sprite cuts).
 - `?v=85`: Basic forms for the two new bodies. Snorunt (#361) replaces Glalie (#362)
   as the Ice body, and Misdreavus (#200) replaces Mismagius (#429) as the Ghost
   body, so every added body is the basic form. Type, HP, ATK, moves, ability, item

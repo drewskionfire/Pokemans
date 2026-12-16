@@ -553,6 +553,45 @@ window.POCKET_ART = {
       <ellipse cx="50" cy="48" rx="27" ry="24" fill="#2b5b7c" stroke="#142b3d" stroke-width="3"/>
       <path d="M 30 38 Q 48 22 68 36 Q 58 32 50 32 Q 40 32 30 38 Z" fill="#5b8fb0"/>
       <path d="M 50 28 Q 55 44 50 62" fill="none" stroke="#a63f7a" stroke-width="3" stroke-linecap="round"/>`,
+
+  // Snubbull, front view: pink bulldog head with dark teal floppy ears, a cream muzzle with an underbite, a blue ruff, small arms and tan feet.
+  snubbullFront: `
+      <path d="M 35 22 Q 14 20 12 38 Q 12 47 24 47 Q 30 38 35 30 Z" fill="#3d4b52" stroke="#1f272b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 24 27 Q 17 30 18 39 Q 22 40 26 34 Z" fill="#e36a8c"/>
+      <path d="M 65 22 Q 86 20 88 38 Q 88 47 76 47 Q 70 38 65 30 Z" fill="#3d4b52" stroke="#1f272b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 76 27 Q 83 30 82 39 Q 78 40 74 34 Z" fill="#e36a8c"/>
+      <ellipse cx="36" cy="89" rx="9" ry="5" fill="#d9852b" stroke="#7c4a16" stroke-width="3"/>
+      <ellipse cx="64" cy="89" rx="9" ry="5" fill="#d9852b" stroke="#7c4a16" stroke-width="3"/>
+      <path d="M 30 91 l 3 4 M 37 91 l 2 4 M 61 91 l 2 4 M 68 91 l 3 4" fill="none" stroke="#7c4a16" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="50" cy="79" rx="17" ry="12" fill="#f17a9a" stroke="#9d3657" stroke-width="3"/>
+      <path d="M 50 74 L 46 78 L 50 82 L 54 78 Z M 38 82 L 36 85 L 39 87 L 41 84 Z M 63 82 L 61 85 L 64 87 L 66 84 Z" fill="#7bb6e8" stroke="#3f7fb5" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 28 62 Q 32 68 38 65 Q 43 71 50 67 Q 57 71 62 65 Q 68 68 72 62 L 66 76 Q 58 72 50 77 Q 42 72 34 76 Z" fill="#3f8fc9" stroke="#1f4e7a" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="31" cy="75" rx="6.5" ry="4.5" fill="#f17a9a" stroke="#9d3657" stroke-width="3"/>
+      <ellipse cx="69" cy="75" rx="6.5" ry="4.5" fill="#f17a9a" stroke="#9d3657" stroke-width="3"/>
+      <path d="M 28 32 Q 28 20 50 20 Q 72 20 72 32 Q 72 48 64 55 Q 57 61 50 61 Q 43 61 36 55 Q 28 48 28 32 Z" fill="#f27a9a" stroke="#9d3657" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 31 28 Q 37 24 43 27 M 57 27 Q 63 24 69 28" fill="none" stroke="#9d3657" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="41.5" cy="39" rx="3" ry="3.6" fill="#20202a"/>
+      <ellipse cx="58.5" cy="39" rx="3" ry="3.6" fill="#20202a"/>
+      <circle cx="40.5" cy="38" r="1.1" fill="#ffffff"/>
+      <circle cx="57.5" cy="38" r="1.1" fill="#ffffff"/>
+      <ellipse cx="50" cy="50" rx="15" ry="10" fill="#fbd0da" stroke="#9d3657" stroke-width="2.4"/>
+      <path d="M 45 44 Q 50 41 55 44 Q 53 48 50 48 Q 47 48 45 44 Z" fill="#2b2f36" stroke="#161a1f" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M 40 53 Q 50 58 60 53" fill="none" stroke="#9d3657" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 45 54 L 45 60 L 48 56 Z M 55 54 L 55 60 L 52 56 Z" fill="#fff8ea" stroke="#b89f8a" stroke-width="1.4" stroke-linejoin="round"/>`,
+
+  // Snubbull, back view: the pink back with blue diamond spots, dark teal ears, blue ruff and tan feet.
+  snubbullBack: `
+      <path d="M 35 22 Q 14 20 12 38 Q 12 47 24 47 Q 30 38 35 30 Z" fill="#3d4b52" stroke="#1f272b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 65 22 Q 86 20 88 38 Q 88 47 76 47 Q 70 38 65 30 Z" fill="#3d4b52" stroke="#1f272b" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="36" cy="89" rx="9" ry="5" fill="#d9852b" stroke="#7c4a16" stroke-width="3"/>
+      <ellipse cx="64" cy="89" rx="9" ry="5" fill="#d9852b" stroke="#7c4a16" stroke-width="3"/>
+      <ellipse cx="50" cy="78" rx="16" ry="12" fill="#e96c8f" stroke="#9d3657" stroke-width="3"/>
+      <path d="M 50 72 L 46 76 L 50 80 L 54 76 Z M 37 80 L 35 83 L 38 85 L 40 82 Z M 64 80 L 62 83 L 65 85 L 67 82 Z" fill="#7bb6e8" stroke="#3f7fb5" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 28 62 Q 32 68 38 65 Q 43 71 50 67 Q 57 71 62 65 Q 68 68 72 62 L 66 76 Q 58 72 50 77 Q 42 72 34 76 Z" fill="#3f8fc9" stroke="#1f4e7a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 33 73 Q 28 77 30 82 Q 36 83 38 77 Z" fill="#e96c8f" stroke="#9d3657" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 67 73 Q 72 77 70 82 Q 64 83 62 77 Z" fill="#e96c8f" stroke="#9d3657" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 28 32 Q 28 20 50 20 Q 72 20 72 32 Q 72 48 64 55 Q 57 60 50 60 Q 43 60 36 55 Q 28 48 28 32 Z" fill="#ef7494" stroke="#9d3657" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 40 28 Q 50 24 60 28" fill="none" stroke="#f9a7bd" stroke-width="3" stroke-linecap="round"/>`,
 };
 
 // The foe faces the player, so its Mega Blastoise needs a front view. It follows the
@@ -649,5 +688,7 @@ window.POCKET_ART_BOX = {
   snoruntBack: '5.75 5.50 88.50 88.50',
   misdreavusFront: '6.70 3.70 88.60 88.60',
   misdreavusBack: '6.70 3.70 88.60 88.60',
+  snubbullFront: '9.50 16.75 81.00 81.00',
+  snubbullBack: '9.50 16.50 81.00 81.00',
   megaBlastoiseFront: '-1.10 -1.39 104.20 104.20',
 };

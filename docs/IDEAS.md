@@ -17,13 +17,14 @@ How to read an entry: **What** it is, **Why** it helps, **Needs** what must exis
   Pokémon's own type. Needs: the ten-hit bar. Priority: high.
 - **Dual types.** Why: more variety from the same roster, and it makes resistances
   stack. Needs: the multiplier rule. Priority: medium.
-- **More types** from `docs/reference/pokemondb-types.md`: Ground (the real answer to
-  Lightning; shipped with Sandshrew in `?v=82`), Ice (shipped with Snorunt in `?v=85`,
-  Glalie at `?v=83`), Ghost (shipped with Misdreavus in `?v=85`, Mismagius at `?v=84`),
-  then Fairy. Why: each missing type gives more bodies a real counter. Priority: high.
-- **Evolutions.** New bodies join as the basic form of their line (`?v=85`), so the
-  evolved forms can come later: Glalie from Snorunt, Mismagius from Misdreavus, and
-  the rest. Priority: later.
+- **More types** from `docs/reference/pokemondb-types.md`: the four missing types are
+  in. Ground shipped with Sandshrew in `?v=82`, Ice with Snorunt in `?v=85` (Glalie at
+  `?v=83`), Ghost with Misdreavus in `?v=85` (Mismagius at `?v=84`), and Fairy with
+  Snubbull in `?v=86`. Why: each missing type gives more bodies a real counter. Priority:
+  done.
+- **Evolutions.** New bodies join as the basic form of their line (`?v=85`, `?v=86`),
+  so the evolved forms can come later: Glalie from Snorunt, Mismagius from Misdreavus,
+  Granbull from Snubbull, and the rest. Priority: later.
 - **A defence for each type.** Tried in December 2026 and not kept: a flat cut breaks
   pairs at five hits. Try it again only after the ten-hit bar. Priority: low until
   then.

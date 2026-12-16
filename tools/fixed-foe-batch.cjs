@@ -12,7 +12,7 @@
 // Start the game on port 3000 from the repo root, in another terminal:
 //   python3 -m http.server 3000
 //
-// Run all 15, 132 battles against each of the 14 foes (1848 battles per Pokémon):
+// Run all 16, 132 battles against each of the 15 foes (1980 battles per Pokémon):
 //   node tools/fixed-foe-batch.cjs all 132 20261210
 //
 // Run two of them, still at the same seed:

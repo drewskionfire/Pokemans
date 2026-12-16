@@ -2,7 +2,7 @@
 
 (function () {
   // Build version, taken from this script's own ?v= query in index.html
-  // (for example js/game.js?v=85). The service worker and every sprite URL use
+  // (for example js/game.js?v=86). The service worker and every sprite URL use
   // the same number, so saved files always match the page.
   const BUILD_VERSION = (function () {
     const el = document.currentScript || document.querySelector('script[src*="js/game.js"]');
@@ -37,7 +37,7 @@
   // time: a new status does not replace an old one. Burn and paralysis last until
   // the battle ends; sleep skips one turn and then wakes. Like crits, the roll
   // comes after the accuracy check and Squirtle's special never adds an effect.
-  // Ground, Ice and Ghost moves add no status or stat stage.
+  // Ground, Ice, Ghost and Fairy moves add no status or stat stage.
   const BURN_CHANCE = 0.12;
   const PARA_CHANCE = 0.1;
   const SLEEP_CHANCE = 0.06;
@@ -68,20 +68,26 @@
   // Ghost, 0.5x on Darkness; Darkness hits Ghost for 2x and Ghost hits Ghost for 2x.
   // Poison and Bug, which Ghost resists, have no bodies yet; 0x immunities stay
   // off, so Colorless and Fighting on Ghost and Ghost on Colorless are neutral.
+  // Fairy joined in December 2026 with Snubbull: 2x on Fighting and Darkness,
+  // 0.5x on Fire and Metal; Metal hits Fairy for 2x, and Fighting and Darkness
+  // hit Fairy for 0.5x. Poison, Bug and Dragon, which Fairy interacts with in
+  // the real chart, have no bodies yet; 0x immunities stay off, so Dragon on
+  // Fairy is neutral.
   const TYPE_CHART = {
     Colorless: { Metal: 0.5 },
     Fire: { Grass: 2, Ice: 2, Metal: 2, Fire: 0.5, Water: 0.5, Dragon: 0.5 },
     Water: { Fire: 2, Ground: 2, Water: 0.5, Grass: 0.5, Dragon: 0.5 },
     Lightning: { Water: 2, Grass: 0.5, Lightning: 0.5, Dragon: 0.5 },
     Grass: { Water: 2, Ground: 2, Fire: 0.5, Grass: 0.5, Metal: 0.5, Dragon: 0.5 },
-    Fighting: { Colorless: 2, Ice: 2, Darkness: 2, Metal: 2, Psychic: 0.5 },
+    Fighting: { Colorless: 2, Ice: 2, Darkness: 2, Metal: 2, Psychic: 0.5, Fairy: 0.5 },
     Psychic: { Fighting: 2, Psychic: 0.5, Metal: 0.5 },
-    Darkness: { Psychic: 2, Ghost: 2, Fighting: 0.5, Darkness: 0.5 },
+    Darkness: { Psychic: 2, Ghost: 2, Fighting: 0.5, Darkness: 0.5, Fairy: 0.5 },
     Ghost: { Psychic: 2, Ghost: 2, Darkness: 0.5 },
-    Metal: { Ice: 2, Fire: 0.5, Water: 0.5, Lightning: 0.5, Metal: 0.5 },
+    Metal: { Ice: 2, Fire: 0.5, Water: 0.5, Lightning: 0.5, Metal: 0.5, Fairy: 2 },
     Ground: { Fire: 2, Lightning: 2, Metal: 2, Grass: 0.5 },
     Ice: { Grass: 2, Ground: 2, Fire: 0.5, Water: 0.5, Ice: 0.5, Metal: 0.5 },
-    Dragon: { Dragon: 2, Metal: 0.5 }
+    Dragon: { Dragon: 2, Metal: 0.5 },
+    Fairy: { Fighting: 2, Darkness: 2, Fire: 0.5, Metal: 0.5 }
   };
 
   /* =========================================================
@@ -243,6 +249,35 @@
   // / 20261210 / 424242 (mean 1.9), under the 6.9 gate at both gate seeds. Snorunt
   // reads 48.5 / 48.3 / 48.3, Misdreavus 48.5 / 47.8 / 48.7 and Gengar 48.9 / 48.1 /
   // 48.4. Gengar's kit stays as it is; aims are unchanged.
+  // FAIRY TYPE, December 2026: the fourth and last missing type joins the chart
+  // with Snubbull (#209), the basic form of its line. Fairy moves hit Fighting
+  // and Darkness for 2x and Fire and Metal for 0.5x; Metal hits Fairy for 2x,
+  // and Fighting and Darkness hit Fairy for 0.5x. Poison, Bug and Dragon, which
+  // Fairy interacts with in the real chart, have no bodies yet, and 0x
+  // immunities stay off, so Dragon on Fairy is neutral. Fairy moves add no
+  // status or stat stage. Snubbull has 550 HP, ATK 29, Analytic (stand-in for
+  // Intimidate), Sitrus Berry, Fake Out 25 (Colorless, priority 1), Headbutt 35
+  // (Colorless), Fairy Wind 35 (Fairy) and Play Rough 50 (Fairy) at 97%.
+  // Every best-move aim is retuned: Flame Burst 89.5 -> 85.7%, Aqua Tail 82.3 ->
+  // 87.9% (Squirtle), Cross Chop 81 -> 83.7%, Psychic 96.7 -> 96.4%,
+  // Thunderbolt 88.7 -> 89%, Razor Leaf 88.1 -> 90% (Bulbasaur) and 88.4 ->
+  // 90.1% (Oddish), Crunch 88.8 -> 91.8%, Iron Tail 91.5 -> 86.1%, Fire Spin
+  // 89.9 -> 85.9%, Aqua Tail 85.3 -> 89.8% (Psyduck), Dark Pulse 88.2 -> 90.4%,
+  // Earthquake 97.6 -> 99.2%, Blizzard 95.3 -> 94.3%, Hex 97.6 -> 98%, and
+  // Play Rough starts at 97%. Gengar keeps his kit: type, ATK, moves, ability,
+  // item and art; only his aim moves (88.2% -> 90.4%). At 132 battles per foe
+  // the field spreads read 3.7 / 2.3 / 2.8 at seeds 987654 / 20261210 / 424242
+  // (mean 2.9), under the 6.9 gate at both gate seeds; Gengar reads 48.1 / 47.5
+  // / 49.3, Misdreavus 50.7 / 48.7 / 49.2, Mew 49.8 / 48.2 / 48.5, Steelix 47.8
+  // / 48.9 / 48.7, Snorunt 47.5 / 48.4 / 48.9 and Snubbull 49.0 / 48.5 / 48.1.
+  // The batch counted 20,666 burns (80,009 ticks), 9,002 paralysis (9,503
+  // skips), 18,559 sleeps (18,436 skips) and 34,250 ATK stages; crits were
+  // 4.98% in 1,010,994 landed regular attacks. Snubbull vs Machop, Gengar and
+  // Tyranitar 100% (792/792 each), Snubbull vs Steelix and Vulpix 0% (0/792),
+  // Snubbull vs Charmander 0.1% (1/792); Pikachu vs Sandshrew 1.0% (8/792) and
+  // Pikachu vs Squirtle 99.5% (788/792). Pairs over 20 points from even, pooled
+  // both sides: 76 of 120 (existing 15-body pairs 68 of 105, Snubbull 8 of 15),
+  // against 67 of 105 at ?v=85.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -267,7 +302,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.895 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.857 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -292,7 +327,7 @@
         // The status pass lets Water moves burn, and a burn finishes a foe left on
         // 1 HP by Watermageddon at the end of the turn. All aims are retuned for the
         // new effects; Aqua Tail went 98.7% -> 94.5%.
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.823 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.879 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and always leaves
@@ -342,7 +377,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.81 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.837 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -397,7 +432,7 @@
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.967 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.964 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -430,7 +465,7 @@
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.887 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.89 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -459,7 +494,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.881 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.9 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -497,7 +532,7 @@
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.888 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.918 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -556,7 +591,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.915 },
+        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.861 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -586,7 +621,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.899 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.859 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -611,7 +646,7 @@
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.884 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.901 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -636,7 +671,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.853 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.898 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -665,7 +700,8 @@
     // pass adds Mismagius and Ghost, so his aim moves 89.9% -> 88.2%: he reads 48.9 /
     // 48.1 / 48.4 at seeds 987654 / 20261210 / 424242. The basic-form pass swaps
     // Mismagius for Misdreavus and changes no aim, so he still reads 48.9 / 48.1 /
-    // 48.4.
+    // 48.4. The Fairy pass adds Snubbull and Fairy, so his aim moves 88.2% ->
+    // 90.4%: he reads 48.1 / 47.5 / 49.3 at seeds 987654 / 20261210 / 424242.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -679,7 +715,7 @@
       moves: [
         { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Lick', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.882 },
+        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.904 },
         { name: 'Sucker Punch', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -704,7 +740,7 @@
       moves: [
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
         { name: 'Dig', type: 'Ground', power: 35, accuracy: 1 },
-        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.976 },
+        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.992 },
         { name: 'Fury Swipes', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -735,7 +771,7 @@
         { name: 'Ice Shard', type: 'Ice', power: 25, accuracy: 1, priority: 1 },
         { name: 'Headbutt', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Ice Fang', type: 'Ice', power: 35, accuracy: 1 },
-        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.953 }
+        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.943 }
       ]
     },
 
@@ -765,7 +801,35 @@
         { name: 'Shadow Sneak', type: 'Ghost', power: 25, accuracy: 1, priority: 1 },
         { name: 'Swift', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Night Shade', type: 'Ghost', power: 35, accuracy: 1 },
-        { name: 'Hex', type: 'Ghost', power: 50, accuracy: 0.976 }
+        { name: 'Hex', type: 'Ghost', power: 50, accuracy: 0.98 }
+      ]
+    },
+
+    // The first Fairy Pokémon and the basic form of its line (Snubbull evolves to
+    // Granbull later). Fairy is the real answer to Fighting and Darkness, so
+    // Machop, Gengar and Tyranitar take 2x from Snubbull; Fire and Metal resist
+    // Fairy (Charmander, Vulpix, Steelix), Metal hits Fairy for 2x, and Fighting
+    // and Darkness hit Fairy for 0.5x. Poison, Bug and Dragon have no bodies yet,
+    // and 0x immunities stay off, so Dragon on Fairy is neutral. Fairy moves add no
+    // status or stat stage. Intimidate needs an ATK drop at battle start, so
+    // Analytic is the stand-in. The body is the standard 550 HP and ATK 29:
+    // Play Rough 50 makes 60 base (90 neutral STAB) and aim 97% puts Snubbull at
+    // 49.0 / 48.5 / 48.1 across the three seeds.
+    snubbull: {
+      id: 'snubbull',
+      name: 'Snubbull',
+      dex: 209,
+      type: 'Fairy',
+      portraitBg: 'linear-gradient(145deg, #fff0f6, #f4a6c8)',
+      ability: 'analytic',
+      item: 'sitrus',
+      maxHp: 550,
+      attack: 29,
+      moves: [
+        { name: 'Fake Out', type: 'Colorless', power: 25, accuracy: 1, priority: 1 },
+        { name: 'Headbutt', type: 'Colorless', power: 35, accuracy: 1 },
+        { name: 'Fairy Wind', type: 'Fairy', power: 35, accuracy: 1 },
+        { name: 'Play Rough', type: 'Fairy', power: 50, accuracy: 0.97 }
       ]
     }
   };

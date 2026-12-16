@@ -21,7 +21,7 @@
 // seeds used for the balance notes.
 //
 // Set THREE_SEED_JOBS to change how many picks run at once. The default is 4.
-// A full run with 15 bodies takes about 45 minutes on two cores, so start it in
+// A full run with 16 bodies takes about 50 minutes on four workers, so start it in
 // the background and read the log when it ends.
 
 const { spawn } = require('child_process');
