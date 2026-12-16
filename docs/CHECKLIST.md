@@ -1,7 +1,7 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=88`,
+removed in December 2026; the full history is in git. The live build is `?v=89`,
 with status and stat stages, critical hits, STAB, the real type chart (now with
 Ground, Sandshrew, Ice, Snorunt, Ghost, Misdreavus, Fairy and Snubbull), offline play
 and an Install button.
@@ -21,7 +21,7 @@ docs/                 this file, IDEAS.md and reference tables
 screenshots/          check images, not part of the game, ignored by git
 ```
 
-## Live build (`?v=88`)
+## Live build (`?v=89`)
 
 - 16 Pokémon. One foe is picked at random from the other 15. Gengar's kit stays as it
   is: type, ATK, moves, ability, item, art. His aim is the tuning lever. New bodies
@@ -78,7 +78,7 @@ screenshots/          check images, not part of the game, ignored by git
   `paras`, `paraSkips`, `sleeps`, `sleepSkips` and `stages`.
 - App and offline: `sw.js` saves this build's page, styles, scripts, icons and
   sprites (47 files, 34 of them sprite cuts) in a cache named after the `?v=` number
-  (88). It fetches the page from
+  (89). It fetches the page from
   the network first when online, and deletes older caches when a new build takes
   over. The INSTALL APP button in the select header shows only when Chrome fires
   `beforeinstallprompt`; it opens Chrome's install prompt.
@@ -87,110 +87,136 @@ screenshots/          check images, not part of the game, ignored by git
 
 | Body | Type | HP | ATK | Ability | Item | Best move |
 |---|---|---|---|---|---|---|
-| Charmander | Fire | 550 | 29 | Blaze | Sitrus Berry | Flame Burst 50, 87.5% |
+| Charmander | Fire | 550 | 29 | Blaze | Sitrus Berry | Flame Burst 50, 85.7% |
 | Squirtle | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 87.9% |
 | Machop | Fighting | 550 | 30 | Analytic* | Sitrus Berry | Cross Chop 50, 83.7% |
-| Mew | Psychic | 550 | 27 | Analytic* | Sitrus Berry | Psychic 51, 95.7% |
+| Mew | Psychic | 550 | 27 | Analytic* | Sitrus Berry | Psychic 51, 96.4% |
 | Pikachu | Lightning | 550 | 28 | Analytic* | Sitrus Berry | Thunderbolt 50, 89% |
 | Bulbasaur | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 90% |
 | Tyranitar | Darkness | 555 | 30 | Heatproof* | Leftovers | Crunch 49, 91.8% |
-| Steelix | Metal | 590 | 48 | Heatproof* | Leftovers | Iron Tail 52, 86% |
-| Vulpix | Fire | 550 | 29 | Blaze | Sitrus Berry | Fire Spin 50, 87.2% |
+| Steelix | Metal | 590 | 48 | Heatproof* | Leftovers | Iron Tail 52, 86.1% |
+| Vulpix | Fire | 550 | 29 | Blaze | Sitrus Berry | Fire Spin 50, 85.9% |
 | Oddish | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 90.1% |
 | Psyduck | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 89.8% |
 | Gengar | Darkness | 550 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 90.4% |
 | Sandshrew | Ground | 550 | 29 | Analytic* | Sitrus Berry | Earthquake 50, 99.2% |
-| Snorunt | Ice | 550 | 48 | Analytic* | Sitrus Berry | Blizzard 50, 93.1% |
+| Snorunt | Ice | 550 | 48 | Analytic* | Sitrus Berry | Blizzard 50, 94.3% |
 | Misdreavus | Ghost | 550 | 29 | Analytic* | Sitrus Berry | Hex 50, 98% |
 | Snubbull | Fairy | 550 | 29 | Analytic* | Sitrus Berry | Play Rough 50, 97% |
 
 *Stand-in ability. See "Smaller open points".
 
-### Field at three seeds, last shipped pass (`?v=88`)
+### Field at three seeds, last shipped pass (`?v=89`)
 
 132 battles against each foe per seed (1980 per body per seed).
 
 | You pick | 987654 | 20261210 | 424242 |
 |---|---|---|---|
-| Charmander | 48.5 | 50.4 | 48.4 |
-| Squirtle | 48.3 | 48.9 | 48.9 |
-| Machop | 48.1 | 47.8 | 48.5 |
-| Mew | 48.8 | 47.0 | 47.5 |
-| Pikachu | 47.9 | 47.5 | 48.7 |
-| Bulbasaur | 48.3 | 49.6 | 49.0 |
-| Tyranitar | 48.0 | 48.6 | 46.6 |
-| Steelix | 47.8 | 48.8 | 48.6 |
-| Vulpix | 49.0 | 49.4 | 49.3 |
-| Oddish | 47.1 | 47.1 | 48.2 |
-| Psyduck | 49.6 | 48.4 | 48.6 |
-| Gengar | 48.0 | 47.0 | 49.0 |
-| Sandshrew | 49.4 | 48.1 | 48.9 |
-| Snorunt | 46.3 | 46.8 | 47.7 |
-| Misdreavus | 50.7 | 48.8 | 49.1 |
-| Snubbull | 49.3 | 49.0 | 48.6 |
-| Spread | 4.4 | 3.5 | 2.7 |
-| Mean | 48.5 | 48.3 | 48.5 |
+| Charmander | 47.2 | 49.1 | 47.5 |
+| Squirtle | 48.2 | 48.8 | 48.8 |
+| Machop | 48.6 | 48.4 | 48.6 |
+| Mew | 49.8 | 48.2 | 48.5 |
+| Pikachu | 48.1 | 47.6 | 49.0 |
+| Bulbasaur | 48.2 | 49.4 | 48.8 |
+| Tyranitar | 48.3 | 48.8 | 46.5 |
+| Steelix | 47.8 | 48.9 | 48.7 |
+| Vulpix | 48.4 | 48.8 | 48.3 |
+| Oddish | 47.0 | 47.1 | 48.0 |
+| Psyduck | 49.6 | 48.3 | 48.6 |
+| Gengar | 48.1 | 47.5 | 49.3 |
+| Sandshrew | 49.3 | 48.0 | 48.7 |
+| Snorunt | 47.5 | 48.4 | 48.9 |
+| Misdreavus | 50.7 | 48.7 | 49.2 |
+| Snubbull | 49.0 | 48.5 | 48.1 |
+| Spread | 3.7 | 2.3 | 2.8 |
+| Mean | 48.5 | 48.4 | 48.5 |
 
-- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (4.4 and 3.5).
-  Seed 424242 reads 2.7. The three-seed mean spread is 3.5, against 2.9 at
-  `?v=86` and 4.9 at `?v=87`. The field replays the standing batch exactly: 1980
-  battles per body per seed, 990 HEADS starts and 0 bad foe picks.
-- The pass: pair balance, retuned. No HP or ATK value changed; Gengar's kit stays
-  type, ATK 28, HP 550, moves, ability, item and art, and his aim stays 90.4%. The
-  `?v=87` pass moved all 15 other aims and raised the field mean spread to 4.9.
-  This retune returns 10 of those aims to their `?v=86` values and moves five:
-  Flame Burst 85.7% -> 87.5%, Psychic 96.4% -> 95.7%, Iron Tail 86.1% -> 86.0%,
-  Fire Spin 85.9% -> 87.2% and Blizzard 94.3% -> 93.1%. No pair gets wider in the
-  field; 30 pairs get narrower. Two equal-multiplier pairs move under 20 points
-  from even: Vulpix vs Misdreavus 22.0 -> 19.7 and Gengar vs Snorunt 22.2 -> 19.4
-  (pooled both sides over three seeds). Pairs over 20 points from even: 74 of 120,
-  against 76 of 120 at `?v=86` (equal-multiplier pairs 18 of 64, against 20 of 64;
-  over 15: 26, same as `?v=86`; over 40: 55, same as `?v=86`). All 64
-  equal-multiplier pairs sit at 31.1 points or under; one is over 30 (Squirtle
-  18.9% vs Mew 31.1%). The 56 unequal-multiplier (type-locked) pairs do not move
-  with HP, ATK and aim; 55 of them sit over 40 points from even.
-- Aims: Flame Burst 87.5%, Aqua Tail 87.9% (Squirtle) and 89.8% (Psyduck), Cross
-  Chop 83.7%, Psychic 95.7%, Thunderbolt 89%, Razor Leaf 90% (Bulbasaur) and 90.1%
-  (Oddish), Crunch 91.8%, Iron Tail 86%, Fire Spin 87.2%, Dark Pulse 90.4%,
-  Earthquake 99.2%, Blizzard 93.1%, Hex 98%, Play Rough 97%.
-- Effect count over the field: 20,741 burns (0.22 a battle) with 79,972 burn ticks
-  (0.84 a battle), 8,989 paralysis (0.09 a battle) with 9,476 skipped turns (0.10 a
-  battle), 18,542 sleeps (0.20 a battle) with 18,420 skipped turns (0.19 a battle),
-  and 34,254 ATK stages (0.36 a battle) over 95,040 battles. Crits were 50,378 in
-  1,010,985 landed regular attacks (4.98%); per seed 4.93%, 5.03% and 4.99%.
+- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (3.7 and 2.3).
+  Seed 424242 reads 2.8. The three-seed mean spread is 2.9, the same as `?v=86`.
+  All 48 `?v=86` logs read `done: 1980`, `heads: 990`, `badFoe: 0`, and this
+  build's exact replay matches all 48 of them.
+- The pass: aim revert to `?v=86` as `?v=89`. No HP or ATK value changed and no
+  type, move, ability or item changed. Gengar's kit stays type, ATK 28, HP 550,
+  moves, ability, item and art, and his aim stays 90.4%. Every best-move aim now
+  matches the `?v=86` build. The `?v=87` pair pass (mean spread 4.9, 68 of 120
+  pairs over 20) and the `?v=88` retune (mean spread 3.5, 74 of 120) are both
+  withdrawn: `?v=87` widened pairs in the field, and `?v=88` widened four pairs
+  in true odds (below).
+- Pairs over 20 points from even, pooled both sides: 76 of 120, same as `?v=86`
+  (equal-multiplier pairs 20 of 64; over 15: 26; over 40: 55, all type-locked;
+  one equal-multiplier pair is over 30, Squirtle 17.8% vs Mew 32.2%). No pair
+  changed in the field; total deviation 3605.4, same as `?v=86`. The 56
+  unequal-multiplier (type-locked) pairs do not move with HP, ATK and aim.
+- Aims: Flame Burst 85.7%, Aqua Tail 87.9% (Squirtle) and 89.8% (Psyduck), Cross
+  Chop 83.7%, Psychic 96.4%, Thunderbolt 89%, Razor Leaf 90% (Bulbasaur) and 90.1%
+  (Oddish), Crunch 91.8%, Iron Tail 86.1%, Fire Spin 85.9%, Dark Pulse 90.4%,
+  Earthquake 99.2%, Blizzard 94.3%, Hex 98%, Play Rough 97%.
+- Effect count over the field: 20,666 burns (0.22 a battle) with 80,009 burn ticks
+  (0.84 a battle), 9,002 paralysis (0.09 a battle) with 9,503 skipped turns (0.10 a
+  battle), 18,559 sleeps (0.20 a battle) with 18,436 skipped turns (0.19 a battle),
+  and 34,250 ATK stages (0.36 a battle) over 95,040 battles. Crits were 50,367 in
+  1,010,994 landed regular attacks (4.98%); per seed 4.92%, 5.03% and 4.99%.
 - Pairs over three seeds, pooled both sides: Pikachu vs Sandshrew 1.0% (8/792),
   Pikachu vs Squirtle 99.5% (788/792), Snubbull vs Machop, Gengar and Tyranitar 100%
   (792/792 each), Snubbull vs Steelix and Vulpix 0% (0/792), Snubbull vs Charmander
-  0.1% (1/792), Snubbull vs Squirtle 75.0% (594/792), Snubbull vs Snorunt 27.3%
-  (216/792) and Snubbull vs Misdreavus 46.5% (368/792). Pairs over 20 points from
-  even (over 70% or under 30%): 74 of 120, against 76 of 120 at `?v=86`.
+  0.1% (1/792), Snubbull vs Squirtle 75.0% (594/792), Snubbull vs Snorunt 23.5%
+  (186/792) and Snubbull vs Misdreavus 46.5% (368/792). Pairs over 20 points from
+  even (over 70% or under 30%): 76 of 120, same as `?v=86`.
+
+### True odds check, high sample (`?v=88`)
+
+Exact game logic, 50,000 battles per side per pair (200,000 games per pair), seed
+20261210. The four widened pairs were rerun with 100,000 battles per side
+(400,000 games per pair) at seed 424242.
+
+- True odds, `?v=88` against `?v=86`: 26 pairs got narrower (deviation down by more
+  than 0.1 points) and 4 pairs got wider:
+  - Charmander vs Machop 50.39% -> 53.59%, deviation 0.39 -> 3.59 (+3.20; rerun
+    +3.22).
+  - Machop vs Vulpix 49.41% -> 47.17% (Vulpix 50.59% -> 52.83%), deviation
+    0.59 -> 2.83 (+2.24; rerun +2.26).
+  - Machop vs Snorunt 93.75% -> 94.05%, deviation 43.75 -> 44.05 (+0.30; rerun
+    +0.29).
+  - Charmander vs Vulpix 49.39% -> 50.79%, deviation 0.61 -> 0.79 (+0.18; rerun
+    +0.22; the win rate moved 1.40 points across even).
+- Net true odds, `?v=86` -> `?v=88`: total deviation 3591.51 -> 3543.93 (-47.58);
+  pairs over 20 points from even 76 -> 74; equal-multiplier pairs over 20 from 20
+  to 18; equal-multiplier pairs over 15: 25, same; pairs over 40: 55, same. True
+  fixed pairs: Pikachu vs Snorunt 20.5 -> 18.5 and Gengar vs Snorunt 21.8 -> 19.1.
+  Vulpix vs Misdreavus went 22.9 -> 20.9 and stayed over 20, though it passed
+  under 20 in the field sample. Body mean spread 2.55 -> 3.57.
+- The field sample hid these widenings: in the three-seed field `?v=88` widened no
+  pair. Because `?v=88` widens four pairs in true odds, `?v=89` returns every aim
+  to the `?v=86` values; its true odds equal the `?v=86` baseline (total deviation
+  3591.5, body mean spread 2.55, 76 pairs over 20).
 
 ## Balance status
 
-- No open balance step. The three-seed spreads are 4.4 / 3.5 / 2.7 (mean 3.5),
-  under the 6.9 gate at both gate seeds. The `?v=88` retune is the current pair
-  step: it moves 2 equal-multiplier pairs under 20 points from even with no
-  wider pair, where `?v=87` moved 8 pairs at a mean spread of 4.9 and widened
-  pairs. The remaining lopsided pairs need a different lever (below).
+- No open balance step. The three-seed spreads are 3.7 / 2.3 / 2.8 (mean 2.9),
+  under the 6.9 gate at both gate seeds. The `?v=89` build returns to the `?v=86`
+  aims. The `?v=87` and `?v=88` pair passes are withdrawn: `?v=87` raised the mean
+  spread to 4.9 and widened pairs in the field, and `?v=88` moved 2 pairs under 20
+  in the field but widened 4 pairs in true odds. The remaining lopsided pairs
+  need a different lever (below).
 - Read three seeds before calling a 0.3-point change real: one seed carries about
   1.3 points of width here. Use `node tools/three-seed-field.cjs`. One cell carries
   about 4 points of noise at 132 battles per foe.
-- The field is looser to fix pairs. The `?v=88` pair pass (HP, ATK and aim only)
-  moved equal-multiplier pairs over 20 points from even from 20 to 18 of 64 and
-  total pairs over 20 from 76 to 74 of 120, at a mean spread of 3.5 against 2.9
-  at `?v=86`, with no pair wider; 30 pairs get narrower. The `?v=87` pass moved 8
-  pairs under 20 but raised the mean spread to 4.9 and widened pairs, so it was
-  retuned. The other 56 lopsided pairs are unequal-multiplier (type-locked): a 2×
-  STAB hit is 3× neutral (4 hits on the bar) and a 0.5× STAB hit is 0.75× neutral
-  (14 hits), so HP, ATK and aim do not move them; one more hit needs about +110 to
-  +130 HP on the loser or ATK near 140 on the winner for a neutral hit, and more
-  for a resisted one. 55 of the 56 sit over 40 points from even. Evolutions are
-  the next roster lever for pairs.
+- The field is tight, but the type pairs are steep on this bar: 2× with STAB is 3×
+  neutral, and 0.5× with STAB is 0.75× neutral. Aim and stat tuning balance the
+  average; they do not even the pairs. Pairs over 20 points from even, pooled both
+  sides: 76 of 120 (equal-multiplier 20 of 64; over 40: 55, all type-locked). The
+  `?v=87` and `?v=88` passes showed the limit of aim tuning: `?v=87` fixed 8 pairs
+  in the field but raised the mean spread to 4.9 and widened pairs, and `?v=88`
+  widened 4 pairs in true odds despite a clean field. The 56 unequal-multiplier
+  (type-locked) pairs do not move with HP, ATK and aim; one more hit needs about
+  +110 to +130 HP on the loser or ATK near 140 on the winner for a neutral hit,
+  and more for a resisted one. 55 of the 56 sit over 40 points from even.
+  Evolutions are the next roster lever for pairs.
 - Status and stat stages are not luck-neutral: the type effects and the ATK stages
   shift bodies by type, so all aims are retuned to keep the average near the middle.
-  Fairy adds another type with no status effect. Snorunt is the low body on the
-  three-seed mean (46.9) and Misdreavus the high one (49.5); body means sit inside
-  46.9 to 49.5, and single cells inside 46.3 to 50.7 across the three seeds.
+  Fairy adds another type with no status effect. Oddish is the low body on the
+  three-seed mean (47.4) and Misdreavus the high one (49.5); body means sit inside
+  47.4 to 49.5, and single cells inside 46.5 to 50.7 across the three seeds.
 - Critical hits are luck, not a balance lever: spreads went from 4.8 / 5.2 / 4.0
   (mean 4.7) to 4.9 / 4.7 / 5.3 (mean 5.0), and pairs over 20 points from even from
   38 to 36 of 66.
@@ -273,6 +299,14 @@ passive number (item, defence) can go early if a body needs a lever now.
       against 20 of 64. Vulpix vs Misdreavus 22.0 -> 19.7 and Gengar vs Snorunt
       22.2 -> 19.4 move under 20. It replaces the `?v=87` pass (68 of 120,
       mean spread 4.9).
+- [x] Lopsided pairs, revert to `?v=86` aims. Shipped `?v=89`: the high-sample
+      true-odds check found that the `?v=88` aims widen four pairs in true odds
+      (Charmander vs Machop +3.2, Machop vs Vulpix +2.2, Machop vs Snorunt +0.3,
+      Charmander vs Vulpix +0.2 points from even). `?v=89` returns every best-move
+      aim to the `?v=86` values; no HP, ATK, type or move changes; Gengar's kit
+      unchanged (aim 90.4%). Field and true odds match `?v=86`: spreads 3.7 / 2.3
+      / 2.8 (mean 2.9), both gate seeds under 6.9; 76 of 120 pairs over 20 points
+      from even (equal-multiplier 20 of 64).
 
 Other levers, no fixed order:
 
@@ -377,6 +411,17 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
 
 ## Recently shipped
 
+- `?v=89`: Aim revert to `?v=86`. A high-sample true-odds check of `?v=88` found
+  four pairs wider in true odds (Charmander vs Machop +3.2, Machop vs Vulpix
+  +2.2, Machop vs Snorunt +0.3, Charmander vs Vulpix +0.2 points from even), so
+  every best-move aim returns to the `?v=86` values: Flame Burst 85.7%, Aqua Tail
+  87.9% (Squirtle) and 89.8% (Psyduck), Cross Chop 83.7%, Psychic 96.4%,
+  Thunderbolt 89%, Razor Leaf 90% (Bulbasaur) and 90.1% (Oddish), Crunch 91.8%,
+  Iron Tail 86.1%, Fire Spin 85.9%, Dark Pulse 90.4%, Earthquake 99.2%, Blizzard
+  94.3%, Hex 98%, Play Rough 97%. No HP or ATK value changed; Gengar's kit
+  unchanged (aim 90.4%). Field 3.7 / 2.3 / 2.8 (mean 2.9), both gate seeds under
+  6.9; 76 of 120 pairs over 20 points from even (equal-multiplier 20 of 64),
+  same as `?v=86`. `sw.js` cache has 47 files (34 sprite cuts).
 - `?v=88`: Pair balance, tighter retune of `?v=87` with aim only. No HP or ATK
   value changed; the 10 other aims return to `?v=86` values and five move: Flame
   Burst 87.5%, Psychic 95.7%, Iron Tail 86%, Fire Spin 87.2%, Blizzard 93.1%.

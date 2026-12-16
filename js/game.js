@@ -2,7 +2,7 @@
 
 (function () {
   // Build version, taken from this script's own ?v= query in index.html
-  // (for example js/game.js?v=88). The service worker and every sprite URL use
+  // (for example js/game.js?v=89). The service worker and every sprite URL use
   // the same number, so saved files always match the page.
   const BUILD_VERSION = (function () {
     const el = document.currentScript || document.querySelector('script[src*="js/game.js"]');
@@ -325,6 +325,23 @@
   // of them sit over 40 points from even. The batch counted 20,741 burns (79,972
   // ticks), 8,989 paralysis (9,476 skips), 18,542 sleeps (18,420 skips) and
   // 34,254 ATK stages; crits were 4.98% in 1,010,985 landed regular attacks.
+  // PAIR PASS REVERT, December 2026: a high-sample true-odds check of the ?v=88
+  // aims (exact game logic, 50,000 battles per side per pair, 200,000 games per
+  // pair) found four pairs wider than ?v=86: Charmander vs Machop 50.4 -> 53.6%
+  // (dev 0.4 -> 3.6), Machop vs Vulpix 49.4 -> 47.2% (dev 0.6 -> 2.8), Machop vs
+  // Snorunt 93.75 -> 94.05% (dev 43.75 -> 44.05) and Charmander vs Vulpix 49.4 ->
+  // 50.8% (dev 0.6 -> 0.8). A second seed at 100,000 battles per side confirmed
+  // them (+3.22, +2.26, +0.29, +0.22). The ?v=88 field sample hid these widenings.
+  // ?v=89 returns every best-move aim to the ?v=86 values: Flame Burst 85.7%,
+  // Aqua Tail 87.9% (Squirtle) and 89.8% (Psyduck), Cross Chop 83.7%, Psychic
+  // 96.4%, Thunderbolt 89%, Razor Leaf 90% (Bulbasaur) and 90.1% (Oddish), Crunch
+  // 91.8%, Iron Tail 86.1%, Fire Spin 85.9%, Dark Pulse 90.4%, Earthquake 99.2%,
+  // Blizzard 94.3%, Hex 98%, Play Rough 97%. No HP or ATK value changes; Gengar's
+  // kit stays type, ATK 28, HP 550, moves, ability, item, art, and his aim stays
+  // 90.4%. The field and true odds match ?v=86: spreads 3.7 / 2.3 / 2.8 (mean
+  // 2.9), pairs over 20 points from even 76 of 120 (equal-multiplier pairs 20 of
+  // 64), total deviation 3605.4; true-odds total deviation 3591.5 and body mean
+  // spread 2.55.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -349,7 +366,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.875 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.857 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -479,7 +496,7 @@
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.957 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.964 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -638,7 +655,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.86 },
+        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.861 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -668,7 +685,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.872 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.859 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -820,7 +837,7 @@
         { name: 'Ice Shard', type: 'Ice', power: 25, accuracy: 1, priority: 1 },
         { name: 'Headbutt', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Ice Fang', type: 'Ice', power: 35, accuracy: 1 },
-        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.931 }
+        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.943 }
       ]
     },
 

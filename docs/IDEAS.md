@@ -79,6 +79,10 @@ How to read an entry: **What** it is, **Why** it helps, **Needs** what must exis
   ATK and aim only: 8 of the 20 equal-multiplier pairs over 20 points from even moved
   under 20, and the total fell from 76 to 68 of 120, but the field mean spread rose
   from 2.9 to 4.9 and pairs widened. Retuned at `?v=88` to a tighter pass: 2 pairs
-  move under 20 (Vulpix vs Misdreavus, Gengar vs Snorunt), the total is 74 of 120,
-  the mean spread is 3.5, and no pair is wider than `?v=86`. The 56 type-locked
-  pairs do not move with these levers and need evolutions or kits.
+  moved under 20 (Vulpix vs Misdreavus, Gengar vs Snorunt), the total was 74 of 120,
+  the mean spread was 3.5, and no pair was wider than `?v=86` in the field. A
+  high-sample true-odds check then showed `?v=88` widens four pairs in true odds
+  (Charmander vs Machop +3.2, Machop vs Vulpix +2.2, Machop vs Snorunt +0.3,
+  Charmander vs Vulpix +0.2 points from even), so `?v=89` returns every aim to the
+  `?v=86` values. The 56 type-locked pairs do not move with these levers and need
+  evolutions or kits.
