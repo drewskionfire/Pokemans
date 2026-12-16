@@ -2,7 +2,7 @@
 
 (function () {
   // Build version, taken from this script's own ?v= query in index.html
-  // (for example js/game.js?v=87). The service worker and every sprite URL use
+  // (for example js/game.js?v=88). The service worker and every sprite URL use
   // the same number, so saved files always match the page.
   const BUILD_VERSION = (function () {
     const el = document.currentScript || document.querySelector('script[src*="js/game.js"]');
@@ -306,6 +306,25 @@
   // burns (79,879 ticks), 8,921 paralysis (9,354 skips), 18,524 sleeps (18,398
   // skips) and 34,331 ATK stages; crits were 4.99% in 1,011,403 landed regular
   // attacks. All 48 logs read done 1980, heads 990, badFoe 0.
+  // PAIR PASS RETUNE, December 2026: the ?v=87 pass raised the field mean
+  // spread to 4.9 and widened pairs. This retune starts from the ?v=86 aims and
+  // moves five best-move aims only: Flame Burst 85.7 -> 87.5%, Psychic 96.4 ->
+  // 95.7%, Iron Tail 86.1 -> 86.0%, Fire Spin 85.9 -> 87.2% and Blizzard 94.3 ->
+  // 93.1%. No HP or ATK value changes; Gengar's kit stays type, ATK 28, HP 550,
+  // moves, ability, item and art, and his aim stays 90.4%. Field spreads read
+  // 4.4 / 3.5 / 2.7 at seeds 987654 / 20261210 / 424242 (mean 3.5), under the
+  // 6.9 gate at both gate seeds; Gengar reads 48.0 / 47.0 / 49.0 (mean 48.0). No
+  // pair gets wider in the field: 30 pairs get narrower and two equal-multiplier
+  // pairs move under 20 points from even, Vulpix vs Misdreavus 22.0 -> 19.7 and
+  // Gengar vs Snorunt 22.2 -> 19.4 (pooled both sides over three seeds). Pairs
+  // over 20 points from even: 74 of 120, against 76 of 120 at ?v=86 (equal-
+  // multiplier pairs 18 of 64, against 20 of 64; over 15: 26, same as ?v=86;
+  // over 40: 55, same as ?v=86). All 64 equal-multiplier pairs sit at 31.1
+  // points or under; one is over 30 (Squirtle 18.9% vs Mew 31.1%). The 56
+  // unequal-multiplier (type-locked) pairs do not move with HP, ATK and aim; 55
+  // of them sit over 40 points from even. The batch counted 20,741 burns (79,972
+  // ticks), 8,989 paralysis (9,476 skips), 18,542 sleeps (18,420 skips) and
+  // 34,254 ATK stages; crits were 4.98% in 1,010,985 landed regular attacks.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -330,7 +349,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.881 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.875 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -355,7 +374,7 @@
         // The status pass lets Water moves burn, and a burn finishes a foe left on
         // 1 HP by Watermageddon at the end of the turn. All aims are retuned for the
         // new effects; Aqua Tail went 98.7% -> 94.5%.
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.883 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.879 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and always leaves
@@ -405,7 +424,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.86 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.837 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -460,7 +479,7 @@
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.963 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.957 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -493,7 +512,7 @@
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.895 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.89 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -522,7 +541,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.897 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.9 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -560,7 +579,7 @@
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.91 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.918 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -619,7 +638,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.831 },
+        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.86 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -649,7 +668,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.888 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.872 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -674,7 +693,7 @@
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.904 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.901 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -699,7 +718,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.916 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.898 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -770,7 +789,7 @@
       moves: [
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
         { name: 'Dig', type: 'Ground', power: 35, accuracy: 1 },
-        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.981 },
+        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.992 },
         { name: 'Fury Swipes', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -801,7 +820,7 @@
         { name: 'Ice Shard', type: 'Ice', power: 25, accuracy: 1, priority: 1 },
         { name: 'Headbutt', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Ice Fang', type: 'Ice', power: 35, accuracy: 1 },
-        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.93 }
+        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.931 }
       ]
     },
 
@@ -831,7 +850,7 @@
         { name: 'Shadow Sneak', type: 'Ghost', power: 25, accuracy: 1, priority: 1 },
         { name: 'Swift', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Night Shade', type: 'Ghost', power: 35, accuracy: 1 },
-        { name: 'Hex', type: 'Ghost', power: 50, accuracy: 0.977 }
+        { name: 'Hex', type: 'Ghost', power: 50, accuracy: 0.98 }
       ]
     },
 
@@ -859,7 +878,7 @@
         { name: 'Fake Out', type: 'Colorless', power: 25, accuracy: 1, priority: 1 },
         { name: 'Headbutt', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Fairy Wind', type: 'Fairy', power: 35, accuracy: 1 },
-        { name: 'Play Rough', type: 'Fairy', power: 50, accuracy: 0.979 }
+        { name: 'Play Rough', type: 'Fairy', power: 50, accuracy: 0.97 }
       ]
     }
   };
