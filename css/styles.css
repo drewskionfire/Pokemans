@@ -1254,6 +1254,12 @@ text of the ability and the held item stays in the card's label. */
   border-color: rgba(217, 160, 102, 0.5);
 }
 
+.type-ice {
+  background: rgba(103, 232, 249, 0.2);
+  color: #a5f3fc;
+  border-color: rgba(103, 232, 249, 0.5);
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   *,

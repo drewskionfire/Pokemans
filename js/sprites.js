@@ -491,7 +491,34 @@ window.POCKET_ART = {
       <ellipse cx="25" cy="63" rx="7" ry="8.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
       <ellipse cx="75" cy="63" rx="7" ry="8.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
       <circle cx="50" cy="33" r="21" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
-      <path d="M 35 22 Q 42 27 49 23 M 51 23 Q 58 27 65 22 M 41 14 Q 50 19 59 14" fill="none" stroke="#c4952c" stroke-width="2.2" stroke-linecap="round"/>`
+      <path d="M 35 22 Q 42 27 49 23 M 51 23 Q 58 27 65 22 M 41 14 Q 50 19 59 14" fill="none" stroke="#c4952c" stroke-width="2.2" stroke-linecap="round"/>`,
+
+  // Glalie, front view: a dark ice-ball body, two horns, a pale mask and blue eyes.
+  glalieFront: `
+      <path d="M 33 30 L 20 5 L 43 19 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 67 30 L 80 5 L 57 19 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="50" cy="56" r="32" fill="#3a4758" stroke="#1e293b" stroke-width="3"/>
+      <path d="M 24 44 Q 31 31 44 27 M 70 42 Q 65 31 55 27" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 50 24 Q 63 25 71 38 L 78 58 Q 74 78 50 87 Q 26 78 22 58 L 29 38 Q 37 25 50 24 Z" fill="#eef7fc" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 28 48 Q 38 40 48 45 L 46 61 Q 35 63 28 55 Z" fill="#1f2937"/>
+      <path d="M 72 48 Q 62 40 52 45 L 54 61 Q 65 63 72 55 Z" fill="#1f2937"/>
+      <ellipse cx="39" cy="51" rx="5.5" ry="6.5" fill="#38bdf8"/>
+      <ellipse cx="61" cy="51" rx="5.5" ry="6.5" fill="#38bdf8"/>
+      <circle cx="37.5" cy="49" r="1.8" fill="#ffffff"/>
+      <circle cx="59.5" cy="49" r="1.8" fill="#ffffff"/>
+      <path d="M 31 67 Q 50 76 69 67 Q 64 84 50 84 Q 36 84 31 67 Z" fill="#1f2937"/>
+      <path d="M 36 69 L 40 75 L 44 70 L 50 76 L 56 70 L 60 75 L 64 69" fill="none" stroke="#eef7fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 42 79 Q 50 82 58 79" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>`,
+
+  // Glalie, back view: the dark sphere, horns and icy ridges down the back.
+  glalieBack: `
+      <path d="M 33 30 L 20 5 L 43 19 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 67 30 L 80 5 L 57 19 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="50" cy="56" r="32" fill="#3a4758" stroke="#1e293b" stroke-width="3"/>
+      <path d="M 34 36 L 50 24 L 66 36 L 60 58 L 40 58 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 36 64 L 50 54 L 64 64 L 58 78 L 42 78 Z" fill="#334155" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 50 28 L 50 54 M 50 60 L 50 80" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 28 44 Q 25 56 29 68 M 72 44 Q 75 56 71 68" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>`
 };
 
 // The foe faces the player, so its Mega Blastoise needs a front view. It follows the
@@ -584,5 +611,7 @@ window.POCKET_ART_BOX = {
   gengarBack: '4.95 5.70 90.10 90.10',
   sandshrewFront: '7.30 1.50 93.70 93.70',
   sandshrewBack: '0.25 1.50 91.50 91.50',
+  glalieFront: '6.00 2.50 88.00 88.00',
+  glalieBack: '6.00 2.50 88.00 88.00',
   megaBlastoiseFront: '-1.10 -1.39 104.20 104.20',
 };

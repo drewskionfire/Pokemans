@@ -1,9 +1,9 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=82`,
+removed in December 2026; the full history is in git. The live build is `?v=83`,
 with status and stat stages, critical hits, STAB, the real type chart (now with
-Ground and Sandshrew), offline play and an Install button.
+Ground, Sandshrew, Ice and Glalie), offline play and an Install button.
 
 ## Files
 
@@ -20,22 +20,26 @@ docs/                 this file, IDEAS.md and reference tables
 screenshots/          check images, not part of the game, ignored by git
 ```
 
-## Live build (`?v=82`)
+## Live build (`?v=83`)
 
-- 13 Pokémon. One foe is picked at random from the other 12. Gengar's kit stays as it
+- 14 Pokémon. One foe is picked at random from the other 13. Gengar's kit stays as it
   is: type, ATK, moves, ability, item, art. His aim is the tuning lever.
 - Ten-hit bar values stay: HP 550 with Sitrus Berry, 555 with Leftovers, except
   Steelix at 590 with Leftovers (555 -> 590 in `?v=82`, still a 7-hit body at 90
-  neutral STAB DMG). Best moves are 60 base DMG before multipliers. STAB is ×1.5,
-  so a neutral same-type hit is 90 DMG: 7 hits, 4 hits at ×2 and 14 at ×0.5, item
-  counted.
+  neutral STAB DMG). Most best moves are 60 base DMG before multipliers; Steelix's
+  Iron Tail is 69 and Glalie's Blizzard is 67 because both carry ATK 48. STAB is
+  ×1.5, so a neutral same-type hit at 60 base is 90 DMG: 7 hits, 4 hits at ×2 and
+  14 at ×0.5, item counted.
 - Real Gen 6+ type chart replaces the old chain, the flat +5 weakness bonus and the
   -10 Metal cut: ×2 weakness, ×0.5 resistance, ×1.5 same-type bonus (STAB). Full
   chart in `docs/reference/pokemondb-types.md`; our names are Colorless = Normal,
   Lightning = Electric, Darkness = Dark, Metal = Steel. Ground joined the chart in
   `?v=82`: ×2 on Fire, Lightning and Metal, ×0.5 on Grass, and Water and Grass hit
-  Ground for ×2. 0× immunities are off for now, so Psychic on Darkness and
-  Lightning on Ground are neutral (the batch still clicks the strongest move).
+  Ground for ×2. Ice joined in `?v=83`: ×2 on Grass and Ground, ×0.5 on Fire,
+  Water, Ice and Metal; Fire, Fighting and Metal hit Ice for ×2, and Ice resists
+  Ice for ×0.5. Flying and Dragon wait for a body of those types. 0× immunities
+  are off for now, so Psychic on Darkness and Lightning on Ground are neutral (the
+  batch still clicks the strongest move).
 - One ability and one held item per body. Ability numbers stay flat after the
   multipliers: Blaze, Torrent and Overgrow add 10 to their own type under 30% HP;
   Heatproof takes 10 off Fire; Analytic adds 4 when moving second; Flash Fire is in
@@ -51,8 +55,8 @@ screenshots/          check images, not part of the game, ignored by git
   Water moves can burn (12%): 5 DMG at the end of each turn. Lightning and Metal
   moves can paralyze (10%): 25% chance to skip its move each turn. Grass, Psychic
   and Darkness moves can put the foe to sleep (6%): it skips its next turn.
-  Fighting and Colorless moves add one ATK stage (+10%, up to +30%). Ground moves
-  add no status or stage. One status at a time: a new status does not replace an
+  Fighting and Colorless moves add one ATK stage (+10%, up to +30%). Ground and
+  Ice moves add no status or stage. One status at a time: a new status does not replace an
   old one. Burn and paralysis last until
   the battle ends; sleep wakes after one skipped turn. Like crits, the roll comes
   after the accuracy check, so misses and Squirtle's special never add an effect.
@@ -64,8 +68,8 @@ screenshots/          check images, not part of the game, ignored by git
   regular `attacks` (specials excluded), and the status lines `burns`, `burnTicks`,
   `paras`, `paraSkips`, `sleeps`, `sleepSkips` and `stages`.
 - App and offline: `sw.js` saves this build's page, styles, scripts, icons and
-  sprites (41 files, 28 of them sprite cuts) in a cache named after the `?v=` number
-  (82). It fetches the page from
+  sprites (43 files, 30 of them sprite cuts) in a cache named after the `?v=` number
+  (83). It fetches the page from
   the network first when online, and deletes older caches when a new build takes
   over. The INSTALL APP button in the select header shows only when Chrome fires
   `beforeinstallprompt`; it opens Chrome's install prompt.
@@ -74,93 +78,97 @@ screenshots/          check images, not part of the game, ignored by git
 
 | Body | Type | HP | ATK | Ability | Item | Best move |
 |---|---|---|---|---|---|---|
-| Charmander | Fire | 550 | 29 | Blaze | Sitrus Berry | Flame Burst 50, 92.3% |
-| Squirtle | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 85.7% |
-| Machop | Fighting | 550 | 30 | Analytic* | Sitrus Berry | Cross Chop 50, 80.8% |
-| Mew | Psychic | 550 | 27 | Analytic* | Sitrus Berry | Psychic 51, 91.6% |
-| Pikachu | Lightning | 550 | 28 | Analytic* | Sitrus Berry | Thunderbolt 50, 86.2% |
-| Bulbasaur | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 80.2% |
-| Tyranitar | Darkness | 555 | 30 | Heatproof* | Leftovers | Crunch 49, 89.2% |
-| Steelix | Metal | 590 | 48 | Heatproof* | Leftovers | Iron Tail 52, 100% |
-| Vulpix | Fire | 550 | 29 | Blaze | Sitrus Berry | Fire Spin 50, 92.3% |
-| Oddish | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 79.4% |
-| Psyduck | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 87.9% |
-| Gengar | Darkness | 550 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 88.1% |
-| Sandshrew | Ground | 550 | 29 | Analytic* | Sitrus Berry | Earthquake 50, 91.4% |
+| Charmander | Fire | 550 | 29 | Blaze | Sitrus Berry | Flame Burst 50, 88% |
+| Squirtle | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 78.9% |
+| Machop | Fighting | 550 | 30 | Analytic* | Sitrus Berry | Cross Chop 50, 77.6% |
+| Mew | Psychic | 550 | 27 | Analytic* | Sitrus Berry | Psychic 51, 92.1% |
+| Pikachu | Lightning | 550 | 28 | Analytic* | Sitrus Berry | Thunderbolt 50, 88% |
+| Bulbasaur | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 84.8% |
+| Tyranitar | Darkness | 555 | 30 | Heatproof* | Leftovers | Crunch 49, 90.8% |
+| Steelix | Metal | 590 | 48 | Heatproof* | Leftovers | Iron Tail 52, 97.3% |
+| Vulpix | Fire | 550 | 29 | Blaze | Sitrus Berry | Fire Spin 50, 87.5% |
+| Oddish | Grass | 550 | 28 | Overgrow | Sitrus Berry | Razor Leaf 50, 85.1% |
+| Psyduck | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 79.9% |
+| Gengar | Darkness | 550 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 89.9% |
+| Sandshrew | Ground | 550 | 29 | Analytic* | Sitrus Berry | Earthquake 50, 96.4% |
+| Glalie | Ice | 550 | 48 | Analytic* | Sitrus Berry | Blizzard 50, 99% |
 
 *Stand-in ability. See "Smaller open points".
 
-### Field at three seeds, last shipped pass (`?v=82`)
+### Field at three seeds, last shipped pass (`?v=83`)
 
-132 battles against each foe per seed (1584 per body per seed).
+132 battles against each foe per seed (1716 per body per seed).
 
 | You pick | 987654 | 20261210 | 424242 |
 |---|---|---|---|
-| Charmander | 49.2 | 49.1 | 48.8 |
-| Squirtle | 49.4 | 50.1 | 49.9 |
-| Machop | 50.0 | 49.5 | 49.7 |
-| Mew | 49.4 | 50.1 | 47.2 |
-| Pikachu | 48.9 | 48.5 | 50.4 |
-| Bulbasaur | 49.8 | 48.7 | 49.2 |
-| Tyranitar | 49.7 | 48.9 | 50.6 |
-| Steelix | 44.0 | 45.3 | 45.0 |
-| Vulpix | 48.1 | 48.7 | 48.2 |
-| Oddish | 47.9 | 46.1 | 46.5 |
-| Psyduck | 47.8 | 49.1 | 48.3 |
-| Gengar | 48.2 | 46.1 | 45.4 |
-| Sandshrew | 48.8 | 48.2 | 49.0 |
-| Spread | 6.0 | 4.8 | 5.6 |
-| Mean | 48.6 | 48.3 | 48.3 |
+| Charmander | 50.9 | 48.5 | 49.2 |
+| Squirtle | 48.2 | 48.0 | 49.1 |
+| Machop | 47.3 | 48.5 | 47.7 |
+| Mew | 47.0 | 47.4 | 48.3 |
+| Pikachu | 49.9 | 48.9 | 49.1 |
+| Bulbasaur | 47.4 | 47.1 | 47.8 |
+| Tyranitar | 47.7 | 47.6 | 49.3 |
+| Steelix | 48.0 | 49.1 | 49.2 |
+| Vulpix | 48.6 | 50.5 | 49.1 |
+| Oddish | 48.0 | 48.5 | 48.0 |
+| Psyduck | 48.1 | 46.7 | 46.7 |
+| Gengar | 48.6 | 49.9 | 47.8 |
+| Sandshrew | 47.4 | 49.4 | 49.0 |
+| Glalie | 48.8 | 49.5 | 49.0 |
+| Spread | 3.9 | 3.8 | 2.6 |
+| Mean | 48.3 | 48.5 | 48.5 |
 
-- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (6.0 and 4.8).
-  Seed 424242 reads 5.6. The three-seed mean spread is 5.5, against 5.2 at `?v=78`.
-  All 39 logs read `done: 1584`, `heads: 792`, `badFoe: 0`.
-- The pass: the Ground type and Sandshrew (#27), the first of the missing types.
-  Ground moves hit Fire, Lightning and Metal for ×2 and Grass for ×0.5; Water and
-  Grass hit Ground for ×2. Lightning on Ground stays ×1 while 0× immunities stay
-  off. Ground moves add no status or stat stage. Pikachu gets his first real
-  weakness: his card label and battle HUD list Weak: Ground ×2. Sandshrew has 550
-  HP, ATK 29, Analytic* (stand-in for Sand Veil), Sitrus Berry, and Earthquake 50
-  at 91.4%. Gengar's kit stays type, ATK, moves, ability, item and art, with bar
-  550 and Dark Pulse 88.1% (90.5% at `?v=78`). He reads 48.2 / 46.1 / 45.4 (mean
-  46.6), against 49.5 / 48.5 / 48.6 (mean 48.9) at `?v=78`.
-- Steelix HP 555 -> 590 with Leftovers (still a 7-hit body at 90 neutral STAB DMG).
-  Ground gives him a sixth hard foe (Sandshrew; Ground hits Metal for ×2), on top of
-  Charmander and Vulpix (Fire ×2), Squirtle and Psyduck (Water resists Iron Tail)
-  and Machop (Fighting ×2). Iron Tail is already at 100%. He reads 44.0 / 45.3 /
-  45.0 (mean 44.8), against 44.8 / 44.6 / 45.2 (mean 44.9) at `?v=78`.
-- All aims are retuned for the new bodies and pairs: Flame Burst 87.8% -> 92.3%,
-  Aqua Tail 94.5% -> 85.7% (Squirtle) and 96% -> 87.9% (Psyduck), Cross Chop 82% ->
-  80.8%, Psychic 95% -> 91.6%, Thunderbolt 83.5% -> 86.2%, Razor Leaf 88.8% -> 80.2%
-  (Bulbasaur) and 89.5% -> 79.4% (Oddish), Crunch 91.5% -> 89.2%, Fire Spin 87.5% ->
-  92.3%, Dark Pulse 90.5% -> 88.1%. Steelix Iron Tail stays 100%.
-- Effect count over the field: 16,656 burns (0.27 a battle) with 64,904 burn ticks
-  (1.05 a battle), 7,800 paralysis (0.13 a battle) with 8,500 skipped turns (0.14 a
-  battle), 14,826 sleeps (0.24 a battle) with 14,723 skipped turns (0.24 a battle),
-  and 27,429 ATK stages (0.44 a battle). Crits were 32,999 in 665,961 landed regular
-  attacks (4.96%); per seed 4.93%, 5.05% and 4.88%.
-- Pikachu vs Sandshrew, pooled over three seeds: 2.4% (19/792). Pikachu vs Squirtle:
-  99.4% (787/792), against 98.1% at `?v=78`. Pairs over 20 points from even (pooled
-  both sides: over 70% or under 30%): 43 of 78, against 37 of 66 at `?v=78`.
+- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (3.9 and 3.8).
+  Seed 424242 reads 2.6. The three-seed mean spread is 3.4, against 5.5 at `?v=82`.
+  All 42 logs read `done: 1716`, `heads: 858`, `badFoe: 0`.
+- The pass: the Ice type and Glalie (#362), the second of the missing types. Ice
+  moves hit Grass and Ground for ×2 and Fire, Water, Ice and Metal for ×0.5; Fire,
+  Fighting and Metal hit Ice for ×2, and Ice resists Ice for ×0.5. Flying and Dragon
+  wait for a body of those types. Ice moves add no status or stat stage. Glalie has
+  550 HP, ATK 48, Analytic* (stand-in for Inner Focus), Sitrus Berry, and Blizzard 50
+  at 99%. ATK 48 matches Steelix: at ATK 29 pure Ice read about 42% even near 100%
+  aim, because four types resist Ice and three hit Ice for ×2. Gengar's kit stays
+  type, ATK, moves, ability, item and art, with bar 550 and Dark Pulse 88.1% ->
+  89.9%. He reads 48.6 / 49.9 / 47.8 (mean 48.8), against 48.2 / 46.1 / 45.4 (mean
+  46.6) at `?v=82`.
+- Steelix gains an easy foe in Glalie (Iron Tail is ×2 on Ice, and Ice is resisted
+  by Metal), so Iron Tail has room: aim 100% -> 97.3%, HP stays 590. He reads 48.0 /
+  49.1 / 49.2 (mean 48.8), against 44.0 / 45.3 / 45.0 (mean 44.8) at `?v=82`.
+- All aims are retuned for the new bodies and pairs: Flame Burst 92.3% -> 88%, Aqua
+  Tail 85.7% -> 78.9% (Squirtle) and 87.9% -> 79.9% (Psyduck), Cross Chop 80.8% ->
+  77.6%, Psychic 91.6% -> 92.1%, Thunderbolt 86.2% -> 88%, Razor Leaf 80.2% -> 84.8%
+  (Bulbasaur) and 79.4% -> 85.1% (Oddish), Crunch 89.2% -> 90.8%, Iron Tail 100% ->
+  97.3%, Fire Spin 92.3% -> 87.5%, Dark Pulse 88.1% -> 89.9%, Earthquake 91.4% ->
+  96.4%. Glalie Blizzard starts at 99%.
+- Effect count over the field: 17,521 burns (0.24 a battle) with 69,676 burn ticks
+  (0.97 a battle), 8,038 paralysis (0.11 a battle) with 8,719 skipped turns (0.12 a
+  battle), 16,015 sleeps (0.22 a battle) with 15,915 skipped turns (0.22 a battle),
+  and 29,570 ATK stages (0.41 a battle). Crits were 37,767 in 760,192 landed regular
+  attacks (4.97%); per seed 4.97%, 4.97% and 4.97%.
+- Pairs over three seeds, pooled both sides: Pikachu vs Sandshrew 1.4% (11/792),
+  Pikachu vs Squirtle 99.7% (790/792), Charmander vs Glalie 100% (792/792) and
+  Bulbasaur vs Glalie 0.3% (2/792). Pairs over 20 points from even (over 70% or
+  under 30%): 64 of 91, against 43 of 78 at `?v=82`. For the existing 13 bodies it
+  is 51 of 78, and all 13 Glalie pairs are over 20 points.
 
 ## Balance status
 
-- No open balance step. The three-seed spreads are 6.0 / 4.8 / 5.6 (mean 5.5),
+- No open balance step. The three-seed spreads are 3.9 / 3.8 / 2.6 (mean 3.4),
   under the 6.9 gate at both gate seeds.
 - Read three seeds before calling a 0.3-point change real: one seed carries about
   1.3 points of width here. Use `node tools/three-seed-field.cjs`. One cell carries
   about 4 points of noise at 132 battles per foe.
 - The field is tight, but the type pairs are steep on this bar: 2× with STAB is 3×
   neutral, and 0.5× with STAB is 0.75× neutral. Aim and stat tuning balance the
-  average; they do not even the pairs. Ground gives Pikachu his real weakness (2.4%
-  pooled against Sandshrew) and brings steep pairs of its own. Pairs over 20 points
-  from even, pooled both sides: 43 of 78, against 37 of 66 at `?v=78`. The next
-  missing types (Ice, Ghost, Fairy) are the next lever on pairs.
+  average; they do not even the pairs. Pairs over 20 points from even, pooled both
+  sides: 64 of 91, against 43 of 78 at `?v=82` (51 of 78 for the existing 13
+  bodies, and all 13 Glalie pairs). The next missing types (Ghost and Fairy) are the
+  next lever on pairs.
 - Status and stat stages are not luck-neutral: the type effects and the ATK stages
   shift bodies by type, so all aims are retuned to keep the average near the middle.
-  Steelix stays the low body (44.0 / 45.3 / 45.0); Iron Tail is already at 100%, so
-  his HP (555 -> 590) is the lever in this pass and the top of the field carries the
-  cut.
+  Ice adds another type with no status effect. Psyduck is the low body (46.7 / 46.7 /
+  48.1) and Charmander the high one (50.9 / 49.2 / 48.5); all 14 bodies sit inside
+  46.7 to 50.9.
 - Critical hits are luck, not a balance lever: spreads went from 4.8 / 5.2 / 4.0
   (mean 4.7) to 4.9 / 4.7 / 5.3 (mean 5.0), and pairs over 20 points from even from
   38 to 36 of 66.
@@ -192,10 +200,18 @@ passive number (item, defence) can go early if a body needs a lever now.
       Spreads 6.0 / 4.8 / 5.6 (mean 5.5), both gate seeds under 6.9; 39 logs read
       done 1584, heads 792, badFoe 0; 43 of 78 pairs over 20 points from even
       (pooled both sides).
+- [x] Missing type: Ice, with Glalie (#362). Shipped `?v=83`: Ice hits Grass and
+      Ground for ×2 and Fire, Water, Ice and Metal for ×0.5; Fire, Fighting and Metal
+      hit Ice for ×2 and Ice resists Ice for ×0.5; Flying and Dragon wait for bodies
+      of those types. Ice moves add no status or stage. Glalie: 550 HP, ATK 48,
+      Blizzard 99%, all aims retuned, Gengar's kit unchanged (aim 88.1% -> 89.9%).
+      Spreads 3.9 / 3.8 / 2.6 (mean 3.4), both gate seeds under 6.9; 42 logs read
+      done 1716, heads 858, badFoe 0; 64 of 91 pairs over 20 points from even
+      (pooled both sides; 51 of 78 for the existing 13 bodies).
 
 Other levers, no fixed order:
 
-- [ ] Next missing types: Ice, Ghost and Fairy. Ground is in at `?v=82`.
+- [ ] Next missing types: Ghost and Fairy. Ground is in at `?v=82` and Ice at `?v=83`.
 - [ ] Story mode. A run of battles in a set order, with short story beats between
       them. Needs a scope first: how many battles, if HP or the team carries over,
       and if choices branch.
@@ -238,11 +254,12 @@ Rules for the list:
       weakness step, a knockout and the strongest move.
 - [x] Real phone check: the user checked the Android phone at `?v=81`; the Install
       button, real app icon and offline play look good.
-- [ ] Seven abilities are stand-ins: Mew (Synchronize), Pikachu (Static), Machop (Guts),
-      Gengar (Cursed Body) and Sandshrew (Sand Veil) carry Analytic; Tyranitar (Sand
-      Stream) and Steelix (Sturdy) carry Heatproof. Status now exists, so Synchronize
-      and Guts can use it; Static needs contact, Cursed Body move disable, Sand Stream
-      weather, Sand Veil evasion or weather and Sturdy its one-use save.
+- [ ] Eight abilities are stand-ins: Mew (Synchronize), Pikachu (Static), Machop
+      (Guts), Gengar (Cursed Body), Sandshrew (Sand Veil) and Glalie (Inner Focus)
+      carry Analytic; Tyranitar (Sand Stream) and Steelix (Sturdy) carry Heatproof.
+      Status now exists, so Synchronize and Guts can use it; Static needs contact,
+      Cursed Body move disable, Sand Stream weather, Sand Veil evasion or weather,
+      Inner Focus flinching and Sturdy its one-use save.
 
 ## Tools
 
@@ -252,7 +269,7 @@ python3 -m http.server 3000                   in another terminal, from the repo
 node tools/fixed-foe-batch.cjs all 132 20261210
 node tools/three-seed-field.cjs               full field, 132 per foe, three seeds
 node tools/three-seed-field.cjs 66 20261210   one seed, 66 per foe
-node tools/cliff-report.cjs                   hit counts and cliffs (--all for 156 lines)
+node tools/cliff-report.cjs                   hit counts and cliffs (--all for 182 lines)
 node tools/cliff-report.cjs --place           current bars at 90 neutral STAB DMG
 node tools/art-box.cjs --write                write sprite boxes after a drawing change
 ```
@@ -262,14 +279,14 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
   moves every number; compare runs only at the same seed.
 - Half the games against each foe go first and half second. The batch loads
   `index.html` and `js/game.js` as they are. At 132 per foe each run should read
-  `done: 1584`, `heads: 792`, `badFoe: 0`. The JSON also has `crits` and `attacks`
+  `done: 1716`, `heads: 858`, `badFoe: 0`. The JSON also has `crits` and `attacks`
   (landed regular moves, special and intro lines excluded); the crit rate should sit
   near 5% over a field. The status counters are `burns` and `burnTicks`, `paras` and
   `paraSkips`, `sleeps` and `sleepSkips`, and `stages`.
 - Roster check: both tools read `tools/roster.cjs` and compare it with the cards the
   page serves. On a mismatch they stop with exit code 1. A new Pokémon goes there too,
   in picker order.
-- A full three-seed run with 13 bodies takes about 35 minutes on two cores. Start
+- A full three-seed run with 14 bodies takes about 40 minutes on two cores. Start
   it in the background. Do not line up runs with different foe counts or sample sizes.
 - Read a pair from one side only, or pool both sides. Never add the two percentages:
   they come from separate runs with their own rolls.
@@ -290,6 +307,16 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
 
 ## Recently shipped
 
+- `?v=83`: Ice type and Glalie (#362), the second missing type. Ice hits Grass and
+  Ground for ×2 and Fire, Water, Ice and Metal for ×0.5; Fire, Fighting and Metal
+  hit Ice for ×2; Ice resists Ice for ×0.5; Flying and Dragon wait for bodies of
+  those types. Ice moves add no status or stage. Glalie: 550 HP, ATK 48, Analytic*
+  (stand-in for Inner Focus), Sitrus Berry, Blizzard 50 at 99%. ATK 48 matches
+  Steelix: at ATK 29 pure Ice read about 42% even near 100% aim. All aims retuned;
+  Steelix Iron Tail 100% -> 97.3%, Gengar's aim 88.1% -> 89.9%, kit unchanged.
+  Field 3.9 / 3.8 / 2.6 (mean 3.4), both gate seeds under 6.9; 42 logs valid; 64 of
+  91 pairs over 20 points from even (51 of 78 for the existing 13 bodies), against
+  43 of 78 at `?v=82`. `sw.js` cache has 43 files (30 sprite cuts).
 - `?v=82`: Ground type and Sandshrew (#27), the first missing type. Ground hits
   Fire, Lightning and Metal for ×2 and Grass for ×0.5; Water and Grass hit Ground
   for ×2; Lightning on Ground stays ×1 while 0× immunities are off. Pikachu gets

@@ -12,7 +12,7 @@
 // Start the game on port 3000 from the repo root, in another terminal:
 //   python3 -m http.server 3000
 //
-// Run all eight, 132 battles against each of the 7 foes (924 battles per Pokémon):
+// Run all 14, 132 battles against each of the 13 foes (1716 battles per Pokémon):
 //   node tools/fixed-foe-batch.cjs all 132 20261210
 //
 // Run two of them, still at the same seed:
@@ -33,7 +33,7 @@
 
 const { JSDOM, VirtualConsole } = require('jsdom');
 // The roster lives in one place, tools/roster.cjs, so the batch and the three-seed
-// field tool always measure the same eight.
+// field tool always measure the same list.
 const { ORDER, NAME } = require('./roster.cjs');
 
 const BASE = process.env.BATCH_BASE || 'http://127.0.0.1:3000/';
@@ -42,7 +42,7 @@ const DEFAULT_SEED = 20261210;
 function tick() { return new Promise((r) => setTimeout(r, 0)); }
 
 // The tools pick a card by the name the page shows, so tools/roster.cjs must list
-// the same eight names in the same order as the picker. A cheap check of the loaded
+// the same names in the same order as the picker. A cheap check of the loaded
 // page: if the game gains or renames a card and the roster does not, stop here with
 // the two lists side by side, instead of reading "page did not load" or a wrong rate.
 function checkRoster(doc) {

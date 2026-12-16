@@ -5,7 +5,7 @@
 // from it; this file is the one copy both tools use. Add a Pokémon here and both
 // tools measure it.
 
-const ORDER = ['charmander', 'squirtle', 'machop', 'mew', 'pikachu', 'bulbasaur', 'tyranitar', 'steelix', 'vulpix', 'oddish', 'psyduck', 'gengar', 'sandshrew'];
+const ORDER = ['charmander', 'squirtle', 'machop', 'mew', 'pikachu', 'bulbasaur', 'tyranitar', 'steelix', 'vulpix', 'oddish', 'psyduck', 'gengar', 'sandshrew', 'glalie'];
 
 const NAME = {
   charmander: 'Charmander',
@@ -20,7 +20,8 @@ const NAME = {
   oddish: 'Oddish',
   psyduck: 'Psyduck',
   gengar: 'Gengar',
-  sandshrew: 'Sandshrew'
+  sandshrew: 'Sandshrew',
+  glalie: 'Glalie'
 };
 
 module.exports = { ORDER, NAME };

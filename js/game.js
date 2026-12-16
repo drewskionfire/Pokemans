@@ -2,7 +2,7 @@
 
 (function () {
   // Build version, taken from this script's own ?v= query in index.html
-  // (for example js/game.js?v=82). The service worker and every sprite URL use
+  // (for example js/game.js?v=83). The service worker and every sprite URL use
   // the same number, so saved files always match the page.
   const BUILD_VERSION = (function () {
     const el = document.currentScript || document.querySelector('script[src*="js/game.js"]');
@@ -37,7 +37,7 @@
   // time: a new status does not replace an old one. Burn and paralysis last until
   // the battle ends; sleep skips one turn and then wakes. Like crits, the roll
   // comes after the accuracy check and Squirtle's special never adds an effect.
-  // Ground moves add no status or stat stage in this pass.
+  // Ground and Ice moves add no status or stat stage in this pass.
   const BURN_CHANCE = 0.12;
   const PARA_CHANCE = 0.1;
   const SLEEP_CHANCE = 0.06;
@@ -61,17 +61,22 @@
   // Darkness = Dark, Metal = Steel. Ground joined the chart in December 2026 with
   // Sandshrew: 2x on Fire, Lightning and Metal; 0.5x on Grass; Water and Grass hit
   // Ground for 2x. Lightning on Ground stays neutral because 0x immunities are off.
+  // Ice joined the chart in December 2026 with Glalie: 2x on Grass and Ground;
+  // 0.5x on Fire, Water, Ice and Metal; Fire, Fighting and Metal hit Ice for 2x and
+  // Ice resists Ice for 0.5x. Flying and Dragon are left out until a body has
+  // those types.
   const TYPE_CHART = {
     Colorless: { Metal: 0.5 },
-    Fire: { Grass: 2, Metal: 2, Fire: 0.5, Water: 0.5, Dragon: 0.5 },
+    Fire: { Grass: 2, Ice: 2, Metal: 2, Fire: 0.5, Water: 0.5, Dragon: 0.5 },
     Water: { Fire: 2, Ground: 2, Water: 0.5, Grass: 0.5, Dragon: 0.5 },
     Lightning: { Water: 2, Grass: 0.5, Lightning: 0.5, Dragon: 0.5 },
     Grass: { Water: 2, Ground: 2, Fire: 0.5, Grass: 0.5, Metal: 0.5, Dragon: 0.5 },
-    Fighting: { Colorless: 2, Darkness: 2, Metal: 2, Psychic: 0.5 },
+    Fighting: { Colorless: 2, Ice: 2, Darkness: 2, Metal: 2, Psychic: 0.5 },
     Psychic: { Fighting: 2, Psychic: 0.5, Metal: 0.5 },
     Darkness: { Psychic: 2, Fighting: 0.5, Darkness: 0.5 },
-    Metal: { Fire: 0.5, Water: 0.5, Lightning: 0.5, Metal: 0.5 },
+    Metal: { Ice: 2, Fire: 0.5, Water: 0.5, Lightning: 0.5, Metal: 0.5 },
     Ground: { Fire: 2, Lightning: 2, Metal: 2, Grass: 0.5 },
+    Ice: { Grass: 2, Ground: 2, Fire: 0.5, Water: 0.5, Ice: 0.5, Metal: 0.5 },
     Dragon: { Dragon: 2, Metal: 0.5 }
   };
 
@@ -172,6 +177,32 @@
   // 43 of 78, against 37 of 66 at ?v=78. The batch counted 16,656 burns (64,904
   // ticks), 7,800 paralysis (8,500 skips), 14,826 sleeps (14,723 skips) and 27,429
   // ATK stages; crits were 4.96% in 665,961 landed regular attacks.
+  // ICE TYPE, December 2026: the second missing type joins the chart with Glalie
+  // (#362). Ice moves hit Grass and Ground for 2x and Fire, Water, Ice and Metal
+  // for 0.5x; Fire, Fighting and Metal hit Ice for 2x and Ice resists Ice for 0.5x.
+  // The real chart also gives Ice 2x on Flying and Dragon, but no body has those
+  // types yet, so those entries wait. Ice moves add no status or stat stage. Glalie
+  // has 550 HP, ATK 48, Analytic (stand-in for Inner Focus), Sitrus Berry, and
+  // Blizzard 50 at 99%. ATK 29, the standard body, read about 42% even near 100%
+  // aim because Fire, Water, Metal and Ice resist Ice and three types hit it for
+  // 2x; ATK 48 matches Steelix's high attack and lifts Blizzard to 67 base (100.5
+  // neutral STAB): 6 hits on a 550/berry bar at mean, 12 at 0.5x and 3 at 2x. Every
+  // best-move aim is retuned: Flame Burst 92.3 -> 88%, Aqua Tail 85.7 -> 78.9%
+  // (Squirtle), Cross Chop 80.8 -> 77.6%, Psychic 91.6 -> 92.1%, Thunderbolt 86.2 ->
+  // 88%, Razor Leaf 80.2 -> 84.8% (Bulbasaur) and 79.4 -> 85.1% (Oddish), Crunch
+  // 89.2 -> 90.8%, Iron Tail 100 -> 97.3%, Fire Spin 92.3 -> 87.5%, Aqua Tail 87.9
+  // -> 79.9% (Psyduck), Dark Pulse 88.1 -> 89.9%, Earthquake 91.4 -> 96.4%. Gengar
+  // keeps his kit: type, ATK, moves, ability, item and art; only his aim moves
+  // (88.1% -> 89.9%). At 132 battles per foe the field spreads read 3.9 / 3.8 / 2.6
+  // at seeds 987654 / 20261210 / 424242 (mean 3.4), under the 6.9 gate at both gate
+  // seeds; Gengar reads 48.6 / 49.9 / 47.8 (mean 48.8), Steelix 48.0 / 49.1 / 49.2,
+  // Pikachu 49.9 / 48.9 / 49.1, Sandshrew 47.4 / 49.4 / 49.0 and Glalie 48.8 / 49.5
+  // / 49.0. The batch counted 17,521 burns (69,676 ticks), 8,038 paralysis (8,719
+  // skips), 16,015 sleeps (15,915 skips) and 29,570 ATK stages; crits were 4.97% in
+  // 760,192 landed regular attacks. Pikachu vs Sandshrew pooled over three seeds:
+  // 1.4% (11/792); Pikachu vs Squirtle 99.7% (790/792); Charmander vs Glalie 100%
+  // and Bulbasaur vs Glalie 0.3%. Pairs over 20 points from even, pooled both
+  // sides: 64 of 91 (existing 13-body pairs 51 of 78), against 43 of 78 at ?v=82.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -196,7 +227,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.923 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.88 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -221,7 +252,7 @@
         // The status pass lets Water moves burn, and a burn finishes a foe left on
         // 1 HP by Watermageddon at the end of the turn. All aims are retuned for the
         // new effects; Aqua Tail went 98.7% -> 94.5%.
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.857 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.789 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and always leaves
@@ -271,7 +302,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.808 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.776 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -326,7 +357,7 @@
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.916 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.921 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -359,7 +390,7 @@
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.862 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.88 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -388,7 +419,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.802 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.848 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -426,7 +457,7 @@
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.892 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.908 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -465,6 +496,9 @@
     // lever: it stays a 7-hit body at 90 neutral STAB damage. He reads 44.0 / 45.3 /
     // 45.0 at seeds 987654 / 20261210 / 424242 (mean 44.8), against 44.8 / 44.6 /
     // 45.2 (mean 44.9) at ?v=78.
+    // ICE PASS, December 2026: Glalie takes 2x from Iron Tail and resists Ice, so
+    // he gains an easy foe. Iron Tail has room now, so aim 100% -> 97.3% brings him
+    // back to 48.0 / 49.1 / 49.2 at seeds 987654 / 20261210 / 424242.
     steelix: {
       id: 'steelix',
       name: 'Steelix',
@@ -482,7 +516,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 1 },
+        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.973 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -512,7 +546,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.923 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.875 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -537,7 +571,7 @@
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.794 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.851 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -562,7 +596,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.879 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.799 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -586,7 +620,8 @@
     // the foe to sleep. Only his aim lever moves, Dark Pulse 91.5% -> 90.5%: he
     // reads 49.5 / 48.5 / 48.6 at seeds 987654 / 20261210 / 424242. The Ground pass
     // adds Sandshrew and Steelix HP, so his aim moves 90.5% -> 88.1%: he reads 48.2 /
-    // 46.1 / 45.4 at seeds 987654 / 20261210 / 424242.
+    // 46.1 / 45.4 at seeds 987654 / 20261210 / 424242. The Ice pass adds Glalie and
+    // Ice, so his aim moves 88.1% -> 89.9%: he reads 48.6 / 49.9 / 47.8.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -600,7 +635,7 @@
       moves: [
         { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Lick', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.881 },
+        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.899 },
         { name: 'Sucker Punch', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -625,8 +660,34 @@
       moves: [
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
         { name: 'Dig', type: 'Ground', power: 35, accuracy: 1 },
-        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.914 },
+        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.964 },
         { name: 'Fury Swipes', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
+      ]
+    },
+
+    // The first Ice Pokémon. Ice is the real answer to Grass and Ground, so
+    // Bulbasaur, Oddish and Sandshrew take 2x from Glalie, while Fire, Water,
+    // Metal and Ice resist Ice. Glalie takes 2x from Fire, Fighting and Metal,
+    // and 0.5x from Ice. The real chart also gives Ice 2x on Flying and Dragon,
+    // but no body has those types yet. Analytic is a stand-in for Inner Focus,
+    // which needs flinching. Ice moves add no status or stat stage. ATK 48 matches
+    // Steelix: at ATK 29 pure Ice read about 42% even near 100% aim because four
+    // types resist it and three hit it for 2x. Blizzard at ATK 48 makes 67 base.
+    glalie: {
+      id: 'glalie',
+      name: 'Glalie',
+      dex: 362,
+      type: 'Ice',
+      portraitBg: 'linear-gradient(145deg, #eefaff, #9ed8f0)',
+      ability: 'analytic',
+      item: 'sitrus',
+      maxHp: 550,
+      attack: 48,
+      moves: [
+        { name: 'Ice Shard', type: 'Ice', power: 25, accuracy: 1, priority: 1 },
+        { name: 'Headbutt', type: 'Colorless', power: 35, accuracy: 1 },
+        { name: 'Ice Fang', type: 'Ice', power: 35, accuracy: 1 },
+        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.99 }
       ]
     }
   };

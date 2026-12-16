@@ -1,8 +1,8 @@
 // Cliff report for 1v1 Pocket Battle. It changes no game file.
 //
 // It reads the real numbers out of js/game.js (the data blocks are plain objects),
-// rebuilds the damage rule, and asks one question for each of the 132 ordered
-// pairs: how many hits does each side need at its mean damage, and what happens
+// rebuilds the damage rule, and asks one question for each ordered pair: how
+// many hits does each side need at its mean damage, and what happens
 // when one point of damage arrives or one move misses?
 //
 // Run from the repo root:

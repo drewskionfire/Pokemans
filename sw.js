@@ -6,7 +6,7 @@
 // with a white tile and a small Chrome badge.
 //
 // The page registers this file as sw.js?v=<build>, with the same number as the
-// asset queries in index.html (for example js/game.js?v=82). Each build gets its
+// asset queries in index.html (for example js/game.js?v=83). Each build gets its
 // own cache, named with that number. The cache holds fresh copies of the page,
 // code, icons and sprites, with the build number on every asset URL.
 // Online page loads go to the network first, so a new build starts at once.
@@ -21,6 +21,7 @@ const SPRITES = [
   'Bulbasaur001B.png', 'Bulbasaur001F.png',
   'Charmander004B.png', 'Charmander004F.png',
   'Gengar094B.png', 'Gengar094F.png',
+  'Glalie362B.png', 'Glalie362F.png',
   'Machop066B.png', 'Machop066F.png',
   'MegaBlastoise009B.png', 'MegaBlastoise009F.png',
   'Mew151B.png', 'Mew151F.png',
