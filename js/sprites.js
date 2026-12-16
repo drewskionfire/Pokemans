@@ -493,68 +493,66 @@ window.POCKET_ART = {
       <circle cx="50" cy="33" r="21" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
       <path d="M 35 22 Q 42 27 49 23 M 51 23 Q 58 27 65 22 M 41 14 Q 50 19 59 14" fill="none" stroke="#c4952c" stroke-width="2.2" stroke-linecap="round"/>`,
 
-  // Glalie, front view: a dark ice-ball body, two horns, a pale mask and blue eyes.
-  glalieFront: `
-      <path d="M 33 30 L 20 5 L 43 19 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 67 30 L 80 5 L 57 19 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="50" cy="56" r="32" fill="#3a4758" stroke="#1e293b" stroke-width="3"/>
-      <path d="M 24 44 Q 31 31 44 27 M 70 42 Q 65 31 55 27" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M 50 24 Q 63 25 71 38 L 78 58 Q 74 78 50 87 Q 26 78 22 58 L 29 38 Q 37 25 50 24 Z" fill="#eef7fc" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 28 48 Q 38 40 48 45 L 46 61 Q 35 63 28 55 Z" fill="#1f2937"/>
-      <path d="M 72 48 Q 62 40 52 45 L 54 61 Q 65 63 72 55 Z" fill="#1f2937"/>
-      <ellipse cx="39" cy="51" rx="5.5" ry="6.5" fill="#38bdf8"/>
-      <ellipse cx="61" cy="51" rx="5.5" ry="6.5" fill="#38bdf8"/>
-      <circle cx="37.5" cy="49" r="1.8" fill="#ffffff"/>
-      <circle cx="59.5" cy="49" r="1.8" fill="#ffffff"/>
-      <path d="M 31 67 Q 50 76 69 67 Q 64 84 50 84 Q 36 84 31 67 Z" fill="#1f2937"/>
-      <path d="M 36 69 L 40 75 L 44 70 L 50 76 L 56 70 L 60 75 L 64 69" fill="none" stroke="#eef7fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 42 79 Q 50 82 58 79" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>`,
+  // Snorunt, front view: a yellow snow hood with an orange rim, a dark face with blue eyes and white jagged teeth, small dark hands and feet.
+  snoruntFront: `
+      <ellipse cx="36" cy="86" rx="9" ry="5.5" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>
+      <ellipse cx="64" cy="86" rx="9" ry="5.5" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>
+      <path d="M 50 8 Q 36 30 25 68 Q 20 84 34 86 L 66 86 Q 80 84 75 68 Q 64 30 50 8 Z" fill="#f2d065" stroke="#8a6416" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 50 22 Q 41 42 34 70 Q 32 79 40 80 L 60 80 Q 68 79 66 70 Q 59 42 50 22 Z" fill="#ef7a4a" stroke="#b3492a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 50 30 Q 42 46 39 68 Q 42 76 50 76 Q 58 76 61 68 Q 58 46 50 30 Z" fill="#374151" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="44.5" cy="52" rx="2.4" ry="3" fill="#38bdf8"/>
+      <ellipse cx="55.5" cy="52" rx="2.4" ry="3" fill="#38bdf8"/>
+      <path d="M 40 63 L 60 63 L 58.5 70 L 55.5 66 L 53 71 L 50 66 L 47 71 L 44.5 66 L 41.5 70 Z" fill="#f3f1e7" stroke="#c9c4b0" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="41" cy="79" r="6" fill="#4b5563" stroke="#1f2937" stroke-width="2.6"/>
+      <circle cx="59" cy="79" r="6" fill="#4b5563" stroke="#1f2937" stroke-width="2.6"/>
+      <path d="M 32 70 Q 31 76 33 80 M 68 70 Q 69 76 67 80" fill="none" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round"/>`,
 
-  // Glalie, back view: the dark sphere, horns and icy ridges down the back.
-  glalieBack: `
-      <path d="M 33 30 L 20 5 L 43 19 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 67 30 L 80 5 L 57 19 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="50" cy="56" r="32" fill="#3a4758" stroke="#1e293b" stroke-width="3"/>
-      <path d="M 34 36 L 50 24 L 66 36 L 60 58 L 40 58 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M 36 64 L 50 54 L 64 64 L 58 78 L 42 78 Z" fill="#334155" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M 50 28 L 50 54 M 50 60 L 50 80" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M 28 44 Q 25 56 29 68 M 72 44 Q 75 56 71 68" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>`,
+  // Snorunt, back view: the plain yellow cone with orange-red spots and dark feet.
+  snoruntBack: `
+      <ellipse cx="36" cy="86" rx="9" ry="5.5" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>
+      <ellipse cx="64" cy="86" rx="9" ry="5.5" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>
+      <path d="M 50 8 Q 36 30 25 68 Q 20 84 34 86 L 66 86 Q 80 84 75 68 Q 64 30 50 8 Z" fill="#e9c45a" stroke="#8a6416" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="46" cy="40" r="4.6" fill="#ef5a3c"/>
+      <circle cx="55" cy="34" r="3.6" fill="#ef5a3c"/>
+      <circle cx="57" cy="50" r="4.4" fill="#ef5a3c"/>
+      <circle cx="45" cy="55" r="3.4" fill="#ef5a3c"/>
+      <path d="M 36 76 L 36 82 M 50 74 L 50 84 M 64 76 L 64 82" fill="none" stroke="#b89434" stroke-width="2.2" stroke-linecap="round"/>`,
 
-  // Mismagius, front view: purple ghost with a witch-hat crest, red gems and a wavy hem.
-  mismagiusFront: `
-      <path d="M 34 28 L 17 21 L 30 39 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 66 28 L 83 21 L 70 39 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 50 7 L 62 31 L 50 39 L 38 31 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 33 58 Q 16 60 18 73" fill="none" stroke="#2f1d52" stroke-width="9" stroke-linecap="round"/>
-      <path d="M 33 58 Q 16 60 18 73" fill="none" stroke="#7a57b8" stroke-width="4.4" stroke-linecap="round"/>
-      <path d="M 67 58 Q 84 60 82 73" fill="none" stroke="#2f1d52" stroke-width="9" stroke-linecap="round"/>
-      <path d="M 67 58 Q 84 60 82 73" fill="none" stroke="#7a57b8" stroke-width="4.4" stroke-linecap="round"/>
-      <path d="M 35 53 Q 27 68 34 77 Q 26 86 37 94 Q 44 85 50 94 Q 56 85 63 94 Q 74 86 66 77 Q 73 68 65 53 Q 58 49 50 49 Q 42 49 35 53 Z" fill="#7a57b8" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 42 68 Q 46 73 50 68 Q 54 73 58 68" fill="none" stroke="#5b3d91" stroke-width="2.2" stroke-linecap="round"/>
-      <ellipse cx="50" cy="38" rx="22" ry="18" fill="#8a66c8" stroke="#2f1d52" stroke-width="3"/>
-      <path d="M 36 24 Q 50 31 64 24" fill="none" stroke="#5b3d91" stroke-width="2.4" stroke-linecap="round"/>
-      <ellipse cx="41" cy="38" rx="4.2" ry="5.6" fill="#f43f5e"/>
-      <ellipse cx="59" cy="38" rx="4.2" ry="5.6" fill="#f43f5e"/>
-      <circle cx="39.6" cy="36" r="1.6" fill="#ffffff"/>
-      <circle cx="57.6" cy="36" r="1.6" fill="#ffffff"/>
-      <path d="M 45 46 Q 50 50 55 46" fill="none" stroke="#2f1d52" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="40" cy="56" r="3" fill="#f43f5e" stroke="#7a1f3a" stroke-width="1.6"/>
-      <circle cx="50" cy="59" r="3.4" fill="#f43f5e" stroke="#7a1f3a" stroke-width="1.6"/>
-      <circle cx="60" cy="56" r="3" fill="#f43f5e" stroke="#7a1f3a" stroke-width="1.6"/>`,
+  // Misdreavus, front view: a dark teal ghost head with pink-purple hair spikes, yellow eyes with red pupils and a red-pink bead necklace.
+  misdreavusFront: `
+      <path d="M 36 30 L 28 10 L 45 21 Z" fill="#b84a8c" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 49 26 L 50 6 L 59 22 Z" fill="#a63f7a" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 62 28 L 76 9 L 69 30 Z" fill="#b84a8c" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 26 42 L 10 34 L 30 52 Z" fill="#a63f7a" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 76 44 L 92 36 L 76 54 Z" fill="#b84a8c" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 38 70 Q 34 84 28 90 Q 38 88 44 78 Z" fill="#35688a" stroke="#142b3d" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 56 74 Q 62 86 70 90 Q 64 78 62 70 Z" fill="#35688a" stroke="#142b3d" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="48" rx="27" ry="24" fill="#33688c" stroke="#142b3d" stroke-width="3"/>
+      <path d="M 30 38 Q 48 22 68 36 Q 58 32 50 32 Q 40 32 30 38 Z" fill="#6fa3c4"/>
+      <ellipse cx="41" cy="49" rx="5" ry="4.6" fill="#f4c542" stroke="#142b3d" stroke-width="1.8"/>
+      <ellipse cx="59" cy="49" rx="5" ry="4.6" fill="#f4c542" stroke="#142b3d" stroke-width="1.8"/>
+      <circle cx="41" cy="49" r="2" fill="#c0392b"/>
+      <circle cx="59" cy="49" r="2" fill="#c0392b"/>
+      <circle cx="40" cy="47.8" r="0.8" fill="#ffffff"/>
+      <circle cx="58" cy="47.8" r="0.8" fill="#ffffff"/>
+      <circle cx="31" cy="68" r="3.6" fill="#e0559a" stroke="#7a1f4e" stroke-width="1.8"/>
+      <circle cx="41" cy="73" r="3.8" fill="#e0559a" stroke="#7a1f4e" stroke-width="1.8"/>
+      <circle cx="50" cy="75" r="4" fill="#e0559a" stroke="#7a1f4e" stroke-width="1.8"/>
+      <circle cx="59" cy="73" r="3.8" fill="#e0559a" stroke="#7a1f4e" stroke-width="1.8"/>
+      <circle cx="69" cy="68" r="3.6" fill="#e0559a" stroke="#7a1f4e" stroke-width="1.8"/>`,
 
-  // Mismagius, back view: the purple back, the hat crest and the wavy hem.
-  mismagiusBack: `
-      <path d="M 34 28 L 17 21 L 30 39 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 66 28 L 83 21 L 70 39 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 50 7 L 62 31 L 50 39 L 38 31 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 33 58 Q 16 60 18 73" fill="none" stroke="#2f1d52" stroke-width="9" stroke-linecap="round"/>
-      <path d="M 33 58 Q 16 60 18 73" fill="none" stroke="#7a57b8" stroke-width="4.4" stroke-linecap="round"/>
-      <path d="M 67 58 Q 84 60 82 73" fill="none" stroke="#2f1d52" stroke-width="9" stroke-linecap="round"/>
-      <path d="M 67 58 Q 84 60 82 73" fill="none" stroke="#7a57b8" stroke-width="4.4" stroke-linecap="round"/>
-      <path d="M 35 53 Q 27 68 34 77 Q 26 86 37 94 Q 44 85 50 94 Q 56 85 63 94 Q 74 86 66 77 Q 73 68 65 53 Q 58 49 50 49 Q 42 49 35 53 Z" fill="#6b4aa8" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M 50 60 Q 55 72 50 84" fill="none" stroke="#553787" stroke-width="2.4" stroke-linecap="round"/>
-      <ellipse cx="50" cy="38" rx="22" ry="18" fill="#7a57b8" stroke="#2f1d52" stroke-width="3"/>
-      <path d="M 36 28 Q 50 35 64 28" fill="none" stroke="#553787" stroke-width="2.4" stroke-linecap="round"/>`
+  // Misdreavus, back view: the dark teal back, the pink-purple hair spikes and the lower wisps.
+  misdreavusBack: `
+      <path d="M 36 30 L 28 10 L 45 21 Z" fill="#b84a8c" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 50 26 L 51 6 L 60 22 Z" fill="#a63f7a" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 63 29 L 76 9 L 70 31 Z" fill="#b84a8c" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 26 42 L 10 34 L 30 52 Z" fill="#a63f7a" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 76 44 L 92 36 L 76 54 Z" fill="#b84a8c" stroke="#5b2346" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 40 70 Q 34 84 28 90 Q 38 88 45 78 Z" fill="#2e5c7c" stroke="#142b3d" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 58 72 Q 64 86 72 90 Q 66 78 63 68 Z" fill="#2e5c7c" stroke="#142b3d" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="48" rx="27" ry="24" fill="#2b5b7c" stroke="#142b3d" stroke-width="3"/>
+      <path d="M 30 38 Q 48 22 68 36 Q 58 32 50 32 Q 40 32 30 38 Z" fill="#5b8fb0"/>
+      <path d="M 50 28 Q 55 44 50 62" fill="none" stroke="#a63f7a" stroke-width="3" stroke-linecap="round"/>`,
 };
 
 // The foe faces the player, so its Mega Blastoise needs a front view. It follows the
@@ -647,9 +645,9 @@ window.POCKET_ART_BOX = {
   gengarBack: '4.95 5.70 90.10 90.10',
   sandshrewFront: '7.30 1.50 93.70 93.70',
   sandshrewBack: '0.25 1.50 91.50 91.50',
-  glalieFront: '6.00 2.50 88.00 88.00',
-  glalieBack: '6.00 2.50 88.00 88.00',
-  mismagiusFront: '4.00 4.50 92.00 92.00',
-  mismagiusBack: '4.00 4.50 92.00 92.00',
+  snoruntFront: '5.75 5.50 88.50 88.50',
+  snoruntBack: '5.75 5.50 88.50 88.50',
+  misdreavusFront: '6.70 3.70 88.60 88.60',
+  misdreavusBack: '6.70 3.70 88.60 88.60',
   megaBlastoiseFront: '-1.10 -1.39 104.20 104.20',
 };

@@ -2,7 +2,7 @@
 
 (function () {
   // Build version, taken from this script's own ?v= query in index.html
-  // (for example js/game.js?v=84). The service worker and every sprite URL use
+  // (for example js/game.js?v=85). The service worker and every sprite URL use
   // the same number, so saved files always match the page.
   const BUILD_VERSION = (function () {
     const el = document.currentScript || document.querySelector('script[src*="js/game.js"]');
@@ -61,10 +61,10 @@
   // Darkness = Dark, Metal = Steel. Ground joined the chart in December 2026 with
   // Sandshrew: 2x on Fire, Lightning and Metal; 0.5x on Grass; Water and Grass hit
   // Ground for 2x. Lightning on Ground stays neutral because 0x immunities are off.
-  // Ice joined the chart in December 2026 with Glalie: 2x on Grass and Ground;
+  // Ice joined the chart in December 2026 with Snorunt: 2x on Grass and Ground;
   // 0.5x on Fire, Water, Ice and Metal; Fire, Fighting and Metal hit Ice for 2x and
   // Ice resists Ice for 0.5x. Flying and Dragon are left out until a body has
-  // those types. Ghost joined in December 2026 with Mismagius: 2x on Psychic and
+  // those types. Ghost joined in December 2026 with Misdreavus: 2x on Psychic and
   // Ghost, 0.5x on Darkness; Darkness hits Ghost for 2x and Ghost hits Ghost for 2x.
   // Poison and Bug, which Ghost resists, have no bodies yet; 0x immunities stay
   // off, so Colorless and Fighting on Ghost and Ghost on Colorless are neutral.
@@ -233,6 +233,16 @@
   // vs Steelix 14.1% (112/792). Pairs over 20 points from even, pooled both sides:
   // 67 of 105 (existing 14-body pairs 59 of 91, Mismagius 8 of 14), against 64 of
   // 91 at ?v=83.
+  // BASIC FORMS, December 2026: the two bodies added for Ice and Ghost move to the
+  // base of their lines. Snorunt (#361) replaces Glalie (#362) and Misdreavus (#200)
+  // replaces Mismagius (#429), so every added body is a basic form and the
+  // evolutions come later. Type, HP, ATK, moves, ability, item and aim stay the same
+  // for both, so the rules and aims match ?v=84 and the 12 other bodies read the same
+  // at each seed. The batch seeds each pick's stream with the pick name length, so
+  // the two renamed bodies draw fresh rolls: spreads 1.7 / 1.9 / 2.2 at seeds 987654
+  // / 20261210 / 424242 (mean 1.9), under the 6.9 gate at both gate seeds. Snorunt
+  // reads 48.5 / 48.3 / 48.3, Misdreavus 48.5 / 47.8 / 48.7 and Gengar 48.9 / 48.1 /
+  // 48.4. Gengar's kit stays as it is; aims are unchanged.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -653,7 +663,9 @@
     // 46.1 / 45.4 at seeds 987654 / 20261210 / 424242. The Ice pass adds Glalie and
     // Ice, so his aim moves 88.1% -> 89.9%: he reads 48.6 / 49.9 / 47.8. The Ghost
     // pass adds Mismagius and Ghost, so his aim moves 89.9% -> 88.2%: he reads 48.9 /
-    // 48.1 / 48.4 at seeds 987654 / 20261210 / 424242.
+    // 48.1 / 48.4 at seeds 987654 / 20261210 / 424242. The basic-form pass swaps
+    // Mismagius for Misdreavus and changes no aim, so he still reads 48.9 / 48.1 /
+    // 48.4.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -698,19 +710,23 @@
     },
 
     // The first Ice Pokémon. Ice is the real answer to Grass and Ground, so
-    // Bulbasaur, Oddish and Sandshrew take 2x from Glalie, while Fire, Water,
-    // Metal and Ice resist Ice. Glalie takes 2x from Fire, Fighting and Metal,
+    // Bulbasaur, Oddish and Sandshrew take 2x from Snorunt, while Fire, Water,
+    // Metal and Ice resist Ice. Snorunt takes 2x from Fire, Fighting and Metal,
     // and 0.5x from Ice. The real chart also gives Ice 2x on Flying and Dragon,
     // but no body has those types yet. Analytic is a stand-in for Inner Focus,
     // which needs flinching. Ice moves add no status or stat stage. ATK 48 matches
     // Steelix: at ATK 29 pure Ice read about 42% even near 100% aim because four
     // types resist it and three hit it for 2x. Blizzard at ATK 48 makes 67 base.
-    glalie: {
-      id: 'glalie',
-      name: 'Glalie',
-      dex: 362,
+    // The Ice pass shipped this body as Glalie (#362); the basic-form pass at
+    // ?v=85 swaps it to Snorunt (#361), the basic form of the line, with the same
+    // type, stats, moves, ability, item and aim. Snorunt reads 48.5 / 48.3 / 48.3
+    // across the three seeds.
+    snorunt: {
+      id: 'snorunt',
+      name: 'Snorunt',
+      dex: 361,
       type: 'Ice',
-      portraitBg: 'linear-gradient(145deg, #eefaff, #9ed8f0)',
+      portraitBg: 'linear-gradient(145deg, #fff9e3, #f2d27a)',
       ability: 'analytic',
       item: 'sitrus',
       maxHp: 550,
@@ -724,20 +740,23 @@
     },
 
     // The first Ghost Pokémon. Ghost is the real answer to Psychic and Ghost, so Mew
-    // takes 2x from Mismagius and the Ghost mirror is 2x; Gengar and Tyranitar resist
+    // takes 2x from Misdreavus and the Ghost mirror is 2x; Gengar and Tyranitar resist
     // Ghost (0.5x) and land Darkness for 2x. The real chart's 0x entries stay off:
     // Colorless and Fighting on Ghost and Ghost on Colorless are neutral. Poison and
-    // Bug, which Ghost resists, have no bodies yet, so Mismagius shows no
+    // Bug, which Ghost resists, have no bodies yet, so Misdreavus shows no
     // resistances. Ghost moves add no status or stat stage. Levitate needs a Ground
     // immunity, so Analytic is the stand-in. The body is the standard 550 HP and ATK
-    // 29: Hex 50 makes 60 base (90 neutral STAB), and aim 97.6% puts Mismagius at
-    // 47.4 / 50.6 / 49.7 across the three seeds.
-    mismagius: {
-      id: 'mismagius',
-      name: 'Mismagius',
-      dex: 429,
+    // 29: Hex 50 makes 60 base (90 neutral STAB), and aim 97.6% puts Misdreavus at
+    // 48.5 / 47.8 / 48.7 across the three seeds. The Ghost pass shipped this body as
+    // Mismagius (#429); the basic-form pass at ?v=85 swaps it to Misdreavus (#200),
+    // the basic form of the line, with the same type, stats, moves, ability, item
+    // and aim.
+    misdreavus: {
+      id: 'misdreavus',
+      name: 'Misdreavus',
+      dex: 200,
       type: 'Ghost',
-      portraitBg: 'linear-gradient(145deg, #f4ecff, #a78bfa)',
+      portraitBg: 'linear-gradient(145deg, #eaf5f7, #8fc1d4)',
       ability: 'analytic',
       item: 'sitrus',
       maxHp: 550,

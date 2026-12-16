@@ -1,9 +1,9 @@
 # Open ideas
 
 Unfinished work on 1v1 Pocket Battle. Tick items as they land. Old run logs were
-removed in December 2026; the full history is in git. The live build is `?v=84`,
+removed in December 2026; the full history is in git. The live build is `?v=85`,
 with status and stat stages, critical hits, STAB, the real type chart (now with
-Ground, Sandshrew, Ice, Glalie, Ghost and Mismagius), offline play and an Install
+Ground, Sandshrew, Ice, Snorunt, Ghost and Misdreavus), offline play and an Install
 button.
 
 ## Files
@@ -21,14 +21,15 @@ docs/                 this file, IDEAS.md and reference tables
 screenshots/          check images, not part of the game, ignored by git
 ```
 
-## Live build (`?v=84`)
+## Live build (`?v=85`)
 
 - 15 Pokémon. One foe is picked at random from the other 14. Gengar's kit stays as it
-  is: type, ATK, moves, ability, item, art. His aim is the tuning lever.
+  is: type, ATK, moves, ability, item, art. His aim is the tuning lever. New bodies
+  join as the basic form of their line: Snorunt and Misdreavus at `?v=85`.
 - Ten-hit bar values stay: HP 550 with Sitrus Berry, 555 with Leftovers, except
   Steelix at 590 with Leftovers (555 -> 590 in `?v=82`, still a 7-hit body at 90
   neutral STAB DMG). Most best moves are 60 base DMG before multipliers; Steelix's
-  Iron Tail is 69 and Glalie's Blizzard is 67 because both carry ATK 48. STAB is
+  Iron Tail is 69 and Snorunt's Blizzard is 67 because both carry ATK 48. STAB is
   ×1.5, so a neutral same-type hit at 60 base is 90 DMG: 7 hits, 4 hits at ×2 and
   14 at ×0.5, item counted.
 - Real Gen 6+ type chart replaces the old chain, the flat +5 weakness bonus and the
@@ -73,7 +74,7 @@ screenshots/          check images, not part of the game, ignored by git
   `paras`, `paraSkips`, `sleeps`, `sleepSkips` and `stages`.
 - App and offline: `sw.js` saves this build's page, styles, scripts, icons and
   sprites (45 files, 32 of them sprite cuts) in a cache named after the `?v=` number
-  (84). It fetches the page from
+  (85). It fetches the page from
   the network first when online, and deletes older caches when a new build takes
   over. The INSTALL APP button in the select header shows only when Chrome fires
   `beforeinstallprompt`; it opens Chrome's install prompt.
@@ -95,12 +96,12 @@ screenshots/          check images, not part of the game, ignored by git
 | Psyduck | Water | 555 | 24 | Torrent | Leftovers | Aqua Tail 52, 85.3% |
 | Gengar | Darkness | 550 | 28 | Analytic* | Sitrus Berry | Dark Pulse 50, 88.2% |
 | Sandshrew | Ground | 550 | 29 | Analytic* | Sitrus Berry | Earthquake 50, 97.6% |
-| Glalie | Ice | 550 | 48 | Analytic* | Sitrus Berry | Blizzard 50, 95.3% |
-| Mismagius | Ghost | 550 | 29 | Analytic* | Sitrus Berry | Hex 50, 97.6% |
+| Snorunt | Ice | 550 | 48 | Analytic* | Sitrus Berry | Blizzard 50, 95.3% |
+| Misdreavus | Ghost | 550 | 29 | Analytic* | Sitrus Berry | Hex 50, 97.6% |
 
 *Stand-in ability. See "Smaller open points".
 
-### Field at three seeds, last shipped pass (`?v=84`)
+### Field at three seeds, last shipped pass (`?v=85`)
 
 132 battles against each foe per seed (1848 per body per seed).
 
@@ -119,49 +120,52 @@ screenshots/          check images, not part of the game, ignored by git
 | Psyduck | 47.6 | 49.0 | 48.8 |
 | Gengar | 48.9 | 48.1 | 48.4 |
 | Sandshrew | 48.2 | 47.9 | 48.0 |
-| Glalie | 46.8 | 48.3 | 47.5 |
-| Mismagius | 47.4 | 50.6 | 49.7 |
-| Spread | 2.5 | 3.5 | 2.7 |
-| Mean | 48.3 | 48.4 | 48.3 |
+| Snorunt | 48.5 | 48.3 | 48.3 |
+| Misdreavus | 48.5 | 47.8 | 48.7 |
+| Spread | 1.7 | 1.9 | 2.2 |
+| Mean | 48.5 | 48.3 | 48.3 |
 
-- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (2.5 and 3.5).
-  Seed 424242 reads 2.7. The three-seed mean spread is 2.9, against 3.4 at `?v=83`.
-  All 45 logs read `done: 1848`, `heads: 924`, `badFoe: 0`.
-- The pass: the Ghost type and Mismagius (#429), the third missing type. Ghost moves
-  hit Psychic and Ghost for ×2 and Darkness for ×0.5; Darkness hits Ghost for ×2 and
-  Ghost hits Ghost for ×2. Poison and Bug, which Ghost resists, have no bodies yet,
-  and 0× immunities stay off, so Colorless and Fighting on Ghost and Ghost on
-  Colorless are neutral. Ghost moves add no status or stat stage. Mismagius has
-  550 HP, ATK 29, Analytic* (stand-in for Levitate), Sitrus Berry, Shadow Sneak 25
-  (Ghost, priority 1), Swift 35 (Colorless), Night Shade 35 (Ghost) and Hex 50
-  (Ghost) at 97.6%. Hex makes 60 base DMG (90 neutral STAB). Its card and battle
-  HUD show Weak: Darkness ×2, Ghost ×2 and Resists: —. Mew gains Ghost ×2 on his
-  card label and HUD. Gengar's kit stays type, ATK, moves, ability, item and art,
-  with bar 550 and Dark Pulse 89.9% -> 88.2%. He reads 48.9 / 48.1 / 48.4 (mean
-  48.5), against 48.6 / 49.9 / 47.8 (mean 48.8) at `?v=83`. Mismagius reads 47.4 /
-  50.6 / 49.7 (mean 49.2).
-- All aims are retuned for the new bodies and pairs: Flame Burst 88% -> 89.5%, Aqua
-  Tail 78.9% -> 82.3% (Squirtle) and 79.9% -> 85.3% (Psyduck), Cross Chop 77.6% ->
-  81%, Psychic 92.1% -> 96.7%, Thunderbolt 88% -> 88.7%, Razor Leaf 84.8% -> 88.1%
-  (Bulbasaur) and 85.1% -> 88.4% (Oddish), Crunch 90.8% -> 88.8%, Iron Tail 97.3%
-  -> 91.5%, Fire Spin 87.5% -> 89.9%, Dark Pulse 89.9% -> 88.2%, Earthquake 96.4%
-  -> 97.6%, Blizzard 99% -> 95.3%. Mismagius Hex starts at 97.6%.
-- Effect count over the field: 19,078 burns (0.23 a battle) with 74,324 burn ticks
-  (0.89 a battle), 8,706 paralysis (0.10 a battle) with 9,275 skipped turns (0.11 a
-  battle), 17,123 sleeps (0.21 a battle) with 17,003 skipped turns (0.20 a battle),
-  and 32,058 ATK stages (0.39 a battle). Crits were 44,192 in 880,592 landed regular
-  attacks (5.02%); per seed 4.99%, 5.06% and 5.01%.
+- Gate seeds are 987654 and 20261210: both sit under the 6.9 gate (1.7 and 1.9).
+  Seed 424242 reads 2.2. The three-seed mean spread is 1.9, against 2.9 at
+  `?v=84`. All 45 logs read `done: 1848`, `heads: 924`, `badFoe: 0`.
+- The pass: basic forms. Snorunt (#361) replaces Glalie (#362) as the Ice body, and
+  Misdreavus (#200) replaces Mismagius (#429) as the Ghost body, so every added body
+  is the basic form; the evolutions come later. Type, HP, ATK, moves, ability, item
+  and aim stay the same for both, so the rules, chart and aims are the same as
+  `?v=84`, and the 12 other bodies read the same at each seed. The batch seeds each
+  pick's stream with the pick name length, so the two renamed bodies draw fresh
+  rolls. Snorunt: 550 HP, ATK 48, Analytic* (stand-in for Inner Focus), Sitrus
+  Berry, Ice Shard 25 (Ice, priority 1), Headbutt 35 (Colorless), Ice Fang 35 (Ice)
+  and Blizzard 50 (Ice) at 95.3%. It takes 2× from Fire, Fighting and Metal and
+  resists Ice (×0.5); Bulbasaur, Oddish and Sandshrew take 2× from its Ice moves.
+  Misdreavus: 550 HP, ATK 29, Analytic* (stand-in for Levitate), Sitrus Berry,
+  Shadow Sneak 25 (Ghost, priority 1), Swift 35 (Colorless), Night Shade 35 (Ghost)
+  and Hex 50 (Ghost) at 97.6%. It takes 2× from Darkness and Ghost and resists
+  nothing yet; it hits Psychic and Ghost for 2× and Darkness for ×0.5. Gengar's kit
+  stays type, ATK, moves, ability, item and art; his aim stays 88.2% and he reads
+  48.9 / 48.1 / 48.4 (mean 48.5). Snorunt reads 48.5 / 48.3 / 48.3 (mean 48.4) and
+  Misdreavus 48.5 / 47.8 / 48.7 (mean 48.3).
+- Aims (unchanged from `?v=84`): Flame Burst 89.5%, Aqua Tail 82.3% (Squirtle) and
+  85.3% (Psyduck), Cross Chop 81%, Psychic 96.7%, Thunderbolt 88.7%, Razor Leaf 88.1%
+  (Bulbasaur) and 88.4% (Oddish), Crunch 88.8%, Iron Tail 91.5%, Fire Spin 89.9%,
+  Dark Pulse 88.2%, Earthquake 97.6%, Blizzard 95.3%, Hex 97.6%.
+- Effect count over the field: 19,082 burns (0.23 a battle) with 74,404 burn ticks
+  (0.89 a battle), 8,690 paralysis (0.10 a battle) with 9,289 skipped turns (0.11 a
+  battle), 17,133 sleeps (0.21 a battle) with 17,010 skipped turns (0.20 a battle),
+  and 32,075 ATK stages (0.39 a battle). Crits were 44,024 in 880,831 landed regular
+  attacks (5.00%); per seed 4.99%, 5.01% and 5.00%.
 - Pairs over three seeds, pooled both sides: Pikachu vs Sandshrew 1.3% (10/792),
-  Pikachu vs Squirtle 100% (792/792), Mismagius vs Mew 99.6% (789/792), Mismagius
-  vs Gengar and Tyranitar 0% (0/792), and Mismagius vs Steelix 14.1% (112/792).
-  Charmander vs Glalie and Steelix vs Glalie are 100% (792/792), and Bulbasaur vs
-  Glalie 0.5% (4/792). Pairs over 20 points from even (over 70% or under 30%): 67
+  Pikachu vs Squirtle 100% (792/792), Misdreavus vs Mew 99.7% (790/792), Misdreavus
+  vs Gengar and Tyranitar 0% (0/792), Misdreavus vs Steelix 13.3% (105/792) and
+  Misdreavus vs Snorunt 22.0% (174/792). Charmander vs Snorunt and Steelix vs
+  Snorunt are 100% (792/792), Bulbasaur vs Snorunt 0.1% (1/792) and Oddish vs
+  Snorunt 0.3% (2/792). Pairs over 20 points from even (over 70% or under 30%): 67
   of 105, against 64 of 91 at `?v=83`. For the existing 14 bodies it is 59 of 91
-  (was 64 of 91 at `?v=83`); 8 of the 14 Mismagius pairs are over 20 points.
+  (was 64 of 91 at `?v=83`); 8 of the 14 Misdreavus pairs are over 20 points.
 
 ## Balance status
 
-- No open balance step. The three-seed spreads are 2.5 / 3.5 / 2.7 (mean 2.9),
+- No open balance step. The three-seed spreads are 1.7 / 1.9 / 2.2 (mean 1.9),
   under the 6.9 gate at both gate seeds.
 - Read three seeds before calling a 0.3-point change real: one seed carries about
   1.3 points of width here. Use `node tools/three-seed-field.cjs`. One cell carries
@@ -170,13 +174,13 @@ screenshots/          check images, not part of the game, ignored by git
   neutral, and 0.5× with STAB is 0.75× neutral. Aim and stat tuning balance the
   average; they do not even the pairs. Pairs over 20 points from even, pooled both
   sides: 67 of 105, against 64 of 91 at `?v=83` (59 of 91 for the existing 14
-  bodies, and 8 of 14 Mismagius pairs). The one remaining missing type (Fairy) is
+  bodies, and 8 of 14 Misdreavus pairs). The one remaining missing type (Fairy) is
   the next lever on pairs.
 - Status and stat stages are not luck-neutral: the type effects and the ATK stages
   shift bodies by type, so all aims are retuned to keep the average near the middle.
-  Ghost adds another type with no status effect. Glalie is the low body (46.8 / 48.3
-  / 47.5) and Mismagius the high one (47.4 / 50.6 / 49.7); all 15 bodies sit inside
-  46.8 to 50.6.
+  Ghost adds another type with no status effect. Squirtle is the low body on the
+  three-seed mean (47.8) and Bulbasaur and Vulpix are the high ones (48.8); all 15
+  bodies sit inside 47.0 to 49.3 across the three seeds.
 - Critical hits are luck, not a balance lever: spreads went from 4.8 / 5.2 / 4.0
   (mean 4.7) to 4.9 / 4.7 / 5.3 (mean 5.0), and pairs over 20 points from even from
   38 to 36 of 66.
@@ -225,11 +229,20 @@ passive number (item, defence) can go early if a body needs a lever now.
       2.9), both gate seeds under 6.9; 45 logs read done 1848, heads 924, badFoe 0;
       67 of 105 pairs over 20 points from even (pooled both sides; 59 of 91 for the
       existing 14 bodies, 8 of 14 Mismagius pairs).
+- [x] Basic forms for the new bodies. Shipped `?v=85`: Snorunt (#361) replaces Glalie
+      (#362) as the Ice body and Misdreavus (#200) replaces Mismagius (#429) as the
+      Ghost body; type, HP, ATK, moves, ability, item and aims stay the same. The 12
+      other bodies read the same as `?v=84`; the renamed bodies draw fresh rolls.
+      Gengar's kit unchanged. Spreads 1.7 / 1.9 / 2.2 (mean 1.9), both gate seeds
+      under 6.9; 45 logs read done 1848, heads 924, badFoe 0; 67 of 105 pairs over
+      20 points from even.
 
 Other levers, no fixed order:
 
 - [ ] Next missing type: Fairy. Ground is in at `?v=82`, Ice at `?v=83` and Ghost
-      at `?v=84`.
+      at `?v=84`; the new Ice and Ghost bodies are basic forms from `?v=85`.
+- [ ] Evolutions. The new bodies are the basic form of their line; evolved forms
+      such as Glalie (from Snorunt) and Mismagius (from Misdreavus) come later.
 - [ ] Story mode. A run of battles in a set order, with short story beats between
       them. Needs a scope first: how many battles, if HP or the team carries over,
       and if choices branch.
@@ -273,8 +286,8 @@ Rules for the list:
 - [x] Real phone check: the user checked the Android phone at `?v=81`; the Install
       button, real app icon and offline play look good.
 - [ ] Nine abilities are stand-ins: Mew (Synchronize), Pikachu (Static), Machop
-      (Guts), Gengar (Cursed Body), Sandshrew (Sand Veil), Glalie (Inner Focus) and
-      Mismagius (Levitate) carry Analytic; Tyranitar (Sand Stream) and Steelix
+      (Guts), Gengar (Cursed Body), Sandshrew (Sand Veil), Snorunt (Inner Focus) and
+      Misdreavus (Levitate) carry Analytic; Tyranitar (Sand Stream) and Steelix
       (Sturdy) carry Heatproof. Status now exists, so Synchronize and Guts can use
       it; Static needs contact, Cursed Body move disable, Sand Stream weather, Sand
       Veil evasion or weather, Inner Focus flinching, Levitate a Ground immunity and
@@ -326,7 +339,17 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
 
 ## Recently shipped
 
-- `?v=84`: Ghost type and Mismagius (#429), the third missing type. Ghost hits
+- `?v=85`: Basic forms for the two new bodies. Snorunt (#361) replaces Glalie (#362)
+  as the Ice body, and Misdreavus (#200) replaces Mismagius (#429) as the Ghost
+  body, so every added body is the basic form. Type, HP, ATK, moves, ability, item
+  and aims stay the same; the 12 other bodies read the same as `?v=84`, and the two
+  renamed bodies draw fresh rolls (the batch seeds each pick with the pick name
+  length). Gengar's kit unchanged (aim 88.2%). Field 1.7 / 1.9 / 2.2 (mean 1.9), both
+  gate seeds under 6.9; 45 logs valid; 67 of 105 pairs over 20 points from even
+  (59 of 91 for the existing 14 bodies and 8 of 14 Misdreavus pairs). `sw.js` cache
+  has 45 files (32 sprite cuts).
+- `?v=84`: Ghost type and Mismagius (#429, replaced by Misdreavus at `?v=85`), the
+  third missing type. Ghost hits
   Psychic and Ghost for ×2 and Darkness for ×0.5; Darkness hits Ghost for ×2 and
   Ghost hits Ghost for ×2. Poison and Bug have no bodies, and 0× immunities stay
   off, so Colorless and Fighting on Ghost and Ghost on Colorless are neutral. Ghost
@@ -337,7 +360,8 @@ node tools/art-box.cjs --write                write sprite boxes after a drawing
   over 20 points from even (59 of 91 for the existing 14 bodies and 8 of 14
   Mismagius pairs), against 64 of 91 at `?v=83`. `sw.js` cache has 45 files (32
   sprite cuts).
-- `?v=83`: Ice type and Glalie (#362), the second missing type. Ice hits Grass and
+- `?v=83`: Ice type and Glalie (#362, replaced by Snorunt at `?v=85`), the second
+  missing type. Ice hits Grass and
   Ground for ×2 and Fire, Water, Ice and Metal for ×0.5; Fire, Fighting and Metal
   hit Ice for ×2; Ice resists Ice for ×0.5; Flying and Dragon wait for bodies of
   those types. Ice moves add no status or stage. Glalie: 550 HP, ATK 48, Analytic*

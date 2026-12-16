@@ -6,7 +6,7 @@
 // with a white tile and a small Chrome badge.
 //
 // The page registers this file as sw.js?v=<build>, with the same number as the
-// asset queries in index.html (for example js/game.js?v=84). Each build gets its
+// asset queries in index.html (for example js/game.js?v=85). Each build gets its
 // own cache, named with that number. The cache holds fresh copies of the page,
 // code, icons and sprites, with the build number on every asset URL.
 // Online page loads go to the network first, so a new build starts at once.
@@ -21,15 +21,15 @@ const SPRITES = [
   'Bulbasaur001B.png', 'Bulbasaur001F.png',
   'Charmander004B.png', 'Charmander004F.png',
   'Gengar094B.png', 'Gengar094F.png',
-  'Glalie362B.png', 'Glalie362F.png',
   'Machop066B.png', 'Machop066F.png',
   'MegaBlastoise009B.png', 'MegaBlastoise009F.png',
   'Mew151B.png', 'Mew151F.png',
-  'Mismagius429B.png', 'Mismagius429F.png',
+  'Misdreavus200B.png', 'Misdreavus200F.png',
   'Oddish043B.png', 'Oddish043F.png',
   'Pikachu025B.png', 'Pikachu025F.png',
   'Psyduck054B.png', 'Psyduck054F.png',
   'Sandshrew027B.png', 'Sandshrew027F.png',
+  'Snorunt361B.png', 'Snorunt361F.png',
   'Squirtle007B.png', 'Squirtle007F.png',
   'Steelix208B.png', 'Steelix208F.png',
   'Tyranitar248B.png', 'Tyranitar248F.png',
