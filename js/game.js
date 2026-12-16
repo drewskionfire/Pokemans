@@ -2,7 +2,7 @@
 
 (function () {
   // Build version, taken from this script's own ?v= query in index.html
-  // (for example js/game.js?v=81). The service worker and every sprite URL use
+  // (for example js/game.js?v=82). The service worker and every sprite URL use
   // the same number, so saved files always match the page.
   const BUILD_VERSION = (function () {
     const el = document.currentScript || document.querySelector('script[src*="js/game.js"]');
@@ -20,7 +20,7 @@
   // user's type (STAB). The old five-hit chart had a single type chain; this table
   // follows docs/reference/pokemondb-types.md for the types in this game.
   // 0x immunities are left out for now: the batch always clicks the strongest move,
-  // so Psychic on Darkness is neutral here instead of 0x.
+  // so Psychic on Darkness and Lightning on Ground are neutral here instead of 0x.
   const STAB = 1.5;
   // CRITICAL HITS, December 2026. Each landed regular move has a 5% chance to deal
   // x1.5 damage. The crit roll comes after the accuracy check, so a miss cannot crit,
@@ -37,6 +37,7 @@
   // time: a new status does not replace an old one. Burn and paralysis last until
   // the battle ends; sleep skips one turn and then wakes. Like crits, the roll
   // comes after the accuracy check and Squirtle's special never adds an effect.
+  // Ground moves add no status or stat stage in this pass.
   const BURN_CHANCE = 0.12;
   const PARA_CHANCE = 0.1;
   const SLEEP_CHANCE = 0.06;
@@ -57,17 +58,20 @@
   };
   // Outer key is the move's type, inner key is the defender's type. Only entries
   // that differ from 1 are listed. Colorless = Normal, Lightning = Electric,
-  // Darkness = Dark, Metal = Steel.
+  // Darkness = Dark, Metal = Steel. Ground joined the chart in December 2026 with
+  // Sandshrew: 2x on Fire, Lightning and Metal; 0.5x on Grass; Water and Grass hit
+  // Ground for 2x. Lightning on Ground stays neutral because 0x immunities are off.
   const TYPE_CHART = {
     Colorless: { Metal: 0.5 },
     Fire: { Grass: 2, Metal: 2, Fire: 0.5, Water: 0.5, Dragon: 0.5 },
-    Water: { Fire: 2, Water: 0.5, Grass: 0.5, Dragon: 0.5 },
+    Water: { Fire: 2, Ground: 2, Water: 0.5, Grass: 0.5, Dragon: 0.5 },
     Lightning: { Water: 2, Grass: 0.5, Lightning: 0.5, Dragon: 0.5 },
-    Grass: { Water: 2, Fire: 0.5, Grass: 0.5, Metal: 0.5, Dragon: 0.5 },
+    Grass: { Water: 2, Ground: 2, Fire: 0.5, Grass: 0.5, Metal: 0.5, Dragon: 0.5 },
     Fighting: { Colorless: 2, Darkness: 2, Metal: 2, Psychic: 0.5 },
     Psychic: { Fighting: 2, Psychic: 0.5, Metal: 0.5 },
     Darkness: { Psychic: 2, Fighting: 0.5, Darkness: 0.5 },
     Metal: { Fire: 0.5, Water: 0.5, Lightning: 0.5, Metal: 0.5 },
+    Ground: { Fire: 2, Lightning: 2, Metal: 2, Grass: 0.5 },
     Dragon: { Dragon: 2, Metal: 0.5 }
   };
 
@@ -145,6 +149,29 @@
   // reads 49.5 / 48.5 / 48.6. The batch counted 15,522 burns (60,789 burn ticks),
   // 6,979 paralysis (7,379 skipped turns), 14,139 sleeps (14,033 skipped turns) and
   // 24,797 ATK stages; crits stayed 4.99% in 579,422 landed regular attacks.
+  // GROUND TYPE, December 2026: the first missing type joins the chart with
+  // Sandshrew (#27). Ground moves hit Fire, Lightning and Metal for 2x and Grass
+  // for 0.5x; Water and Grass hit Ground for 2x. Lightning on Ground stays neutral
+  // while 0x immunities are off. Ground moves add no status or stat stage. Pikachu
+  // gains his first real weakness: his card label and battle HUD list Weak: Ground
+  // x2. Sandshrew has 550 HP, ATK 29, Analytic (stand-in for Sand Veil), Sitrus
+  // Berry, and Earthquake 50 at 91.4%. Steelix takes 2x from Ground and Iron Tail
+  // is already at 100%, so his HP goes 555 -> 590 (still a 7-hit body at 90 neutral
+  // STAB DMG). Every best-move aim is retuned for the new bodies and pairs: Flame
+  // Burst 87.8 -> 92.3%, Aqua Tail 94.5 -> 85.7% (Squirtle), Cross Chop 82 -> 80.8%,
+  // Psychic 95 -> 91.6%, Thunderbolt 83.5 -> 86.2%, Razor Leaf 88.8 -> 80.2%
+  // (Bulbasaur) and 89.5 -> 79.4% (Oddish), Crunch 91.5 -> 89.2%, Fire Spin 87.5 ->
+  // 92.3%, Aqua Tail 96 -> 87.9% (Psyduck), Dark Pulse 90.5 -> 88.1%. Steelix Iron
+  // Tail stays 100%; Sandshrew Earthquake starts at 91.4%. Gengar keeps his kit:
+  // type, ATK, moves, ability, item and art; only his aim moves (90.5% -> 88.1%).
+  // At 132 battles per foe the field spreads read 6.0 / 4.8 / 5.6 at seeds 987654 /
+  // 20261210 / 424242 (mean 5.5), under the 6.9 gate at both gate seeds; Gengar
+  // reads 48.2 / 46.1 / 45.4 (mean 46.6), Steelix 44.0 / 45.3 / 45.0, Pikachu 48.9 /
+  // 48.5 / 50.4 and Sandshrew 48.8 / 48.2 / 49.0. Pikachu vs Sandshrew pooled over
+  // three seeds: 2.4% (19/792). Pairs over 20 points from even, pooled both sides:
+  // 43 of 78, against 37 of 66 at ?v=78. The batch counted 16,656 burns (64,904
+  // ticks), 7,800 paralysis (8,500 skips), 14,826 sleeps (14,723 skips) and 27,429
+  // ATK stages; crits were 4.96% in 665,961 landed regular attacks.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -169,7 +196,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.878 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.923 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -194,7 +221,7 @@
         // The status pass lets Water moves burn, and a burn finishes a foe left on
         // 1 HP by Watermageddon at the end of the turn. All aims are retuned for the
         // new effects; Aqua Tail went 98.7% -> 94.5%.
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.945 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.857 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and always leaves
@@ -244,7 +271,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.82 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.808 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -299,7 +326,7 @@
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.95 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.916 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -313,7 +340,8 @@
       ability: 'analytic',
       item: 'sitrus',
       // The first Lightning Pokémon. He gets the weakness hit on Water, so Squirtle
-      // takes one at last. Machop gets the weakness hit on him.
+      // takes one at last. Machop gets the weakness hit on him; the Ground pass adds
+      // his first real weakness, Ground x2 (card label and battle HUD).
       // Cushion HP: 290 is 10 points clear of five 60-damage hits (300), so a small
       // stat change cannot flip a pair by one hit. His best move makes 60 DMG.
       maxHp: 550,
@@ -331,7 +359,7 @@
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.835 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.862 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -360,7 +388,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.888 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.802 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -398,7 +426,7 @@
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.915 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.892 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -430,6 +458,13 @@
     // Metal type takes 2x from Fire and Fighting. ATK 24 -> 48 keeps him in the field
     // without moving his bar: he reads 45.9 / 46.2 / 45.7 at seeds 987654 / 20261210
     // / 424242. Iron Tail stays at 100%.
+    // GROUND PASS, December 2026: Ground hits Metal for 2x, so Sandshrew is a sixth
+    // hard foe on top of Charmander and Vulpix (Fire x2), Squirtle and Psyduck
+    // (Water resists Iron Tail) and Machop (Fighting x2). Iron Tail is already at
+    // 100%, so his aim has no room to move. HP 555 -> 590 with Leftovers is the
+    // lever: it stays a 7-hit body at 90 neutral STAB damage. He reads 44.0 / 45.3 /
+    // 45.0 at seeds 987654 / 20261210 / 424242 (mean 44.8), against 44.8 / 44.6 /
+    // 45.2 (mean 44.9) at ?v=78.
     steelix: {
       id: 'steelix',
       name: 'Steelix',
@@ -442,7 +477,7 @@
       // shrugs off Fire fits the type.
       ability: 'heatproof',
       item: 'leftovers',
-      maxHp: 555,
+      maxHp: 590,
       attack: 48,
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
@@ -477,7 +512,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.875 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.923 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -502,7 +537,7 @@
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.895 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.794 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -527,7 +562,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.96 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.879 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -549,7 +584,9 @@
     // The crit pass changes no field here: he reads 47.2 / 48.0 / 45.9.
     // The status pass adds type effects for every body: his Darkness moves can put
     // the foe to sleep. Only his aim lever moves, Dark Pulse 91.5% -> 90.5%: he
-    // reads 49.5 / 48.5 / 48.6 at seeds 987654 / 20261210 / 424242.
+    // reads 49.5 / 48.5 / 48.6 at seeds 987654 / 20261210 / 424242. The Ground pass
+    // adds Sandshrew and Steelix HP, so his aim moves 90.5% -> 88.1%: he reads 48.2 /
+    // 46.1 / 45.4 at seeds 987654 / 20261210 / 424242.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -563,8 +600,33 @@
       moves: [
         { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Lick', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.905 },
+        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.881 },
         { name: 'Sucker Punch', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
+      ]
+    },
+
+    // The first Ground Pokémon. Ground is the real answer to Lightning, so Pikachu
+    // gets a weakness on his card at last: Ground moves hit him for 2x. Ground also
+    // hits Fire and Metal for 2x (Charmander, Vulpix, Steelix) and is resisted by
+    // Grass (Bulbasaur, Oddish). Water and Grass hit Ground for 2x. The real chart
+    // gives Ground 0x from Lightning, but 0x immunities stay off for now: the batch
+    // always clicks the strongest move. Analytic is a stand-in for Sand Veil, which
+    // needs evasion or weather. Ground moves add no status or stat stage.
+    sandshrew: {
+      id: 'sandshrew',
+      name: 'Sandshrew',
+      dex: 27,
+      type: 'Ground',
+      portraitBg: 'linear-gradient(145deg, #fff8e3, #e9c46a)',
+      ability: 'analytic',
+      item: 'sitrus',
+      maxHp: 550,
+      attack: 29,
+      moves: [
+        { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
+        { name: 'Dig', type: 'Ground', power: 35, accuracy: 1 },
+        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.914 },
+        { name: 'Fury Swipes', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     }
   };

@@ -18,8 +18,8 @@ How to read an entry: **What** it is, **Why** it helps, **Needs** what must exis
 - **Dual types.** Why: more variety from the same roster, and it makes resistances
   stack. Needs: the multiplier rule. Priority: medium.
 - **More types** from `docs/reference/pokemondb-types.md`: Ground (the real answer to
-  Lightning), Ice, Ghost, Fairy. Why: more type pairs means fewer lopsided pairs.
-  Priority: high.
+  Lightning; shipped with Sandshrew in `?v=82`), then Ice, Ghost, Fairy. Why: each
+  missing type gives more bodies a real counter. Priority: high.
 - **A defence for each type.** Tried in December 2026 and not kept: a flat cut breaks
   pairs at five hits. Try it again only after the ten-hit bar. Priority: low until
   then.

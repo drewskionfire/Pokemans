@@ -451,7 +451,47 @@ window.POCKET_ART = {
       <ellipse cx="50" cy="68" rx="22" ry="21" fill="#5a4a9c" stroke="#3b2b66" stroke-width="3"/>
       <path d="M 29 66 Q 14 70 16 82 Q 22 84 26 78" fill="#5a4a9c" stroke="#3b2b66" stroke-width="2.8" stroke-linejoin="round"/>
       <path d="M 71 66 Q 86 70 84 82 Q 78 84 74 78" fill="#5a4a9c" stroke="#3b2b66" stroke-width="2.8" stroke-linejoin="round"/>
-      <circle cx="50" cy="38" r="22" fill="#5a4a9c" stroke="#3b2b66" stroke-width="3"/>`
+      <circle cx="50" cy="38" r="22" fill="#5a4a9c" stroke="#3b2b66" stroke-width="3"/>`,
+
+  // Sandshrew, front view: golden scaled body, pale belly, small ears and claws.
+  sandshrewFront: `
+      <path d="M 66 76 Q 86 82 90 66 Q 80 66 74 72 Z" fill="#f0c34a" stroke="#8a6416" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 32 20 L 28 4 L 44 14 Z" fill="#f0c34a" stroke="#8a6416" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 68 20 L 72 4 L 56 14 Z" fill="#f0c34a" stroke="#8a6416" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="85" rx="10" ry="5.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <ellipse cx="60" cy="85" rx="10" ry="5.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <path d="M 31 87 L 27 92 M 37 88 L 35 93" fill="none" stroke="#f8f2e2" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 69 87 L 73 92 M 63 88 L 65 93" fill="none" stroke="#f8f2e2" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="50" cy="67" rx="20" ry="18" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <ellipse cx="50" cy="70" rx="11" ry="12" fill="#fbe7b0" stroke="#c9a24a" stroke-width="2"/>
+      <path d="M 42 65 Q 50 68 58 65 M 41 72 Q 50 75 59 72" fill="none" stroke="#d8b45f" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="26" cy="62" rx="7" ry="8.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <ellipse cx="74" cy="62" rx="7" ry="8.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <path d="M 22 66 L 18 71 M 27 68 L 25 73" fill="none" stroke="#f8f2e2" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 78 66 L 82 71 M 73 68 L 75 73" fill="none" stroke="#f8f2e2" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="50" cy="33" r="21" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <path d="M 34 23 Q 41 29 48 24 M 52 24 Q 59 29 66 23 M 40 17 Q 47 21 54 17" fill="none" stroke="#c4952c" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="42" cy="34" rx="3.4" ry="4.8" fill="#3a2a12"/>
+      <circle cx="40.8" cy="32.2" r="1.4" fill="#ffffff"/>
+      <ellipse cx="58" cy="34" rx="3.4" ry="4.8" fill="#3a2a12"/>
+      <circle cx="56.8" cy="32.2" r="1.4" fill="#ffffff"/>
+      <ellipse cx="50" cy="43" rx="10" ry="6" fill="#fbe7b0" stroke="#c9a24a" stroke-width="2"/>
+      <ellipse cx="50" cy="39.5" rx="2" ry="1.5" fill="#3a2a12"/>
+      <path d="M 45 45 Q 50 48 55 45" fill="none" stroke="#8a6416" stroke-width="2.2" stroke-linecap="round"/>`,
+
+  // Sandshrew, back view: the brick-patterned back, small ears and tail.
+  sandshrewBack: `
+      <path d="M 34 76 Q 14 82 10 66 Q 20 66 26 72 Z" fill="#f0c34a" stroke="#8a6416" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 32 20 L 28 4 L 44 14 Z" fill="#f0c34a" stroke="#8a6416" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 68 20 L 72 4 L 56 14 Z" fill="#f0c34a" stroke="#8a6416" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="85" rx="10" ry="5.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <ellipse cx="60" cy="85" rx="10" ry="5.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <ellipse cx="50" cy="67" rx="21" ry="19" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <path d="M 33 60 Q 50 54 67 60 M 30 70 Q 50 65 70 70 M 36 79 Q 50 75 64 79 M 40 54 L 40 84 M 50 51 L 50 86 M 60 54 L 60 84" fill="none" stroke="#c4952c" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="25" cy="63" rx="7" ry="8.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <ellipse cx="75" cy="63" rx="7" ry="8.5" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <circle cx="50" cy="33" r="21" fill="#f0c34a" stroke="#8a6416" stroke-width="3"/>
+      <path d="M 35 22 Q 42 27 49 23 M 51 23 Q 58 27 65 22 M 41 14 Q 50 19 59 14" fill="none" stroke="#c4952c" stroke-width="2.2" stroke-linecap="round"/>`
 };
 
 // The foe faces the player, so its Mega Blastoise needs a front view. It follows the
@@ -542,5 +582,7 @@ window.POCKET_ART_BOX = {
   psyduckBack: '0.35 -1.00 99.30 99.30',
   gengarFront: '8.85 13.50 82.30 82.30',
   gengarBack: '4.95 5.70 90.10 90.10',
+  sandshrewFront: '7.30 1.50 93.70 93.70',
+  sandshrewBack: '0.25 1.50 91.50 91.50',
   megaBlastoiseFront: '-1.10 -1.39 104.20 104.20',
 };

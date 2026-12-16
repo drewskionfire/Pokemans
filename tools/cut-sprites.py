@@ -39,7 +39,7 @@ PAD = 1
 # name, dex
 ROSTER = [
     ("Bulbasaur", 1), ("Charmander", 4), ("Squirtle", 7), ("Pikachu", 25),
-    ("Vulpix", 37), ("Oddish", 43), ("Psyduck", 54), ("Machop", 66),
+    ("Sandshrew", 27), ("Vulpix", 37), ("Oddish", 43), ("Psyduck", 54), ("Machop", 66),
     ("Mew", 151), ("Steelix", 208), ("Tyranitar", 248),
 ]
 

@@ -92,7 +92,7 @@ const ABILITIES = readBlock('ABILITIES');
 const ITEMS = readBlock('ITEMS');
 const ROSTER = readBlock('ROSTER');
 
-// The tool and the game must measure the same twelve, in the same order.
+// The tool and the game must measure the same roster, in the same order.
 const keys = Object.keys(ROSTER);
 if (keys.length !== ORDER.length || keys.some((k, i) => k !== ORDER[i])) {
   throw new Error(
@@ -337,7 +337,7 @@ function main() {
   const clean = rows.filter((r) => !r.pointA && !r.pointD && !r.misses.length);
 
   console.log('Cliff report. No game file changes.');
-  console.log('12 bodies, ' + rows.length + ' ordered pairs. Strongest move each side, mean damage, items on.');
+  console.log(ORDER.length + ' bodies, ' + rows.length + ' ordered pairs. Strongest move each side, mean damage, items on.');
   console.log('Hit counts and +1: no turn-order bonus. Miss race: Analytic +4 for the side that moves second.');
   console.log('Out: low-HP boosts, Squirtle special, crits (5% at x1.5), status, ATK stages. A miss = that side misses its first move.');
   console.log('');
