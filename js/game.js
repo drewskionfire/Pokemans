@@ -2,7 +2,7 @@
 
 (function () {
   // Build version, taken from this script's own ?v= query in index.html
-  // (for example js/game.js?v=86). The service worker and every sprite URL use
+  // (for example js/game.js?v=87). The service worker and every sprite URL use
   // the same number, so saved files always match the page.
   const BUILD_VERSION = (function () {
     const el = document.currentScript || document.querySelector('script[src*="js/game.js"]');
@@ -278,6 +278,34 @@
   // Pikachu vs Squirtle 99.5% (788/792). Pairs over 20 points from even, pooled
   // both sides: 76 of 120 (existing 15-body pairs 68 of 105, Snubbull 8 of 15),
   // against 67 of 105 at ?v=85.
+  // PAIR PASS, December 2026: the first pass on the lopsided pairs, with HP, ATK
+  // and aim only. No HP or ATK value changes; every best-move aim is retuned and
+  // Gengar's kit stays as it is (type, ATK 28, HP 550, moves, ability, item, art,
+  // Dark Pulse 90.4%). The 56 unequal-multiplier (type-locked) pairs all sit over
+  // 40 points from even and stay there: a 2x STAB hit is 3x neutral (4 hits on
+  // the bar) and a 0.5x STAB hit is 0.75x neutral (14 hits), so HP, ATK and aim
+  // do not move them (Snubbull vs Machop, Gengar and Tyranitar stay 100%,
+  // Pikachu vs Squirtle 99.5%, Snubbull vs Steelix and Vulpix 0%). Aim retuning
+  // for the 64 equal-multiplier pairs fixed 8 of the 20 that sat over 20 points
+  // from even: Vulpix vs Misdreavus 22.0 -> 16.2, Machop vs Sandshrew 25.1 ->
+  // 19.7, Squirtle vs Psyduck 21.6 -> 16.5, Psyduck vs Misdreavus 22.5 -> 18.1,
+  // Tyranitar vs Steelix 21.5 -> 17.7, Machop vs Misdreavus 22.7 -> 19.3,
+  // Charmander vs Misdreavus 23.2 -> 19.8 and Gengar vs Snorunt 22.2 -> 19.2
+  // (pooled both sides over three seeds). The cost is field spread: 5.5 / 4.3 /
+  // 4.8 at seeds 987654 / 20261210 / 424242 (mean 4.9), both gate seeds under
+  // 6.9; the mean spread at ?v=86 was 2.9. Aims: Flame Burst 85.7 -> 88.1%, Aqua
+  // Tail 87.9 -> 88.3% (Squirtle) and 89.8 -> 91.6% (Psyduck), Cross Chop 83.7
+  // -> 86%, Psychic 96.4 -> 96.3%, Thunderbolt 89 -> 89.5%, Razor Leaf 90 ->
+  // 89.7% (Bulbasaur) and 90.1 -> 90.4% (Oddish), Crunch 91.8 -> 91%, Iron Tail
+  // 86.1 -> 83.1%, Fire Spin 85.9 -> 88.8%, Earthquake 99.2 -> 98.1%, Blizzard
+  // 94.3 -> 93%, Hex 98 -> 97.7%, Play Rough 97 -> 97.9%; Dark Pulse stays
+  // 90.4%. At 132 battles per foe Gengar reads 48.2 / 47.0 / 49.4 (mean 48.2);
+  // pairs over 20 points from even, pooled both sides: 68 of 120, against 76 of
+  // 120 at ?v=86 (equal-multiplier pairs 12 of 64, against 20 of 64; all pairs
+  // over 40 points: 56, against 55, all type-locked). The batch counted 20,842
+  // burns (79,879 ticks), 8,921 paralysis (9,354 skips), 18,524 sleeps (18,398
+  // skips) and 34,331 ATK stages; crits were 4.99% in 1,011,403 landed regular
+  // attacks. All 48 logs read done 1980, heads 990, badFoe 0.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -302,7 +330,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.857 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.881 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -327,7 +355,7 @@
         // The status pass lets Water moves burn, and a burn finishes a foe left on
         // 1 HP by Watermageddon at the end of the turn. All aims are retuned for the
         // new effects; Aqua Tail went 98.7% -> 94.5%.
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.879 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.883 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and always leaves
@@ -377,7 +405,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.837 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.86 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -432,7 +460,7 @@
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.964 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.963 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -465,7 +493,7 @@
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.89 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.895 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -494,7 +522,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.9 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.897 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -532,7 +560,7 @@
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.918 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.91 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -591,7 +619,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.861 },
+        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.831 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -621,7 +649,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.859 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.888 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -646,7 +674,7 @@
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.901 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.904 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -671,7 +699,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.898 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.916 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -702,6 +730,8 @@
     // Mismagius for Misdreavus and changes no aim, so he still reads 48.9 / 48.1 /
     // 48.4. The Fairy pass adds Snubbull and Fairy, so his aim moves 88.2% ->
     // 90.4%: he reads 48.1 / 47.5 / 49.3 at seeds 987654 / 20261210 / 424242.
+    // The pair pass changes no aim for him (Dark Pulse stays 90.4%): he reads
+    // 48.2 / 47.0 / 49.4 at seeds 987654 / 20261210 / 424242.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -740,7 +770,7 @@
       moves: [
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
         { name: 'Dig', type: 'Ground', power: 35, accuracy: 1 },
-        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.992 },
+        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.981 },
         { name: 'Fury Swipes', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -771,7 +801,7 @@
         { name: 'Ice Shard', type: 'Ice', power: 25, accuracy: 1, priority: 1 },
         { name: 'Headbutt', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Ice Fang', type: 'Ice', power: 35, accuracy: 1 },
-        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.943 }
+        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.93 }
       ]
     },
 
@@ -801,7 +831,7 @@
         { name: 'Shadow Sneak', type: 'Ghost', power: 25, accuracy: 1, priority: 1 },
         { name: 'Swift', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Night Shade', type: 'Ghost', power: 35, accuracy: 1 },
-        { name: 'Hex', type: 'Ghost', power: 50, accuracy: 0.98 }
+        { name: 'Hex', type: 'Ghost', power: 50, accuracy: 0.977 }
       ]
     },
 
@@ -829,7 +859,7 @@
         { name: 'Fake Out', type: 'Colorless', power: 25, accuracy: 1, priority: 1 },
         { name: 'Headbutt', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Fairy Wind', type: 'Fairy', power: 35, accuracy: 1 },
-        { name: 'Play Rough', type: 'Fairy', power: 50, accuracy: 0.97 }
+        { name: 'Play Rough', type: 'Fairy', power: 50, accuracy: 0.979 }
       ]
     }
   };

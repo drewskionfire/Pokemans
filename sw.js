@@ -6,7 +6,7 @@
 // with a white tile and a small Chrome badge.
 //
 // The page registers this file as sw.js?v=<build>, with the same number as the
-// asset queries in index.html (for example js/game.js?v=86). Each build gets its
+// asset queries in index.html (for example js/game.js?v=87). Each build gets its
 // own cache, named with that number. The cache holds fresh copies of the page,
 // code, icons and sprites, with the build number on every asset URL.
 // Online page loads go to the network first, so a new build starts at once.
