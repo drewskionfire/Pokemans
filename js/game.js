@@ -2,7 +2,7 @@
 
 (function () {
   // Build version, taken from this script's own ?v= query in index.html
-  // (for example js/game.js?v=83). The service worker and every sprite URL use
+  // (for example js/game.js?v=84). The service worker and every sprite URL use
   // the same number, so saved files always match the page.
   const BUILD_VERSION = (function () {
     const el = document.currentScript || document.querySelector('script[src*="js/game.js"]');
@@ -37,7 +37,7 @@
   // time: a new status does not replace an old one. Burn and paralysis last until
   // the battle ends; sleep skips one turn and then wakes. Like crits, the roll
   // comes after the accuracy check and Squirtle's special never adds an effect.
-  // Ground and Ice moves add no status or stat stage in this pass.
+  // Ground, Ice and Ghost moves add no status or stat stage.
   const BURN_CHANCE = 0.12;
   const PARA_CHANCE = 0.1;
   const SLEEP_CHANCE = 0.06;
@@ -64,7 +64,10 @@
   // Ice joined the chart in December 2026 with Glalie: 2x on Grass and Ground;
   // 0.5x on Fire, Water, Ice and Metal; Fire, Fighting and Metal hit Ice for 2x and
   // Ice resists Ice for 0.5x. Flying and Dragon are left out until a body has
-  // those types.
+  // those types. Ghost joined in December 2026 with Mismagius: 2x on Psychic and
+  // Ghost, 0.5x on Darkness; Darkness hits Ghost for 2x and Ghost hits Ghost for 2x.
+  // Poison and Bug, which Ghost resists, have no bodies yet; 0x immunities stay
+  // off, so Colorless and Fighting on Ghost and Ghost on Colorless are neutral.
   const TYPE_CHART = {
     Colorless: { Metal: 0.5 },
     Fire: { Grass: 2, Ice: 2, Metal: 2, Fire: 0.5, Water: 0.5, Dragon: 0.5 },
@@ -73,7 +76,8 @@
     Grass: { Water: 2, Ground: 2, Fire: 0.5, Grass: 0.5, Metal: 0.5, Dragon: 0.5 },
     Fighting: { Colorless: 2, Ice: 2, Darkness: 2, Metal: 2, Psychic: 0.5 },
     Psychic: { Fighting: 2, Psychic: 0.5, Metal: 0.5 },
-    Darkness: { Psychic: 2, Fighting: 0.5, Darkness: 0.5 },
+    Darkness: { Psychic: 2, Ghost: 2, Fighting: 0.5, Darkness: 0.5 },
+    Ghost: { Psychic: 2, Ghost: 2, Darkness: 0.5 },
     Metal: { Ice: 2, Fire: 0.5, Water: 0.5, Lightning: 0.5, Metal: 0.5 },
     Ground: { Fire: 2, Lightning: 2, Metal: 2, Grass: 0.5 },
     Ice: { Grass: 2, Ground: 2, Fire: 0.5, Water: 0.5, Ice: 0.5, Metal: 0.5 },
@@ -203,6 +207,32 @@
   // 1.4% (11/792); Pikachu vs Squirtle 99.7% (790/792); Charmander vs Glalie 100%
   // and Bulbasaur vs Glalie 0.3%. Pairs over 20 points from even, pooled both
   // sides: 64 of 91 (existing 13-body pairs 51 of 78), against 43 of 78 at ?v=82.
+  // GHOST TYPE, December 2026: the third missing type joins the chart with
+  // Mismagius (#429). Ghost moves hit Psychic and Ghost for 2x and Darkness for
+  // 0.5x; Darkness hits Ghost for 2x and Ghost hits Ghost for 2x. Poison and Bug,
+  // which Ghost resists, have no bodies yet, and 0x immunities stay off, so
+  // Colorless and Fighting on Ghost and Ghost on Colorless are neutral. Ghost moves
+  // add no status or stat stage. Mismagius has 550 HP, ATK 29, Analytic (stand-in
+  // for Levitate), Sitrus Berry, and Hex 50 at 97.6%. Level with the standard body,
+  // Hex makes 60 base (90 neutral STAB). Every best-move aim is retuned: Flame
+  // Burst 88 -> 89.5%, Aqua Tail 78.9 -> 82.3% (Squirtle), Cross Chop 77.6 -> 81%,
+  // Psychic 92.1 -> 96.7%, Thunderbolt 88 -> 88.7%, Razor Leaf 84.8 -> 88.1%
+  // (Bulbasaur) and 85.1 -> 88.4% (Oddish), Crunch 90.8 -> 88.8%, Iron Tail 97.3 ->
+  // 91.5%, Fire Spin 87.5 -> 89.9%, Aqua Tail 79.9 -> 85.3% (Psyduck), Dark Pulse
+  // 89.9 -> 88.2%, Earthquake 96.4 -> 97.6%, Blizzard 99 -> 95.3%. Gengar keeps his
+  // kit: type, ATK, moves, ability, item and art; only his aim moves (89.9% ->
+  // 88.2%). At 132 battles per foe the field spreads read 2.5 / 3.5 / 2.7 at seeds
+  // 987654 / 20261210 / 424242 (mean 2.9), under the 6.9 gate at both gate seeds;
+  // Gengar reads 48.9 / 48.1 / 48.4, Mismagius 47.4 / 50.6 / 49.7, Mew 49.1 / 47.6
+  // / 49.1, Tyranitar 48.2 / 48.4 / 47.7, Steelix 48.6 / 47.8 / 48.9 and Glalie
+  // 46.8 / 48.3 / 47.5. The batch counted 19,078 burns (74,324 ticks), 8,706
+  // paralysis (9,275 skips), 17,123 sleeps (17,003 skips) and 32,058 ATK stages;
+  // crits were 5.02% in 880,592 landed regular attacks. Pikachu vs Sandshrew pooled
+  // over three seeds: 1.3% (10/792); Pikachu vs Squirtle 100% (792/792); Mismagius
+  // vs Mew 99.6% (789/792), Mismagius vs Gengar and Tyranitar 0% (0/792), Mismagius
+  // vs Steelix 14.1% (112/792). Pairs over 20 points from even, pooled both sides:
+  // 67 of 105 (existing 14-body pairs 59 of 91, Mismagius 8 of 14), against 64 of
+  // 91 at ?v=83.
   const ROSTER = {
     charmander: {
       id: 'charmander',
@@ -227,7 +257,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.88 },
+        { name: 'Flame Burst', type: 'Fire', power: 50, accuracy: 0.895 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -252,7 +282,7 @@
         // The status pass lets Water moves burn, and a burn finishes a foe left on
         // 1 HP by Watermageddon at the end of the turn. All aims are retuned for the
         // new effects; Aqua Tail went 98.7% -> 94.5%.
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.789 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.823 },
         { name: 'Aqua Jet', type: 'Water', power: 25, accuracy: 1, priority: 1 }
       ],
       // Special: unlocks when the foe drops below 25% of its HP and always leaves
@@ -302,7 +332,7 @@
       moves: [
         { name: 'Karate Chop', type: 'Fighting', power: 40, accuracy: 1 },
         { name: 'Mega Punch', type: 'Colorless', power: 35, accuracy: 0.95 },
-        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.776 },
+        { name: 'Cross Chop', type: 'Fighting', power: 50, accuracy: 0.81 },
         { name: 'Mach Punch', type: 'Fighting', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -357,7 +387,7 @@
       moves: [
         { name: 'Confusion', type: 'Psychic', power: 40, accuracy: 1 },
         { name: 'Pound', type: 'Colorless', power: 35, accuracy: 1 },
-        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.921 },
+        { name: 'Psychic', type: 'Psychic', power: 51, accuracy: 0.967 },
         { name: 'Swift', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -390,7 +420,7 @@
         // which is where the bottom of the field needed the lift. His best move makes 60 DMG
         // and five hits are 300 against a 290 HP bar, so ATK is left alone: ATK 27
         // would make it 59, five hits of 295, and that is a coin toss.
-        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.88 },
+        { name: 'Thunderbolt', type: 'Lightning', power: 50, accuracy: 0.887 },
         { name: 'Volt Tackle', type: 'Lightning', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -419,7 +449,7 @@
       moves: [
         { name: 'Vine Whip', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.848 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.881 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -457,7 +487,7 @@
       moves: [
         { name: 'Dark Pulse', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.908 },
+        { name: 'Crunch', type: 'Darkness', power: 49, accuracy: 0.888 },
         { name: 'Feint Attack', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -516,7 +546,7 @@
       moves: [
         { name: 'Slam', type: 'Colorless', power: 40, accuracy: 0.95 },
         { name: 'Crunch', type: 'Darkness', power: 45, accuracy: 0.95 },
-        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.973 },
+        { name: 'Iron Tail', type: 'Metal', power: 52, accuracy: 0.915 },
         { name: 'Bind', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -546,7 +576,7 @@
       moves: [
         { name: 'Ember', type: 'Fire', power: 35, accuracy: 1 },
         { name: 'Quick Attack', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.875 },
+        { name: 'Fire Spin', type: 'Fire', power: 50, accuracy: 0.899 },
         { name: 'Quick Strike', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -571,7 +601,7 @@
       moves: [
         { name: 'Absorb', type: 'Grass', power: 35, accuracy: 1 },
         { name: 'Tackle', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.851 },
+        { name: 'Razor Leaf', type: 'Grass', power: 50, accuracy: 0.884 },
         { name: 'Bullet Seed', type: 'Grass', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -596,7 +626,7 @@
       moves: [
         { name: 'Water Gun', type: 'Water', power: 35, accuracy: 1 },
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.799 },
+        { name: 'Aqua Tail', type: 'Water', power: 52, accuracy: 0.853 },
         { name: 'Quick Attack', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -621,7 +651,9 @@
     // reads 49.5 / 48.5 / 48.6 at seeds 987654 / 20261210 / 424242. The Ground pass
     // adds Sandshrew and Steelix HP, so his aim moves 90.5% -> 88.1%: he reads 48.2 /
     // 46.1 / 45.4 at seeds 987654 / 20261210 / 424242. The Ice pass adds Glalie and
-    // Ice, so his aim moves 88.1% -> 89.9%: he reads 48.6 / 49.9 / 47.8.
+    // Ice, so his aim moves 88.1% -> 89.9%: he reads 48.6 / 49.9 / 47.8. The Ghost
+    // pass adds Mismagius and Ghost, so his aim moves 89.9% -> 88.2%: he reads 48.9 /
+    // 48.1 / 48.4 at seeds 987654 / 20261210 / 424242.
     gengar: {
       id: 'gengar',
       name: 'Gengar',
@@ -635,7 +667,7 @@
       moves: [
         { name: 'Shadow Ball', type: 'Darkness', power: 35, accuracy: 1 },
         { name: 'Lick', type: 'Colorless', power: 30, accuracy: 1 },
-        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.899 },
+        { name: 'Dark Pulse', type: 'Darkness', power: 50, accuracy: 0.882 },
         { name: 'Sucker Punch', type: 'Darkness', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -660,7 +692,7 @@
       moves: [
         { name: 'Scratch', type: 'Colorless', power: 30, accuracy: 1 },
         { name: 'Dig', type: 'Ground', power: 35, accuracy: 1 },
-        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.964 },
+        { name: 'Earthquake', type: 'Ground', power: 50, accuracy: 0.976 },
         { name: 'Fury Swipes', type: 'Colorless', power: 25, accuracy: 1, priority: 1 }
       ]
     },
@@ -687,7 +719,34 @@
         { name: 'Ice Shard', type: 'Ice', power: 25, accuracy: 1, priority: 1 },
         { name: 'Headbutt', type: 'Colorless', power: 35, accuracy: 1 },
         { name: 'Ice Fang', type: 'Ice', power: 35, accuracy: 1 },
-        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.99 }
+        { name: 'Blizzard', type: 'Ice', power: 50, accuracy: 0.953 }
+      ]
+    },
+
+    // The first Ghost Pokémon. Ghost is the real answer to Psychic and Ghost, so Mew
+    // takes 2x from Mismagius and the Ghost mirror is 2x; Gengar and Tyranitar resist
+    // Ghost (0.5x) and land Darkness for 2x. The real chart's 0x entries stay off:
+    // Colorless and Fighting on Ghost and Ghost on Colorless are neutral. Poison and
+    // Bug, which Ghost resists, have no bodies yet, so Mismagius shows no
+    // resistances. Ghost moves add no status or stat stage. Levitate needs a Ground
+    // immunity, so Analytic is the stand-in. The body is the standard 550 HP and ATK
+    // 29: Hex 50 makes 60 base (90 neutral STAB), and aim 97.6% puts Mismagius at
+    // 47.4 / 50.6 / 49.7 across the three seeds.
+    mismagius: {
+      id: 'mismagius',
+      name: 'Mismagius',
+      dex: 429,
+      type: 'Ghost',
+      portraitBg: 'linear-gradient(145deg, #f4ecff, #a78bfa)',
+      ability: 'analytic',
+      item: 'sitrus',
+      maxHp: 550,
+      attack: 29,
+      moves: [
+        { name: 'Shadow Sneak', type: 'Ghost', power: 25, accuracy: 1, priority: 1 },
+        { name: 'Swift', type: 'Colorless', power: 35, accuracy: 1 },
+        { name: 'Night Shade', type: 'Ghost', power: 35, accuracy: 1 },
+        { name: 'Hex', type: 'Ghost', power: 50, accuracy: 0.976 }
       ]
     }
   };

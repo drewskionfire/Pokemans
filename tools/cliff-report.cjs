@@ -7,7 +7,7 @@
 //
 // Run from the repo root:
 //   node tools/cliff-report.cjs            // the flagged pairs and a summary
-//   node tools/cliff-report.cjs --all      // all 132 ordered pairs, one line each
+//   node tools/cliff-report.cjs --all      // all 210 ordered pairs, one line each
 //   node tools/cliff-report.cjs --place    // the current bars at a neutral STAB hit
 //
 // The model, so the numbers can be checked:

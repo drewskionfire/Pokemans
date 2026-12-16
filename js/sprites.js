@@ -518,7 +518,43 @@ window.POCKET_ART = {
       <path d="M 34 36 L 50 24 L 66 36 L 60 58 L 40 58 Z" fill="#4b5b6e" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
       <path d="M 36 64 L 50 54 L 64 64 L 58 78 L 42 78 Z" fill="#334155" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
       <path d="M 50 28 L 50 54 M 50 60 L 50 80" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M 28 44 Q 25 56 29 68 M 72 44 Q 75 56 71 68" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>`
+      <path d="M 28 44 Q 25 56 29 68 M 72 44 Q 75 56 71 68" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>`,
+
+  // Mismagius, front view: purple ghost with a witch-hat crest, red gems and a wavy hem.
+  mismagiusFront: `
+      <path d="M 34 28 L 17 21 L 30 39 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 66 28 L 83 21 L 70 39 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 50 7 L 62 31 L 50 39 L 38 31 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 33 58 Q 16 60 18 73" fill="none" stroke="#2f1d52" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 33 58 Q 16 60 18 73" fill="none" stroke="#7a57b8" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M 67 58 Q 84 60 82 73" fill="none" stroke="#2f1d52" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 67 58 Q 84 60 82 73" fill="none" stroke="#7a57b8" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M 35 53 Q 27 68 34 77 Q 26 86 37 94 Q 44 85 50 94 Q 56 85 63 94 Q 74 86 66 77 Q 73 68 65 53 Q 58 49 50 49 Q 42 49 35 53 Z" fill="#7a57b8" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 42 68 Q 46 73 50 68 Q 54 73 58 68" fill="none" stroke="#5b3d91" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="50" cy="38" rx="22" ry="18" fill="#8a66c8" stroke="#2f1d52" stroke-width="3"/>
+      <path d="M 36 24 Q 50 31 64 24" fill="none" stroke="#5b3d91" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="41" cy="38" rx="4.2" ry="5.6" fill="#f43f5e"/>
+      <ellipse cx="59" cy="38" rx="4.2" ry="5.6" fill="#f43f5e"/>
+      <circle cx="39.6" cy="36" r="1.6" fill="#ffffff"/>
+      <circle cx="57.6" cy="36" r="1.6" fill="#ffffff"/>
+      <path d="M 45 46 Q 50 50 55 46" fill="none" stroke="#2f1d52" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="40" cy="56" r="3" fill="#f43f5e" stroke="#7a1f3a" stroke-width="1.6"/>
+      <circle cx="50" cy="59" r="3.4" fill="#f43f5e" stroke="#7a1f3a" stroke-width="1.6"/>
+      <circle cx="60" cy="56" r="3" fill="#f43f5e" stroke="#7a1f3a" stroke-width="1.6"/>`,
+
+  // Mismagius, back view: the purple back, the hat crest and the wavy hem.
+  mismagiusBack: `
+      <path d="M 34 28 L 17 21 L 30 39 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 66 28 L 83 21 L 70 39 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 50 7 L 62 31 L 50 39 L 38 31 Z" fill="#5b3d91" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 33 58 Q 16 60 18 73" fill="none" stroke="#2f1d52" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 33 58 Q 16 60 18 73" fill="none" stroke="#7a57b8" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M 67 58 Q 84 60 82 73" fill="none" stroke="#2f1d52" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 67 58 Q 84 60 82 73" fill="none" stroke="#7a57b8" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M 35 53 Q 27 68 34 77 Q 26 86 37 94 Q 44 85 50 94 Q 56 85 63 94 Q 74 86 66 77 Q 73 68 65 53 Q 58 49 50 49 Q 42 49 35 53 Z" fill="#6b4aa8" stroke="#2f1d52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 50 60 Q 55 72 50 84" fill="none" stroke="#553787" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="50" cy="38" rx="22" ry="18" fill="#7a57b8" stroke="#2f1d52" stroke-width="3"/>
+      <path d="M 36 28 Q 50 35 64 28" fill="none" stroke="#553787" stroke-width="2.4" stroke-linecap="round"/>`
 };
 
 // The foe faces the player, so its Mega Blastoise needs a front view. It follows the
@@ -613,5 +649,7 @@ window.POCKET_ART_BOX = {
   sandshrewBack: '0.25 1.50 91.50 91.50',
   glalieFront: '6.00 2.50 88.00 88.00',
   glalieBack: '6.00 2.50 88.00 88.00',
+  mismagiusFront: '4.00 4.50 92.00 92.00',
+  mismagiusBack: '4.00 4.50 92.00 92.00',
   megaBlastoiseFront: '-1.10 -1.39 104.20 104.20',
 };
