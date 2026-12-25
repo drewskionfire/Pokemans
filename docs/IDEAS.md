@@ -85,4 +85,8 @@ How to read an entry: **What** it is, **Why** it helps, **Needs** what must exis
   (Charmander vs Machop +3.2, Machop vs Vulpix +2.2, Machop vs Snorunt +0.3,
   Charmander vs Vulpix +0.2 points from even), so `?v=89` returns every aim to the
   `?v=86` values. The 56 type-locked pairs do not move with these levers and need
-  evolutions or kits.
+  evolutions or kits. A Defence share trial at `?v=90` (Squirtle at 10%, no aim
+  change) failed the gate: the exact three-seed field read 9.7 / 11.5 / 12.9
+  (mean 11.4) with Squirtle at 57.3% mean, and true odds widened 6 pairs
+  (Squirtle vs Psyduck +16.6 points from even) with Squirtle at 58.1% mean. It
+  is reverted, not shipped.

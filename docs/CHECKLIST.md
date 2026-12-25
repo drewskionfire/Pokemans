@@ -190,6 +190,44 @@ Exact game logic, 50,000 battles per side per pair (200,000 games per pair), see
   to the `?v=86` values; its true odds equal the `?v=86` baseline (total deviation
   3591.5, body mean spread 2.55, 76 pairs over 20).
 
+### Defence trial, not shipped (`?v=90`)
+
+Squirtle was given a Defence share of 10%: each regular hit he takes is cut by
+10% after STAB, chart and crit, before the flat ability numbers. His special is
+not a regular hit and still leaves the foe on 1 HP. Every other body had Defence
+0 (no key), including Gengar, and all kits and aims stayed at `?v=89` values.
+The trial failed its gate and was reverted; the live build stays `?v=89`.
+
+- Exact three-seed field (the same 48 seeded runs as the batch; the fast replay
+  matched all 48 `?v=86` logs bit-for-bit): spreads 9.7 / 11.5 / 12.9 (mean
+  11.4), against the 6.9 gate at both gate seeds and the 2.9 mean cap. Squirtle
+  mean 57.3% (56.2 / 57.7 / 57.9), above the 47.4 to 49.5 body band. Total
+  deviation 3605.4 -> 3561.9; pairs over 20: 76 -> 73; equal-multiplier pairs
+  over 20: 20 -> 17; over 15: 26 -> 23; over 40: 55, same.
+- True odds (exact logic, 50,000 battles per side per pair, seed 20261210):
+  Squirtle body mean 58.1% (was 49.5), body mean spread 2.55 -> 9.63. Total
+  deviation 3591.51 -> 3550.60 (-40.91); pairs over 20: 76 -> 73;
+  equal-multiplier pairs over 20: 20 -> 17; over 15: 25 -> 21; over 40: 55,
+  same.
+- Pairs that narrowed (all Squirtle): three equal-multiplier pairs moved under
+  20 points from even in the field and true odds, Squirtle vs Mew 29.7 -> 14.6,
+  Squirtle vs Misdreavus 27.3 -> 9.7 and Squirtle vs Snubbull 25.2 -> 7.4;
+  Squirtle vs Gengar went 17.9 -> 1.5.
+- Pairs that widened: 5 in the field and 6 in true odds, all Squirtle. True
+  odds: Squirtle vs Psyduck 71.21 -> 87.76% (dev 21.2 -> 37.8, +16.6),
+  Squirtle vs Sandshrew 93.58 -> 97.63% (+4.1), Squirtle vs Steelix 95.84 ->
+  98.33% (+2.5), Squirtle vs Tyranitar 39.45 -> 62.49% (dev 10.6 -> 12.5,
+  +1.9), Squirtle vs Machop 41.80 -> 58.86% (+0.7), Squirtle vs Snorunt 99.61
+  -> 99.94% (+0.3). The field widened 5 pairs: Squirtle vs Psyduck +15.78,
+  Squirtle vs Tyranitar +3.66, Squirtle vs Sandshrew +3.66, Squirtle vs Steelix
+  +2.27, Squirtle vs Snorunt +0.13.
+- No non-Squirtle pair moved in true odds: Defence 0 for every other body is an
+  exact no-op.
+- Verdict: the share fixed three of Squirtle's equal-multiplier pairs under 20
+  but pushed Squirtle to the top of the field and widened five pairs in the
+  field and six in true odds. The trial fails the gate and the no-widen check,
+  so it is reverted, not shipped. `?v=89` stays live.
+
 ## Balance status
 
 - No open balance step. The three-seed spreads are 3.7 / 2.3 / 2.8 (mean 2.9),
@@ -197,7 +235,8 @@ Exact game logic, 50,000 battles per side per pair (200,000 games per pair), see
   aims. The `?v=87` and `?v=88` pair passes are withdrawn: `?v=87` raised the mean
   spread to 4.9 and widened pairs in the field, and `?v=88` moved 2 pairs under 20
   in the field but widened 4 pairs in true odds. The remaining lopsided pairs
-  need a different lever (below).
+  need a different lever (below). The first Defence trial (`?v=90`, Squirtle at
+  10%) failed the gate and the no-widen check and was reverted (above).
 - Read three seeds before calling a 0.3-point change real: one seed carries about
   1.3 points of width here. Use `node tools/three-seed-field.cjs`. One cell carries
   about 4 points of noise at 132 battles per foe.
@@ -323,8 +362,11 @@ Other levers, no fixed order:
       variants; it adds per-battle variance.
 - [ ] Multi-hit move (2 or 3 hits that add up to one hit's damage). The type
       multiplier applies once per move, never per hit.
-- [ ] Defence stat (one number, cuts every incoming hit). A second knob besides ATK
-      and HP; try it on this bar.
+- [ ] Defence stat (one number, cuts a share of every incoming regular hit). A
+      second knob besides ATK and HP. First trial (`?v=90`, Squirtle at 10%, no
+      aim change) failed the gate and widened 5 pairs in the field and 6 in true
+      odds; reverted, not shipped. A smaller share or another target body needs
+      its own trial.
 - [ ] Speed stat and fixed turn order. It replaces the coin flip, which is in the
       brief, so it needs the user's yes first.
 - [ ] Healing move (25 HP once, or drain half the damage). At five hits it turned a
